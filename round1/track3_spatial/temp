@@ -1,0 +1,37 @@
+import networkx as nx
+
+G = nx.Graph()
+
+G.add_node("R0")
+G.add_node("R1")
+G.add_node("R2")
+G.add_node("R3")
+
+G.add_edge("R0", "R1")
+G.add_edge("R1", "R2")
+G.add_edge("R2", "R3")
+
+print("Rooms:", list(G.nodes))
+print("Connections:", list(G.edges))
+print("Neighbours:", list(G.neighbors("R1")))
+print("Shortest path:", nx.shortest_path(G, "R0", "R3"))
+G.add_node("R0", visited=True, first_seen=0)
+
+G.add_edge(
+    "R0",
+    "R1",
+    status="open",
+    direction="N",
+    step=1
+)
+
+print(G.nodes["R0"])
+print(G.edges["R0", "R1"])
+
+{
+    "det_id": "d1",
+    "label": "remote",
+    "relations": [
+        {"type": "on", "target": "d0"}
+    ]
+}
