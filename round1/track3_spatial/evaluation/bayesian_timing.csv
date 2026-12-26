@@ -1,0 +1,9 @@
+split,policy,median_batch_us_per_case
+development,production,0.103025
+development,global_entropy,0.5922375
+development,contextual_entropy,0.6182125
+development,parameter_ig,1.05738125
+heldout,production,0.10523125
+heldout,global_entropy,0.6227499999999999
+heldout,contextual_entropy,0.6205375
+heldout,parameter_ig,1.0438062499999998
