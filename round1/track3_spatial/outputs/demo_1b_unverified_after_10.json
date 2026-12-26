@@ -1,7 +1,352 @@
 {
   "demo": "1b_unverified_after_10",
   "input": "after observations 0-9",
-  "output": null,
-  "status": "not_implemented",
+  "output": [
+    {
+      "destination": null,
+      "destination_status": "unknown",
+      "traversability": "unknown",
+      "traversability_status": "unknown",
+      "ever_traversed": false,
+      "first_seen": 2,
+      "last_seen": 3,
+      "last_success": null,
+      "last_failure": null,
+      "evidence": [
+        {
+          "source": 2,
+          "event": "exit_observed"
+        },
+        {
+          "source": 3,
+          "event": "exit_observed"
+        },
+        {
+          "source": 3,
+          "event": "explore",
+          "glimpses": [
+            "bed"
+          ]
+        }
+      ],
+      "history": [],
+      "origin": "R1",
+      "direction": "N",
+      "existence_status": "known",
+      "inferred_reverse": false,
+      "investigation": "glimpsed",
+      "glimpses": [
+        {
+          "source": 3,
+          "labels": [
+            "bed"
+          ]
+        }
+      ]
+    },
+    {
+      "destination": "R0",
+      "destination_status": "inferred",
+      "traversability": "unknown",
+      "traversability_status": "unknown",
+      "ever_traversed": false,
+      "first_seen": 2,
+      "last_seen": 3,
+      "last_success": null,
+      "last_failure": null,
+      "evidence": [
+        {
+          "source": 2,
+          "event": "reverse_crossing",
+          "from": "R0"
+        },
+        {
+          "source": 2,
+          "event": "exit_observed"
+        },
+        {
+          "source": 3,
+          "event": "exit_observed"
+        },
+        {
+          "source": 3,
+          "event": "explore",
+          "glimpses": []
+        }
+      ],
+      "history": [
+        {
+          "source": 2,
+          "field": "destination",
+          "reason": "reverse_crossing",
+          "old": null,
+          "old_status": "unknown",
+          "new": "R0",
+          "new_status": "inferred"
+        }
+      ],
+      "origin": "R1",
+      "direction": "S",
+      "existence_status": "known",
+      "inferred_reverse": true,
+      "investigation": "glimpsed",
+      "glimpses": [
+        {
+          "source": 3,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "destination": null,
+      "destination_status": "unknown",
+      "traversability": "unknown",
+      "traversability_status": "unknown",
+      "ever_traversed": false,
+      "first_seen": 2,
+      "last_seen": 3,
+      "last_success": null,
+      "last_failure": null,
+      "evidence": [
+        {
+          "source": 2,
+          "event": "exit_observed"
+        },
+        {
+          "source": 3,
+          "event": "exit_observed"
+        },
+        {
+          "source": 3,
+          "event": "explore",
+          "glimpses": [
+            "counter",
+            "fridge"
+          ]
+        }
+      ],
+      "history": [],
+      "origin": "R1",
+      "direction": "W",
+      "existence_status": "known",
+      "inferred_reverse": false,
+      "investigation": "glimpsed",
+      "glimpses": [
+        {
+          "source": 3,
+          "labels": [
+            "counter",
+            "fridge"
+          ]
+        }
+      ]
+    },
+    {
+      "destination": "R1",
+      "destination_status": "inferred",
+      "traversability": "unknown",
+      "traversability_status": "unknown",
+      "ever_traversed": false,
+      "first_seen": 4,
+      "last_seen": 5,
+      "last_success": null,
+      "last_failure": null,
+      "evidence": [
+        {
+          "source": 4,
+          "event": "reverse_crossing",
+          "from": "R1"
+        },
+        {
+          "source": 4,
+          "event": "exit_observed"
+        },
+        {
+          "source": 5,
+          "event": "exit_observed"
+        },
+        {
+          "source": 5,
+          "event": "explore",
+          "glimpses": []
+        }
+      ],
+      "history": [
+        {
+          "source": 4,
+          "field": "destination",
+          "reason": "reverse_crossing",
+          "old": null,
+          "old_status": "unknown",
+          "new": "R1",
+          "new_status": "inferred"
+        }
+      ],
+      "origin": "R2",
+      "direction": "W",
+      "existence_status": "known",
+      "inferred_reverse": true,
+      "investigation": "glimpsed",
+      "glimpses": [
+        {
+          "source": 5,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "destination": "R2",
+      "destination_status": "inferred",
+      "traversability": "unknown",
+      "traversability_status": "unknown",
+      "ever_traversed": false,
+      "first_seen": 6,
+      "last_seen": 7,
+      "last_success": null,
+      "last_failure": null,
+      "evidence": [
+        {
+          "source": 6,
+          "event": "reverse_crossing",
+          "from": "R2"
+        },
+        {
+          "source": 6,
+          "event": "exit_observed"
+        },
+        {
+          "source": 7,
+          "event": "exit_observed"
+        },
+        {
+          "source": 7,
+          "event": "explore",
+          "glimpses": [
+            "sofa"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "source": 6,
+          "field": "destination",
+          "reason": "reverse_crossing",
+          "old": null,
+          "old_status": "unknown",
+          "new": "R2",
+          "new_status": "inferred"
+        }
+      ],
+      "origin": "R4",
+      "direction": "S",
+      "existence_status": "known",
+      "inferred_reverse": true,
+      "investigation": "glimpsed",
+      "glimpses": [
+        {
+          "source": 7,
+          "labels": [
+            "sofa"
+          ]
+        }
+      ]
+    },
+    {
+      "destination": "R4",
+      "destination_status": "inferred",
+      "traversability": "unknown",
+      "traversability_status": "unknown",
+      "ever_traversed": false,
+      "first_seen": 8,
+      "last_seen": 9,
+      "last_success": null,
+      "last_failure": null,
+      "evidence": [
+        {
+          "source": 8,
+          "event": "reverse_crossing",
+          "from": "R4"
+        },
+        {
+          "source": 8,
+          "event": "exit_observed"
+        },
+        {
+          "source": 9,
+          "event": "exit_observed"
+        },
+        {
+          "source": 9,
+          "event": "explore",
+          "glimpses": [
+            "dining_table"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "source": 8,
+          "field": "destination",
+          "reason": "reverse_crossing",
+          "old": null,
+          "old_status": "unknown",
+          "new": "R4",
+          "new_status": "inferred"
+        }
+      ],
+      "origin": "R5",
+      "direction": "E",
+      "existence_status": "known",
+      "inferred_reverse": true,
+      "investigation": "glimpsed",
+      "glimpses": [
+        {
+          "source": 9,
+          "labels": [
+            "dining_table"
+          ]
+        }
+      ]
+    },
+    {
+      "destination": null,
+      "destination_status": "unknown",
+      "traversability": "unknown",
+      "traversability_status": "unknown",
+      "ever_traversed": false,
+      "first_seen": 8,
+      "last_seen": 9,
+      "last_success": null,
+      "last_failure": null,
+      "evidence": [
+        {
+          "source": 8,
+          "event": "exit_observed"
+        },
+        {
+          "source": 9,
+          "event": "exit_observed"
+        },
+        {
+          "source": 9,
+          "event": "explore",
+          "glimpses": []
+        }
+      ],
+      "history": [],
+      "origin": "R5",
+      "direction": "S",
+      "existence_status": "known",
+      "inferred_reverse": false,
+      "investigation": "glimpsed",
+      "glimpses": [
+        {
+          "source": 9,
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "status": "ok",
   "note": ""
 }
