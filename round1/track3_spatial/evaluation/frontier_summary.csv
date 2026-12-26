@@ -1,0 +1,9 @@
+split,policy,scenarios,travel,new_room,new_labels,verified,resolved,failure,facts_per_action,selection_us
+development,random,6,0.75,0.65278,0.95833,0.91667,0.91667,0.08333,2.17245,1.1455
+development,nearest,6,0,0.5,0.66667,0.83333,0.83333,0.16667,2.83333,1.37217
+development,information,6,0.83333,0.66667,1.33333,0.83333,0.83333,0.16667,2.20833,1.3745
+development,combined,6,0.33333,0.66667,1.33333,0.83333,0.83333,0.16667,2.83333,1.68217
+heldout,random,8,0.8125,0.61458,1.17708,0.875,0.875,0.125,2.28733,1.1855
+heldout,nearest,8,0,0.5,1,0.875,0.875,0.125,3.25,1.30725
+heldout,information,8,1.125,0.625,1.375,0.875,0.875,0.125,2.01042,1.58688
+heldout,combined,8,0.75,0.5,1.125,0.875,0.875,0.125,2.10417,1.40688
