@@ -1,0 +1,6 @@
+method,detections,tracks,ambiguous,predicted_moves,correct,accuracy,merges,splits,switches,true_moves,hits,recall,false_moves,false_share,median_ms
+full,45,27,2,2,39,0.8666666666666667,5,1,4,1,1,1.0,1,0.5,3.3268
+no_color,45,28,2,0,38,0.8444444444444444,5,2,5,1,0,0.0,0,,3.1392
+no_distance,45,35,10,2,34,0.7555555555555555,2,9,9,1,1,1.0,1,0.5,3.1573
+no_room,45,28,2,1,38,0.8444444444444444,5,2,5,1,0,0.0,1,1.0,3.2583
+greedy,45,26,0,2,35,0.7777777777777778,9,1,7,1,1,1.0,1,0.5,2.5208
