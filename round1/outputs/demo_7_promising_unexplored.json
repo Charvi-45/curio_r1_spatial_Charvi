@@ -1,0 +1,450 @@
+{
+  "demo": "7_promising_unexplored",
+  "input": "end of sequence",
+  "output": {
+    "current_room": "R4",
+    "recommendations": [
+      {
+        "destination": "R2",
+        "destination_status": "inferred",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": false,
+        "first_seen": 6,
+        "last_seen": 22,
+        "last_success": null,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 6,
+            "event": "reverse_crossing",
+            "from": "R2"
+          },
+          {
+            "source": 6,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "explore",
+            "glimpses": [
+              "sofa"
+            ]
+          },
+          {
+            "source": 15,
+            "event": "exit_observed"
+          },
+          {
+            "source": 22,
+            "event": "reverse_crossing",
+            "from": "R2"
+          },
+          {
+            "source": 22,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 6,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R2",
+            "new_status": "inferred"
+          }
+        ],
+        "origin": "R4",
+        "direction": "S",
+        "existence_status": "known",
+        "inferred_reverse": true,
+        "investigation": "glimpsed",
+        "glimpses": [
+          {
+            "source": 7,
+            "labels": [
+              "sofa"
+            ]
+          }
+        ],
+        "unfamiliar_tokens": [],
+        "travel_cost": 0,
+        "information_components": {
+          "baseline": 1,
+          "topology": 1,
+          "novelty": 0,
+          "repeat_penalty": 0.0
+        },
+        "information_value": 2.0,
+        "risk_penalty": 0.0,
+        "utility": 2.0,
+        "suggested_action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "S"
+        },
+        "reason": "A prior crossing suggests a return to R2. This direction has never been verified. This room has no verified outgoing route. Checking the doorway could establish one.",
+        "rank": 1,
+        "route": [
+          "R4"
+        ]
+      }
+    ],
+    "deferred": [
+      {
+        "destination": "R0",
+        "destination_status": "inferred",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": false,
+        "first_seen": 2,
+        "last_seen": 20,
+        "last_success": null,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 2,
+            "event": "reverse_crossing",
+            "from": "R0"
+          },
+          {
+            "source": 2,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "explore",
+            "glimpses": []
+          },
+          {
+            "source": 10,
+            "event": "exit_observed"
+          },
+          {
+            "source": 13,
+            "event": "exit_observed"
+          },
+          {
+            "source": 18,
+            "event": "exit_observed"
+          },
+          {
+            "source": 20,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 2,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R0",
+            "new_status": "inferred"
+          }
+        ],
+        "origin": "R1",
+        "direction": "S",
+        "existence_status": "known",
+        "inferred_reverse": true,
+        "investigation": "glimpsed",
+        "glimpses": [
+          {
+            "source": 3,
+            "labels": []
+          }
+        ],
+        "exclusion": "unreachable_origin"
+      },
+      {
+        "destination": "R1",
+        "destination_status": "inferred",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": false,
+        "first_seen": 4,
+        "last_seen": 21,
+        "last_success": null,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 4,
+            "event": "reverse_crossing",
+            "from": "R1"
+          },
+          {
+            "source": 4,
+            "event": "exit_observed"
+          },
+          {
+            "source": 5,
+            "event": "exit_observed"
+          },
+          {
+            "source": 5,
+            "event": "explore",
+            "glimpses": []
+          },
+          {
+            "source": 21,
+            "event": "reverse_crossing",
+            "from": "R1"
+          },
+          {
+            "source": 21,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 4,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R1",
+            "new_status": "inferred"
+          }
+        ],
+        "origin": "R2",
+        "direction": "W",
+        "existence_status": "known",
+        "inferred_reverse": true,
+        "investigation": "glimpsed",
+        "glimpses": [
+          {
+            "source": 5,
+            "labels": []
+          }
+        ],
+        "exclusion": "unreachable_origin"
+      },
+      {
+        "destination": "R5",
+        "destination_status": "known",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": true,
+        "first_seen": 6,
+        "last_seen": 22,
+        "last_success": 16,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 6,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "explore",
+            "glimpses": [
+              "bed"
+            ]
+          },
+          {
+            "source": 8,
+            "event": "crossed",
+            "to": "R5"
+          },
+          {
+            "source": 15,
+            "event": "reverse_crossing",
+            "from": "R5"
+          },
+          {
+            "source": 15,
+            "event": "exit_observed"
+          },
+          {
+            "source": 16,
+            "event": "crossed",
+            "to": "R5"
+          },
+          {
+            "source": 22,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 8,
+            "field": "destination",
+            "reason": "crossed",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R5",
+            "new_status": "known"
+          },
+          {
+            "source": 8,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          },
+          {
+            "source": 17,
+            "field": "traversability",
+            "reason": "possible_shared_lock",
+            "old": "open",
+            "old_status": "known",
+            "new": "unknown",
+            "new_status": "unknown"
+          }
+        ],
+        "origin": "R4",
+        "direction": "W",
+        "existence_status": "known",
+        "inferred_reverse": false,
+        "investigation": "attempted",
+        "glimpses": [
+          {
+            "source": 7,
+            "labels": [
+              "bed"
+            ]
+          }
+        ],
+        "exclusion": "needs_revalidation"
+      },
+      {
+        "destination": "R4",
+        "destination_status": "known",
+        "traversability": "blocked",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 8,
+        "last_seen": 17,
+        "last_success": 15,
+        "last_failure": 17,
+        "evidence": [
+          {
+            "source": 8,
+            "event": "reverse_crossing",
+            "from": "R4"
+          },
+          {
+            "source": 8,
+            "event": "exit_observed"
+          },
+          {
+            "source": 9,
+            "event": "exit_observed"
+          },
+          {
+            "source": 9,
+            "event": "explore",
+            "glimpses": [
+              "dining_table"
+            ]
+          },
+          {
+            "source": 14,
+            "event": "exit_observed"
+          },
+          {
+            "source": 15,
+            "event": "crossed",
+            "to": "R4"
+          },
+          {
+            "source": 16,
+            "event": "reverse_crossing",
+            "from": "R4"
+          },
+          {
+            "source": 16,
+            "event": "exit_observed"
+          },
+          {
+            "source": 17,
+            "event": "failed",
+            "direction": "E",
+            "reason": "door_locked"
+          },
+          {
+            "source": 17,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 8,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R4",
+            "new_status": "inferred"
+          },
+          {
+            "source": 15,
+            "field": "destination",
+            "reason": "crossed",
+            "old": "R4",
+            "old_status": "inferred",
+            "new": "R4",
+            "new_status": "known"
+          },
+          {
+            "source": 15,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          },
+          {
+            "source": 17,
+            "field": "traversability",
+            "reason": "door_locked",
+            "old": "open",
+            "old_status": "known",
+            "new": "blocked",
+            "new_status": "known",
+            "prior_belief": "contradicted"
+          }
+        ],
+        "origin": "R5",
+        "direction": "E",
+        "existence_status": "known",
+        "inferred_reverse": false,
+        "investigation": "attempted",
+        "glimpses": [
+          {
+            "source": 9,
+            "labels": [
+              "dining_table"
+            ]
+          }
+        ],
+        "exclusion": "blocked"
+      }
+    ],
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.5,
+      "gamma": 0.0
+    },
+    "explanation": "Follow the verified route before considering the suggested action at its origin."
+  },
+  "status": "ok",
+  "note": ""
+}
