@@ -1,7 +1,4552 @@
 {
   "demo": "5_contradiction",
   "input": "all observations: show old and new beliefs",
-  "output": null,
-  "status": "not_implemented",
-  "note": "update_world_model"
+  "output": {
+    "current_room": "R4",
+    "objects": [
+      {
+        "id": "obj_0001",
+        "label": "mat",
+        "first_seen_step": 0,
+        "location": "R0",
+        "location_sightings": 2,
+        "observation_count": 2,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 0,
+            "room": "R0",
+            "xy": [
+              0.010000000000000037,
+              0.79
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "mat",
+              "confidence": 0.86,
+              "bearing_deg": 0.0,
+              "distance_m": 0.6,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                310,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 1,
+            "room": "R0",
+            "xy": [
+              -0.16999999999999998,
+              0.47
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "mat",
+              "confidence": 0.81,
+              "bearing_deg": 0.0,
+              "distance_m": 0.6,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                310,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": "obj_0001",
+              "solver_choice": "obj_0001",
+              "cost": 0.4895349266849553,
+              "alternative": "new",
+              "global_gap": 0.5104650733150446,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0001",
+                  "distance_m": 0.36715119501371646,
+                  "cost": 0.4895349266849553,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [],
+        "provisional": false,
+        "xy": [
+          -0.16999999999999998,
+          0.47
+        ],
+        "last_seen_step": 1,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.81
+      },
+      {
+        "id": "obj_0002",
+        "label": "plant",
+        "first_seen_step": 2,
+        "location": "R1",
+        "location_sightings": 6,
+        "observation_count": 6,
+        "state": {
+          "attributes": {
+            "color": "green"
+          },
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 2,
+            "room": "R1",
+            "xy": [
+              1.2814527452600923,
+              4.5214901783794215
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "plant",
+              "confidence": 0.84,
+              "bearing_deg": -63.4,
+              "distance_m": 1.12,
+              "partially_visible": false,
+              "attributes": {
+                "color": "green"
+              },
+              "relations": [],
+              "bbox": [
+                207,
+                128,
+                52,
+                107
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 3,
+            "room": "R1",
+            "xy": [
+              1.0514527452600924,
+              4.991490178379422
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "plant",
+              "confidence": 0.88,
+              "bearing_deg": -63.4,
+              "distance_m": 1.12,
+              "partially_visible": false,
+              "attributes": {
+                "color": "green"
+              },
+              "relations": [],
+              "bbox": [
+                207,
+                128,
+                52,
+                107
+              ]
+            },
+            "association": {
+              "object_id": "obj_0002",
+              "solver_choice": "obj_0002",
+              "cost": 0.6976786907707276,
+              "alternative": "new",
+              "global_gap": 0.30232130922927236,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0002",
+                  "distance_m": 0.5232590180780458,
+                  "cost": 0.6976786907707276,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 10,
+            "room": "R1",
+            "xy": [
+              0.9114527452600926,
+              4.411490178379422
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "plant",
+              "confidence": 0.89,
+              "bearing_deg": 116.6,
+              "distance_m": 1.12,
+              "partially_visible": false,
+              "attributes": {
+                "color": "green"
+              },
+              "relations": [],
+              "bbox": [
+                567,
+                128,
+                52,
+                107
+              ]
+            },
+            "association": {
+              "object_id": "obj_0002",
+              "solver_choice": "obj_0002",
+              "cost": 0.7955431408094026,
+              "alternative": "new",
+              "global_gap": 0.20445685919059742,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0002",
+                  "distance_m": 0.5966573556070519,
+                  "cost": 0.7955431408094026,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 13,
+            "room": "R1",
+            "xy": [
+              1.1514527452600922,
+              4.751490178379422
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "plant",
+              "confidence": 0.96,
+              "bearing_deg": 26.6,
+              "distance_m": 1.12,
+              "partially_visible": false,
+              "attributes": {
+                "color": "green"
+              },
+              "relations": [],
+              "bbox": [
+                387,
+                128,
+                52,
+                107
+              ]
+            },
+            "association": {
+              "object_id": "obj_0002",
+              "solver_choice": "obj_0002",
+              "cost": 0.5548973879115945,
+              "alternative": "new",
+              "global_gap": 0.4451026120884055,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0002",
+                  "distance_m": 0.4161730409336959,
+                  "cost": 0.5548973879115945,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 18,
+            "room": "R1",
+            "xy": [
+              1.2014527452600925,
+              4.5614901783794215
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "plant",
+              "confidence": 0.81,
+              "bearing_deg": 116.6,
+              "distance_m": 1.12,
+              "partially_visible": false,
+              "attributes": {
+                "color": "green"
+              },
+              "relations": [],
+              "bbox": [
+                567,
+                128,
+                52,
+                107
+              ]
+            },
+            "association": {
+              "object_id": "obj_0002",
+              "solver_choice": "obj_0002",
+              "cost": 0.26195843605851393,
+              "alternative": "new",
+              "global_gap": 0.7380415639414861,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0002",
+                  "distance_m": 0.19646882704388546,
+                  "cost": 0.26195843605851393,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 20,
+            "room": "R1",
+            "xy": [
+              0.9814527452600923,
+              4.5614901783794215
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "plant",
+              "confidence": 0.9,
+              "bearing_deg": 26.6,
+              "distance_m": 1.12,
+              "partially_visible": false,
+              "attributes": {
+                "color": "green"
+              },
+              "relations": [],
+              "bbox": [
+                387,
+                128,
+                52,
+                107
+              ]
+            },
+            "association": {
+              "object_id": "obj_0002",
+              "solver_choice": "obj_0002",
+              "cost": 0.2933333333333336,
+              "alternative": "new",
+              "global_gap": 0.7066666666666663,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0002",
+                  "distance_m": 0.2200000000000002,
+                  "cost": 0.2933333333333336,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [],
+        "provisional": false,
+        "xy": [
+          0.9814527452600923,
+          4.5614901783794215
+        ],
+        "last_seen_step": 20,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.9
+      },
+      {
+        "id": "obj_0003",
+        "label": "coffee_table",
+        "first_seen_step": 4,
+        "location": "R2",
+        "location_sightings": 3,
+        "observation_count": 3,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 4,
+            "room": "R2",
+            "xy": [
+              4.09,
+              4.15
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "coffee_table",
+              "confidence": 0.91,
+              "bearing_deg": 90.0,
+              "distance_m": 0.3,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                450,
+                176,
+                180,
+                90
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 5,
+            "room": "R2",
+            "xy": [
+              4.12,
+              4.17
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "coffee_table",
+              "confidence": 0.93,
+              "bearing_deg": 90.0,
+              "distance_m": 0.3,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                450,
+                176,
+                180,
+                90
+              ]
+            },
+            "association": {
+              "object_id": "obj_0003",
+              "solver_choice": "obj_0003",
+              "cost": 0.048074017006186485,
+              "alternative": "new",
+              "global_gap": 0.9519259829938134,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0003",
+                  "distance_m": 0.03605551275463986,
+                  "cost": 0.048074017006186485,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 21,
+            "room": "R2",
+            "xy": [
+              4.1,
+              4.319999999999999
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "coffee_table",
+              "confidence": 0.87,
+              "bearing_deg": 90.0,
+              "distance_m": 0.3,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                450,
+                176,
+                180,
+                90
+              ]
+            },
+            "association": {
+              "object_id": "obj_0003",
+              "solver_choice": "obj_0003",
+              "cost": 0.20176994600562012,
+              "alternative": "new",
+              "global_gap": 0.79823005399438,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0003",
+                  "distance_m": 0.15132745950421508,
+                  "cost": 0.20176994600562012,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "obj_0004",
+            "target_id": "obj_0003",
+            "type": "on",
+            "status": "inferred"
+          }
+        ],
+        "provisional": false,
+        "xy": [
+          4.1,
+          4.319999999999999
+        ],
+        "last_seen_step": 21,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.87
+      },
+      {
+        "id": "obj_0004",
+        "label": "remote",
+        "first_seen_step": 4,
+        "location": "R2",
+        "location_sightings": 3,
+        "observation_count": 3,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 4,
+            "room": "R2",
+            "xy": [
+              4.1910076918230725,
+              4.153640323726239
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "remote",
+              "confidence": 0.83,
+              "bearing_deg": 71.6,
+              "distance_m": 0.32,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d0"
+                }
+              ],
+              "bbox": [
+                453,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 5,
+            "room": "R2",
+            "xy": [
+              4.221007691823073,
+              4.173640323726239
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "remote",
+              "confidence": 0.91,
+              "bearing_deg": 71.6,
+              "distance_m": 0.32,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d0"
+                }
+              ],
+              "bbox": [
+                453,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": "obj_0004",
+              "solver_choice": "obj_0004",
+              "cost": 0.04807401700618714,
+              "alternative": "new",
+              "global_gap": 0.9519259829938127,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0004",
+                  "distance_m": 0.036055512754640355,
+                  "cost": 0.04807401700618714,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 21,
+            "room": "R2",
+            "xy": [
+              4.201007691823072,
+              4.323640323726239
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "remote",
+              "confidence": 0.9,
+              "bearing_deg": 71.6,
+              "distance_m": 0.32,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d0"
+                }
+              ],
+              "bbox": [
+                453,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": "obj_0004",
+              "solver_choice": "obj_0004",
+              "cost": 0.20176994600562012,
+              "alternative": "new",
+              "global_gap": 0.79823005399438,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0004",
+                  "distance_m": 0.15132745950421508,
+                  "cost": 0.20176994600562012,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "obj_0004",
+            "target_id": "obj_0003",
+            "type": "on",
+            "status": "inferred"
+          }
+        ],
+        "provisional": false,
+        "xy": [
+          4.201007691823072,
+          4.323640323726239
+        ],
+        "last_seen_step": 21,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.9
+      },
+      {
+        "id": "obj_0005",
+        "label": "sofa",
+        "first_seen_step": 4,
+        "location": "R2",
+        "location_sightings": 3,
+        "observation_count": 3,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 4,
+            "room": "R2",
+            "xy": [
+              4.589583919457745,
+              5.050173282246876
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "sofa",
+              "confidence": 0.91,
+              "bearing_deg": 67.4,
+              "distance_m": 1.3,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                402,
+                157,
+                184,
+                73
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 5,
+            "room": "R2",
+            "xy": [
+              4.619583919457745,
+              5.070173282246875
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "sofa",
+              "confidence": 0.81,
+              "bearing_deg": 67.4,
+              "distance_m": 1.3,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                402,
+                157,
+                184,
+                73
+              ]
+            },
+            "association": {
+              "object_id": "obj_0005",
+              "solver_choice": "obj_0005",
+              "cost": 0.048074017006186485,
+              "alternative": "new",
+              "global_gap": 0.9519259829938136,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0005",
+                  "distance_m": 0.03605551275463986,
+                  "cost": 0.048074017006186485,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 21,
+            "room": "R2",
+            "xy": [
+              4.599583919457745,
+              5.220173282246875
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "sofa",
+              "confidence": 0.83,
+              "bearing_deg": 67.4,
+              "distance_m": 1.3,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                402,
+                157,
+                184,
+                73
+              ]
+            },
+            "association": {
+              "object_id": "obj_0005",
+              "solver_choice": "obj_0005",
+              "cost": 0.20176994600562012,
+              "alternative": "new",
+              "global_gap": 0.79823005399438,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0005",
+                  "distance_m": 0.15132745950421508,
+                  "cost": 0.20176994600562012,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [],
+        "provisional": false,
+        "xy": [
+          4.599583919457745,
+          5.220173282246875
+        ],
+        "last_seen_step": 21,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.83
+      },
+      {
+        "id": "obj_0006",
+        "label": "chair",
+        "first_seen_step": 6,
+        "location": "R4",
+        "location_sightings": 4,
+        "observation_count": 4,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 6,
+            "room": "R4",
+            "xy": [
+              4.01,
+              7.8
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "chair",
+              "confidence": 0.85,
+              "bearing_deg": -90.0,
+              "distance_m": 0.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                130,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 7,
+            "room": "R4",
+            "xy": [
+              3.94,
+              7.7
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "chair",
+              "confidence": 0.92,
+              "bearing_deg": -90.0,
+              "distance_m": 0.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                130,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": "obj_0006",
+              "solver_choice": "obj_0006",
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0006",
+                  "distance_m": 0.12206555615733665,
+                  "cost": 0.16275407487644886,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 15,
+            "room": "R4",
+            "xy": [
+              4.1,
+              7.83
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "chair",
+              "confidence": 0.85,
+              "bearing_deg": 0.0,
+              "distance_m": 0.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                310,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": "obj_0006",
+              "solver_choice": "obj_0006",
+              "cost": 0.2748737083745103,
+              "alternative": "new",
+              "global_gap": 0.7251262916254897,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0006",
+                  "distance_m": 0.20615528128088273,
+                  "cost": 0.2748737083745103,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 22,
+            "room": "R4",
+            "xy": [
+              4.29,
+              8.08
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "chair",
+              "confidence": 0.85,
+              "bearing_deg": -90.0,
+              "distance_m": 0.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                130,
+                166,
+                100,
+                100
+              ]
+            },
+            "association": {
+              "object_id": "obj_0006",
+              "solver_choice": "obj_0006",
+              "cost": 0.41867515914953585,
+              "alternative": "new",
+              "global_gap": 0.5813248408504643,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0006",
+                  "distance_m": 0.31400636936215187,
+                  "cost": 0.41867515914953585,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [],
+        "provisional": false,
+        "xy": [
+          4.29,
+          8.08
+        ],
+        "last_seen_step": 22,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.85
+      },
+      {
+        "id": "obj_0007",
+        "label": "cup",
+        "first_seen_step": 6,
+        "location": "R3",
+        "location_sightings": 1,
+        "observation_count": 3,
+        "state": {
+          "attributes": {
+            "color": "red"
+          },
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 6,
+            "room": "R4",
+            "xy": [
+              3.8116240456082724,
+              8.595642495546317
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "cup",
+              "confidence": 0.81,
+              "bearing_deg": 14.0,
+              "distance_m": 0.82,
+              "partially_visible": false,
+              "attributes": {
+                "color": "red"
+              },
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d3"
+                },
+                {
+                  "type": "next_to",
+                  "target": "d2"
+                }
+              ],
+              "bbox": [
+                380,
+                120,
+                16,
+                17
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 7,
+            "room": "R4",
+            "xy": [
+              3.7416240456082726,
+              8.495642495546317
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "cup",
+              "confidence": 0.96,
+              "bearing_deg": 14.0,
+              "distance_m": 0.82,
+              "partially_visible": false,
+              "attributes": {
+                "color": "red"
+              },
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d3"
+                },
+                {
+                  "type": "next_to",
+                  "target": "d2"
+                }
+              ],
+              "bbox": [
+                380,
+                120,
+                16,
+                17
+              ]
+            },
+            "association": {
+              "object_id": "obj_0007",
+              "solver_choice": "obj_0007",
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0007",
+                  "distance_m": 0.12206555615733665,
+                  "cost": 0.16275407487644886,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 15,
+            "room": "R4",
+            "event": "not_observed",
+            "revisit": true
+          },
+          {
+            "step": 19,
+            "room": "R3",
+            "xy": [
+              -3.930680250256361,
+              4.865055569961227
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "cup",
+              "confidence": 0.97,
+              "bearing_deg": -95.7,
+              "distance_m": 1.0,
+              "partially_visible": false,
+              "attributes": {
+                "color": "red"
+              },
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d0"
+                },
+                {
+                  "type": "next_to",
+                  "target": "d3"
+                }
+              ],
+              "bbox": [
+                161,
+                134,
+                14,
+                14
+              ]
+            },
+            "association": {
+              "object_id": "obj_0007",
+              "solver_choice": "obj_0007",
+              "cost": 0.9,
+              "alternative": "new",
+              "global_gap": 0.09999999999999987,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0007",
+                  "distance_m": 8.487957035268987,
+                  "cost": 0.9,
+                  "remote": true,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "previous_room": "R4",
+            "previous_xy": [
+              3.7416240456082726,
+              8.495642495546317
+            ],
+            "previous_step": 7,
+            "missed_revisit": 15,
+            "status": "inferred",
+            "event": "possible_relocation",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0008",
+            "type": "next_to",
+            "status": "unknown"
+          },
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0009",
+            "type": "on",
+            "status": "unknown"
+          },
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0012",
+            "type": "on",
+            "status": "inferred"
+          },
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0014",
+            "type": "next_to",
+            "status": "inferred"
+          }
+        ],
+        "provisional": false,
+        "xy": [
+          -3.930680250256361,
+          4.865055569961227
+        ],
+        "last_seen_step": 19,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.97
+      },
+      {
+        "id": "obj_0008",
+        "label": "saucer",
+        "first_seen_step": 6,
+        "location": "R4",
+        "location_sightings": 4,
+        "observation_count": 4,
+        "state": {
+          "attributes": {
+            "color": "white"
+          },
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 6,
+            "room": "R4",
+            "xy": [
+              4.208375954391728,
+              8.595642495546317
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "saucer",
+              "confidence": 0.95,
+              "bearing_deg": -14.0,
+              "distance_m": 0.82,
+              "partially_visible": false,
+              "attributes": {
+                "color": "white"
+              },
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d3"
+                },
+                {
+                  "type": "next_to",
+                  "target": "d1"
+                }
+              ],
+              "bbox": [
+                319,
+                135,
+                26,
+                4
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 7,
+            "room": "R4",
+            "xy": [
+              4.138375954391727,
+              8.495642495546317
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "saucer",
+              "confidence": 0.87,
+              "bearing_deg": -14.0,
+              "distance_m": 0.82,
+              "partially_visible": false,
+              "attributes": {
+                "color": "white"
+              },
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d3"
+                },
+                {
+                  "type": "next_to",
+                  "target": "d1"
+                }
+              ],
+              "bbox": [
+                319,
+                135,
+                26,
+                4
+              ]
+            },
+            "association": {
+              "object_id": "obj_0008",
+              "solver_choice": "obj_0008",
+              "cost": 0.1627540748764492,
+              "alternative": "new",
+              "global_gap": 0.8372459251235509,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0008",
+                  "distance_m": 0.1220655561573369,
+                  "cost": 0.1627540748764492,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 15,
+            "room": "R4",
+            "xy": [
+              4.2983759543917275,
+              8.625642495546318
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "saucer",
+              "confidence": 0.81,
+              "bearing_deg": 76.0,
+              "distance_m": 0.82,
+              "partially_visible": false,
+              "attributes": {
+                "color": "white"
+              },
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d2"
+                }
+              ],
+              "bbox": [
+                499,
+                135,
+                26,
+                4
+              ]
+            },
+            "association": {
+              "object_id": "obj_0008",
+              "solver_choice": "obj_0008",
+              "cost": 0.27487370837451147,
+              "alternative": "new",
+              "global_gap": 0.7251262916254886,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0008",
+                  "distance_m": 0.20615528128088362,
+                  "cost": 0.27487370837451147,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 22,
+            "room": "R4",
+            "xy": [
+              4.488375954391728,
+              8.875642495546318
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "saucer",
+              "confidence": 0.96,
+              "bearing_deg": -14.0,
+              "distance_m": 0.82,
+              "partially_visible": false,
+              "attributes": {
+                "color": "white"
+              },
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d2"
+                }
+              ],
+              "bbox": [
+                319,
+                135,
+                26,
+                4
+              ]
+            },
+            "association": {
+              "object_id": "obj_0008",
+              "solver_choice": "obj_0008",
+              "cost": 0.41867515914953585,
+              "alternative": "new",
+              "global_gap": 0.5813248408504643,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0008",
+                  "distance_m": 0.31400636936215187,
+                  "cost": 0.41867515914953585,
+                  "remote": false,
+                  "shared": [
+                    "color"
+                  ],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0008",
+            "type": "next_to",
+            "status": "unknown"
+          },
+          {
+            "source_id": "obj_0008",
+            "target_id": "obj_0009",
+            "type": "on",
+            "status": "inferred"
+          }
+        ],
+        "provisional": false,
+        "xy": [
+          4.488375954391728,
+          8.875642495546318
+        ],
+        "last_seen_step": 22,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.96
+      },
+      {
+        "id": "obj_0009",
+        "label": "dining_table",
+        "first_seen_step": 6,
+        "location": "R4",
+        "location_sightings": 4,
+        "observation_count": 4,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 6,
+            "room": "R4",
+            "xy": [
+              4.01,
+              8.6
+            ],
+            "detection": {
+              "det_id": "d3",
+              "label": "dining_table",
+              "confidence": 0.88,
+              "bearing_deg": 0.0,
+              "distance_m": 0.8,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                240,
+                138,
+                240,
+                112
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 7,
+            "room": "R4",
+            "xy": [
+              3.94,
+              8.5
+            ],
+            "detection": {
+              "det_id": "d3",
+              "label": "dining_table",
+              "confidence": 0.94,
+              "bearing_deg": 0.0,
+              "distance_m": 0.8,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                240,
+                138,
+                240,
+                112
+              ]
+            },
+            "association": {
+              "object_id": "obj_0009",
+              "solver_choice": "obj_0009",
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0009",
+                  "distance_m": 0.12206555615733665,
+                  "cost": 0.16275407487644886,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 15,
+            "room": "R4",
+            "xy": [
+              4.1,
+              8.63
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "dining_table",
+              "confidence": 0.95,
+              "bearing_deg": 90.0,
+              "distance_m": 0.8,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                420,
+                138,
+                240,
+                112
+              ]
+            },
+            "association": {
+              "object_id": "obj_0009",
+              "solver_choice": "obj_0009",
+              "cost": 0.274873708374511,
+              "alternative": "new",
+              "global_gap": 0.725126291625489,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0009",
+                  "distance_m": 0.20615528128088328,
+                  "cost": 0.274873708374511,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 22,
+            "room": "R4",
+            "xy": [
+              4.29,
+              8.88
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "dining_table",
+              "confidence": 0.95,
+              "bearing_deg": 0.0,
+              "distance_m": 0.8,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                240,
+                138,
+                240,
+                112
+              ]
+            },
+            "association": {
+              "object_id": "obj_0009",
+              "solver_choice": "obj_0009",
+              "cost": 0.41867515914953585,
+              "alternative": "new",
+              "global_gap": 0.5813248408504643,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0009",
+                  "distance_m": 0.31400636936215187,
+                  "cost": 0.41867515914953585,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0009",
+            "type": "on",
+            "status": "unknown"
+          },
+          {
+            "source_id": "obj_0008",
+            "target_id": "obj_0009",
+            "type": "on",
+            "status": "inferred"
+          }
+        ],
+        "provisional": false,
+        "xy": [
+          4.29,
+          8.88
+        ],
+        "last_seen_step": 22,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.95
+      },
+      {
+        "id": "obj_0010",
+        "label": "bed",
+        "first_seen_step": 8,
+        "location": "R5",
+        "location_sightings": 5,
+        "observation_count": 5,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 8,
+            "room": "R5",
+            "xy": [
+              -0.32999999999999996,
+              9.12
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "bed",
+              "confidence": 0.95,
+              "bearing_deg": -90.0,
+              "distance_m": 1.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                60,
+                168,
+                240,
+                72
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 9,
+            "room": "R5",
+            "xy": [
+              0.07000000000000006,
+              9.08
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "bed",
+              "confidence": 0.96,
+              "bearing_deg": -90.0,
+              "distance_m": 1.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                60,
+                168,
+                240,
+                72
+              ]
+            },
+            "association": {
+              "object_id": "obj_0010",
+              "solver_choice": "obj_0010",
+              "cost": 0.5359933664597808,
+              "alternative": "new",
+              "global_gap": 0.4640066335402191,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0010",
+                  "distance_m": 0.40199502484483557,
+                  "cost": 0.5359933664597808,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 14,
+            "room": "R5",
+            "xy": [
+              0.16000000000000006,
+              8.89
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "bed",
+              "confidence": 0.92,
+              "bearing_deg": 0.0,
+              "distance_m": 1.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                240,
+                168,
+                240,
+                72
+              ]
+            },
+            "association": {
+              "object_id": "obj_0010",
+              "solver_choice": "obj_0010",
+              "cost": 0.2803172805550479,
+              "alternative": "new",
+              "global_gap": 0.719682719444952,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0010",
+                  "distance_m": 0.21023796041628592,
+                  "cost": 0.2803172805550479,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 16,
+            "room": "R5",
+            "xy": [
+              0.06000000000000006,
+              9.0
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "bed",
+              "confidence": 0.94,
+              "bearing_deg": -90.0,
+              "distance_m": 1.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                60,
+                168,
+                240,
+                72
+              ]
+            },
+            "association": {
+              "object_id": "obj_0010",
+              "solver_choice": "obj_0010",
+              "cost": 0.1982142499642462,
+              "alternative": "new",
+              "global_gap": 0.8017857500357538,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0010",
+                  "distance_m": 0.14866068747318464,
+                  "cost": 0.1982142499642462,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 17,
+            "room": "R5",
+            "xy": [
+              0.07000000000000006,
+              9.1
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "bed",
+              "confidence": 0.93,
+              "bearing_deg": -90.0,
+              "distance_m": 1.0,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                60,
+                168,
+                240,
+                72
+              ]
+            },
+            "association": {
+              "object_id": "obj_0010",
+              "solver_choice": "obj_0010",
+              "cost": 0.13399834161494473,
+              "alternative": "new",
+              "global_gap": 0.8660016583850554,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0010",
+                  "distance_m": 0.10049875621120855,
+                  "cost": 0.13399834161494473,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [],
+        "provisional": false,
+        "xy": [
+          0.07000000000000006,
+          9.1
+        ],
+        "last_seen_step": 17,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.93
+      },
+      {
+        "id": "obj_0011",
+        "label": "lamp",
+        "first_seen_step": 8,
+        "location": "R5",
+        "location_sightings": 5,
+        "observation_count": 5,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 8,
+            "room": "R5",
+            "xy": [
+              -1.5320815280171307,
+              9.32208152801713
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "lamp",
+              "confidence": 0.82,
+              "bearing_deg": -45.0,
+              "distance_m": 1.7,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                260,
+                118,
+                20,
+                105
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 9,
+            "room": "R5",
+            "xy": [
+              -1.1320815280171306,
+              9.28208152801713
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "lamp",
+              "confidence": 0.87,
+              "bearing_deg": -45.0,
+              "distance_m": 1.7,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                260,
+                118,
+                20,
+                105
+              ]
+            },
+            "association": {
+              "object_id": "obj_0011",
+              "solver_choice": "obj_0011",
+              "cost": 0.5359933664597809,
+              "alternative": "new",
+              "global_gap": 0.46400663354021887,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0011",
+                  "distance_m": 0.4019950248448357,
+                  "cost": 0.5359933664597809,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 14,
+            "room": "R5",
+            "xy": [
+              -1.0420815280171307,
+              9.09208152801713
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "lamp",
+              "confidence": 0.84,
+              "bearing_deg": 45.0,
+              "distance_m": 1.7,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                440,
+                118,
+                20,
+                105
+              ]
+            },
+            "association": {
+              "object_id": "obj_0011",
+              "solver_choice": "obj_0011",
+              "cost": 0.28031728055504784,
+              "alternative": "new",
+              "global_gap": 0.719682719444952,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0011",
+                  "distance_m": 0.21023796041628587,
+                  "cost": 0.28031728055504784,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 16,
+            "room": "R5",
+            "xy": [
+              -1.1420815280171306,
+              9.20208152801713
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "lamp",
+              "confidence": 0.87,
+              "bearing_deg": -45.0,
+              "distance_m": 1.7,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                260,
+                118,
+                20,
+                105
+              ]
+            },
+            "association": {
+              "object_id": "obj_0011",
+              "solver_choice": "obj_0011",
+              "cost": 0.19821424996424605,
+              "alternative": "new",
+              "global_gap": 0.801785750035754,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0011",
+                  "distance_m": 0.14866068747318453,
+                  "cost": 0.19821424996424605,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 17,
+            "room": "R5",
+            "xy": [
+              -1.1320815280171306,
+              9.30208152801713
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "lamp",
+              "confidence": 0.95,
+              "bearing_deg": -45.0,
+              "distance_m": 1.7,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                260,
+                118,
+                20,
+                105
+              ]
+            },
+            "association": {
+              "object_id": "obj_0011",
+              "solver_choice": "obj_0011",
+              "cost": 0.13399834161494473,
+              "alternative": "new",
+              "global_gap": 0.8660016583850554,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0011",
+                  "distance_m": 0.10049875621120855,
+                  "cost": 0.13399834161494473,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [],
+        "provisional": false,
+        "xy": [
+          -1.1320815280171306,
+          9.30208152801713
+        ],
+        "last_seen_step": 17,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.95
+      },
+      {
+        "id": "obj_0012",
+        "label": "counter",
+        "first_seen_step": 11,
+        "location": "R3",
+        "location_sightings": 3,
+        "observation_count": 3,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 11,
+            "room": "R3",
+            "xy": [
+              -3.708922737605747,
+              5.092764693031387
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "counter",
+              "confidence": 0.9,
+              "bearing_deg": -111.8,
+              "distance_m": 1.08,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                37,
+                138,
+                198,
+                99
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 12,
+            "room": "R3",
+            "xy": [
+              -3.7389227376057463,
+              4.692764693031386
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "counter",
+              "confidence": 0.95,
+              "bearing_deg": -111.8,
+              "distance_m": 1.08,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                37,
+                138,
+                198,
+                99
+              ]
+            },
+            "association": {
+              "object_id": "obj_0012",
+              "solver_choice": "obj_0012",
+              "cost": 0.5348312298701758,
+              "alternative": "new",
+              "global_gap": 0.46516877012982416,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0012",
+                  "distance_m": 0.4011234224026319,
+                  "cost": 0.5348312298701758,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 19,
+            "room": "R3",
+            "xy": [
+              -3.628922737605747,
+              4.872764693031387
+            ],
+            "detection": {
+              "det_id": "d0",
+              "label": "counter",
+              "confidence": 0.95,
+              "bearing_deg": -111.8,
+              "distance_m": 1.08,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                37,
+                138,
+                198,
+                99
+              ]
+            },
+            "association": {
+              "object_id": "obj_0012",
+              "solver_choice": "obj_0012",
+              "cost": 0.2812669747963868,
+              "alternative": "new",
+              "global_gap": 0.718733025203613,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0012",
+                  "distance_m": 0.21095023109729008,
+                  "cost": 0.2812669747963868,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0012",
+            "type": "on",
+            "status": "inferred"
+          },
+          {
+            "source_id": "obj_0014",
+            "target_id": "obj_0012",
+            "type": "on",
+            "status": "inferred"
+          }
+        ],
+        "provisional": false,
+        "xy": [
+          -3.628922737605747,
+          4.872764693031387
+        ],
+        "last_seen_step": 19,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.95
+      },
+      {
+        "id": "obj_0013",
+        "label": "fridge",
+        "first_seen_step": 11,
+        "location": "R3",
+        "location_sightings": 3,
+        "observation_count": 3,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 11,
+            "room": "R3",
+            "xy": [
+              -5.409355015102513,
+              5.090638068798079
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "fridge",
+              "confidence": 0.9,
+              "bearing_deg": -37.6,
+              "distance_m": 1.64,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                255,
+                93,
+                58,
+                131
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 12,
+            "room": "R3",
+            "xy": [
+              -5.439355015102512,
+              4.690638068798079
+            ],
+            "detection": {
+              "det_id": "d1",
+              "label": "fridge",
+              "confidence": 0.97,
+              "bearing_deg": -37.6,
+              "distance_m": 1.64,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                255,
+                93,
+                58,
+                131
+              ]
+            },
+            "association": {
+              "object_id": "obj_0013",
+              "solver_choice": "obj_0013",
+              "cost": 0.5348312298701746,
+              "alternative": "new",
+              "global_gap": 0.4651687701298255,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0013",
+                  "distance_m": 0.401123422402631,
+                  "cost": 0.5348312298701746,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 19,
+            "room": "R3",
+            "xy": [
+              -5.329355015102513,
+              4.870638068798079
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "fridge",
+              "confidence": 0.89,
+              "bearing_deg": -37.6,
+              "distance_m": 1.64,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [],
+              "bbox": [
+                255,
+                93,
+                58,
+                131
+              ]
+            },
+            "association": {
+              "object_id": "obj_0013",
+              "solver_choice": "obj_0013",
+              "cost": 0.2812669747963858,
+              "alternative": "new",
+              "global_gap": 0.7187330252036139,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0013",
+                  "distance_m": 0.21095023109728933,
+                  "cost": 0.2812669747963858,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [],
+        "provisional": false,
+        "xy": [
+          -5.329355015102513,
+          4.870638068798079
+        ],
+        "last_seen_step": 19,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.89
+      },
+      {
+        "id": "obj_0014",
+        "label": "kettle",
+        "first_seen_step": 11,
+        "location": "R3",
+        "location_sightings": 3,
+        "observation_count": 3,
+        "state": {
+          "attributes": {},
+          "partially_visible": false
+        },
+        "history": [
+          {
+            "step": 11,
+            "room": "R3",
+            "xy": [
+              -3.708922737605747,
+              5.092764693031387
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "kettle",
+              "confidence": 0.95,
+              "bearing_deg": -111.8,
+              "distance_m": 1.08,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d0"
+                }
+              ],
+              "bbox": [
+                109,
+                182,
+                54,
+                55
+              ]
+            },
+            "association": {
+              "object_id": null,
+              "solver_choice": "new",
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null,
+              "ambiguous": false,
+              "candidates": []
+            },
+            "event": "created",
+            "identity_status": "unknown"
+          },
+          {
+            "step": 12,
+            "room": "R3",
+            "xy": [
+              -3.7389227376057463,
+              4.692764693031386
+            ],
+            "detection": {
+              "det_id": "d2",
+              "label": "kettle",
+              "confidence": 0.91,
+              "bearing_deg": -111.8,
+              "distance_m": 1.08,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d0"
+                }
+              ],
+              "bbox": [
+                109,
+                182,
+                54,
+                55
+              ]
+            },
+            "association": {
+              "object_id": "obj_0014",
+              "solver_choice": "obj_0014",
+              "cost": 0.5348312298701758,
+              "alternative": "new",
+              "global_gap": 0.46516877012982416,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0014",
+                  "distance_m": 0.4011234224026319,
+                  "cost": 0.5348312298701758,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          },
+          {
+            "step": 19,
+            "room": "R3",
+            "xy": [
+              -3.628922737605747,
+              4.872764693031387
+            ],
+            "detection": {
+              "det_id": "d3",
+              "label": "kettle",
+              "confidence": 0.97,
+              "bearing_deg": -111.8,
+              "distance_m": 1.08,
+              "partially_visible": false,
+              "attributes": {},
+              "relations": [
+                {
+                  "type": "on",
+                  "target": "d0"
+                }
+              ],
+              "bbox": [
+                109,
+                182,
+                54,
+                55
+              ]
+            },
+            "association": {
+              "object_id": "obj_0014",
+              "solver_choice": "obj_0014",
+              "cost": 0.2812669747963868,
+              "alternative": "new",
+              "global_gap": 0.7187330252036135,
+              "ambiguous": false,
+              "candidates": [
+                {
+                  "id": "obj_0014",
+                  "distance_m": 0.21095023109729008,
+                  "cost": 0.2812669747963868,
+                  "remote": false,
+                  "shared": [],
+                  "excluded": []
+                }
+              ]
+            },
+            "event": "matched",
+            "identity_status": "inferred"
+          }
+        ],
+        "relations": [
+          {
+            "source_id": "obj_0007",
+            "target_id": "obj_0014",
+            "type": "next_to",
+            "status": "inferred"
+          },
+          {
+            "source_id": "obj_0014",
+            "target_id": "obj_0012",
+            "type": "on",
+            "status": "inferred"
+          }
+        ],
+        "provisional": false,
+        "xy": [
+          -3.628922737605747,
+          4.872764693031387
+        ],
+        "last_seen_step": 19,
+        "missed_revisit": null,
+        "current_location_status": "known",
+        "identity_status": "inferred",
+        "detector_confidence": 0.97
+      }
+    ],
+    "scene_graph": {
+      "directed": true,
+      "multigraph": true,
+      "nodes": [
+        "obj_0001",
+        "obj_0002",
+        "obj_0003",
+        "obj_0004",
+        "obj_0005",
+        "obj_0006",
+        "obj_0007",
+        "obj_0008",
+        "obj_0009",
+        "obj_0010",
+        "obj_0011",
+        "obj_0012",
+        "obj_0013",
+        "obj_0014"
+      ],
+      "relationships": [
+        {
+          "source_id": "obj_0004",
+          "target_id": "obj_0003",
+          "type": "on",
+          "symmetric": false,
+          "first_seen_step": 4,
+          "observed_frame_count": 3,
+          "belief": {
+            "status": "inferred",
+            "last_revision_step": 5,
+            "reason": "observed_with_inferred_identity"
+          },
+          "evidence": [
+            {
+              "source": 4,
+              "room": "R2",
+              "source_det_id": "d1",
+              "target_det_id": "d0",
+              "type": "on",
+              "observed_source_id": "obj_0004",
+              "observed_target_id": "obj_0003",
+              "observation_status": "known",
+              "source_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.83,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              },
+              "target_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.91,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              }
+            },
+            {
+              "source": 5,
+              "room": "R2",
+              "source_det_id": "d1",
+              "target_det_id": "d0",
+              "type": "on",
+              "observed_source_id": "obj_0004",
+              "observed_target_id": "obj_0003",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.91,
+                "ambiguous": false,
+                "cost": 0.04807401700618714,
+                "alternative": "new",
+                "global_gap": 0.9519259829938127
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.93,
+                "ambiguous": false,
+                "cost": 0.048074017006186485,
+                "alternative": "new",
+                "global_gap": 0.9519259829938134
+              }
+            },
+            {
+              "source": 21,
+              "room": "R2",
+              "source_det_id": "d1",
+              "target_det_id": "d0",
+              "type": "on",
+              "observed_source_id": "obj_0004",
+              "observed_target_id": "obj_0003",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.9,
+                "ambiguous": false,
+                "cost": 0.20176994600562012,
+                "alternative": "new",
+                "global_gap": 0.79823005399438
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.87,
+                "ambiguous": false,
+                "cost": 0.20176994600562012,
+                "alternative": "new",
+                "global_gap": 0.79823005399438
+              }
+            }
+          ],
+          "context": [],
+          "history": [
+            {
+              "source": 4,
+              "old_status": null,
+              "new_status": "known",
+              "reason": "direct_observation_new_objects"
+            },
+            {
+              "source": 5,
+              "old_status": "known",
+              "new_status": "inferred",
+              "reason": "observed_with_inferred_identity"
+            }
+          ],
+          "observation_count": 3,
+          "last_seen_step": 21
+        },
+        {
+          "source_id": "obj_0007",
+          "target_id": "obj_0008",
+          "type": "next_to",
+          "symmetric": true,
+          "first_seen_step": 6,
+          "observed_frame_count": 2,
+          "belief": {
+            "status": "unknown",
+            "last_revision_step": 15,
+            "reason": "endpoint_not_observed"
+          },
+          "evidence": [
+            {
+              "source": 6,
+              "room": "R4",
+              "source_det_id": "d1",
+              "target_det_id": "d2",
+              "type": "next_to",
+              "observed_source_id": "obj_0007",
+              "observed_target_id": "obj_0008",
+              "observation_status": "known",
+              "source_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.81,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              },
+              "target_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              }
+            },
+            {
+              "source": 6,
+              "room": "R4",
+              "source_det_id": "d2",
+              "target_det_id": "d1",
+              "type": "next_to",
+              "observed_source_id": "obj_0008",
+              "observed_target_id": "obj_0007",
+              "observation_status": "known",
+              "source_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              },
+              "target_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.81,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              }
+            },
+            {
+              "source": 7,
+              "room": "R4",
+              "source_det_id": "d1",
+              "target_det_id": "d2",
+              "type": "next_to",
+              "observed_source_id": "obj_0007",
+              "observed_target_id": "obj_0008",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.96,
+                "ambiguous": false,
+                "cost": 0.16275407487644886,
+                "alternative": "new",
+                "global_gap": 0.8372459251235511
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.87,
+                "ambiguous": false,
+                "cost": 0.1627540748764492,
+                "alternative": "new",
+                "global_gap": 0.8372459251235509
+              }
+            },
+            {
+              "source": 7,
+              "room": "R4",
+              "source_det_id": "d2",
+              "target_det_id": "d1",
+              "type": "next_to",
+              "observed_source_id": "obj_0008",
+              "observed_target_id": "obj_0007",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.87,
+                "ambiguous": false,
+                "cost": 0.1627540748764492,
+                "alternative": "new",
+                "global_gap": 0.8372459251235509
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.96,
+                "ambiguous": false,
+                "cost": 0.16275407487644886,
+                "alternative": "new",
+                "global_gap": 0.8372459251235511
+              }
+            }
+          ],
+          "context": [
+            {
+              "source": 15,
+              "room": "R4",
+              "event": "endpoint_not_observed",
+              "endpoints": {
+                "obj_0007": "endpoint_not_observed"
+              }
+            },
+            {
+              "source": 19,
+              "room": "R3",
+              "event": "endpoint_possible_relocation",
+              "endpoints": {
+                "obj_0007": "endpoint_possible_relocation"
+              }
+            }
+          ],
+          "history": [
+            {
+              "source": 6,
+              "old_status": null,
+              "new_status": "known",
+              "reason": "direct_observation_new_objects"
+            },
+            {
+              "source": 7,
+              "old_status": "known",
+              "new_status": "inferred",
+              "reason": "observed_with_inferred_identity"
+            },
+            {
+              "source": 15,
+              "old_status": "inferred",
+              "new_status": "unknown",
+              "reason": "endpoint_not_observed"
+            }
+          ],
+          "observation_count": 4,
+          "last_seen_step": 7
+        },
+        {
+          "source_id": "obj_0007",
+          "target_id": "obj_0009",
+          "type": "on",
+          "symmetric": false,
+          "first_seen_step": 6,
+          "observed_frame_count": 2,
+          "belief": {
+            "status": "unknown",
+            "last_revision_step": 15,
+            "reason": "endpoint_not_observed"
+          },
+          "evidence": [
+            {
+              "source": 6,
+              "room": "R4",
+              "source_det_id": "d1",
+              "target_det_id": "d3",
+              "type": "on",
+              "observed_source_id": "obj_0007",
+              "observed_target_id": "obj_0009",
+              "observation_status": "known",
+              "source_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.81,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              },
+              "target_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.88,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              }
+            },
+            {
+              "source": 7,
+              "room": "R4",
+              "source_det_id": "d1",
+              "target_det_id": "d3",
+              "type": "on",
+              "observed_source_id": "obj_0007",
+              "observed_target_id": "obj_0009",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.96,
+                "ambiguous": false,
+                "cost": 0.16275407487644886,
+                "alternative": "new",
+                "global_gap": 0.8372459251235511
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.94,
+                "ambiguous": false,
+                "cost": 0.16275407487644886,
+                "alternative": "new",
+                "global_gap": 0.8372459251235511
+              }
+            }
+          ],
+          "context": [
+            {
+              "source": 15,
+              "room": "R4",
+              "event": "endpoint_not_observed",
+              "endpoints": {
+                "obj_0007": "endpoint_not_observed"
+              }
+            },
+            {
+              "source": 19,
+              "room": "R3",
+              "event": "endpoint_possible_relocation",
+              "endpoints": {
+                "obj_0007": "endpoint_possible_relocation"
+              }
+            }
+          ],
+          "history": [
+            {
+              "source": 6,
+              "old_status": null,
+              "new_status": "known",
+              "reason": "direct_observation_new_objects"
+            },
+            {
+              "source": 7,
+              "old_status": "known",
+              "new_status": "inferred",
+              "reason": "observed_with_inferred_identity"
+            },
+            {
+              "source": 15,
+              "old_status": "inferred",
+              "new_status": "unknown",
+              "reason": "endpoint_not_observed"
+            }
+          ],
+          "observation_count": 2,
+          "last_seen_step": 7
+        },
+        {
+          "source_id": "obj_0007",
+          "target_id": "obj_0012",
+          "type": "on",
+          "symmetric": false,
+          "first_seen_step": 19,
+          "observed_frame_count": 1,
+          "belief": {
+            "status": "inferred",
+            "last_revision_step": 19,
+            "reason": "observed_with_inferred_identity"
+          },
+          "evidence": [
+            {
+              "source": 19,
+              "room": "R3",
+              "source_det_id": "d1",
+              "target_det_id": "d0",
+              "type": "on",
+              "observed_source_id": "obj_0007",
+              "observed_target_id": "obj_0012",
+              "observation_status": "known",
+              "source_association": {
+                "event": "possible_relocation",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.97,
+                "ambiguous": false,
+                "cost": 0.9,
+                "alternative": "new",
+                "global_gap": 0.09999999999999987
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 0.2812669747963868,
+                "alternative": "new",
+                "global_gap": 0.718733025203613
+              }
+            }
+          ],
+          "context": [],
+          "history": [
+            {
+              "source": 19,
+              "old_status": null,
+              "new_status": "inferred",
+              "reason": "observed_with_inferred_identity"
+            }
+          ],
+          "observation_count": 1,
+          "last_seen_step": 19
+        },
+        {
+          "source_id": "obj_0007",
+          "target_id": "obj_0014",
+          "type": "next_to",
+          "symmetric": true,
+          "first_seen_step": 19,
+          "observed_frame_count": 1,
+          "belief": {
+            "status": "inferred",
+            "last_revision_step": 19,
+            "reason": "observed_with_inferred_identity"
+          },
+          "evidence": [
+            {
+              "source": 19,
+              "room": "R3",
+              "source_det_id": "d1",
+              "target_det_id": "d3",
+              "type": "next_to",
+              "observed_source_id": "obj_0007",
+              "observed_target_id": "obj_0014",
+              "observation_status": "known",
+              "source_association": {
+                "event": "possible_relocation",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.97,
+                "ambiguous": false,
+                "cost": 0.9,
+                "alternative": "new",
+                "global_gap": 0.09999999999999987
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.97,
+                "ambiguous": false,
+                "cost": 0.2812669747963868,
+                "alternative": "new",
+                "global_gap": 0.7187330252036135
+              }
+            }
+          ],
+          "context": [],
+          "history": [
+            {
+              "source": 19,
+              "old_status": null,
+              "new_status": "inferred",
+              "reason": "observed_with_inferred_identity"
+            }
+          ],
+          "observation_count": 1,
+          "last_seen_step": 19
+        },
+        {
+          "source_id": "obj_0008",
+          "target_id": "obj_0009",
+          "type": "on",
+          "symmetric": false,
+          "first_seen_step": 6,
+          "observed_frame_count": 4,
+          "belief": {
+            "status": "inferred",
+            "last_revision_step": 7,
+            "reason": "observed_with_inferred_identity"
+          },
+          "evidence": [
+            {
+              "source": 6,
+              "room": "R4",
+              "source_det_id": "d2",
+              "target_det_id": "d3",
+              "type": "on",
+              "observed_source_id": "obj_0008",
+              "observed_target_id": "obj_0009",
+              "observation_status": "known",
+              "source_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              },
+              "target_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.88,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              }
+            },
+            {
+              "source": 7,
+              "room": "R4",
+              "source_det_id": "d2",
+              "target_det_id": "d3",
+              "type": "on",
+              "observed_source_id": "obj_0008",
+              "observed_target_id": "obj_0009",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.87,
+                "ambiguous": false,
+                "cost": 0.1627540748764492,
+                "alternative": "new",
+                "global_gap": 0.8372459251235509
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.94,
+                "ambiguous": false,
+                "cost": 0.16275407487644886,
+                "alternative": "new",
+                "global_gap": 0.8372459251235511
+              }
+            },
+            {
+              "source": 15,
+              "room": "R4",
+              "source_det_id": "d1",
+              "target_det_id": "d2",
+              "type": "on",
+              "observed_source_id": "obj_0008",
+              "observed_target_id": "obj_0009",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.81,
+                "ambiguous": false,
+                "cost": 0.27487370837451147,
+                "alternative": "new",
+                "global_gap": 0.7251262916254886
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 0.274873708374511,
+                "alternative": "new",
+                "global_gap": 0.725126291625489
+              }
+            },
+            {
+              "source": 22,
+              "room": "R4",
+              "source_det_id": "d1",
+              "target_det_id": "d2",
+              "type": "on",
+              "observed_source_id": "obj_0008",
+              "observed_target_id": "obj_0009",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.96,
+                "ambiguous": false,
+                "cost": 0.41867515914953585,
+                "alternative": "new",
+                "global_gap": 0.5813248408504643
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 0.41867515914953585,
+                "alternative": "new",
+                "global_gap": 0.5813248408504643
+              }
+            }
+          ],
+          "context": [],
+          "history": [
+            {
+              "source": 6,
+              "old_status": null,
+              "new_status": "known",
+              "reason": "direct_observation_new_objects"
+            },
+            {
+              "source": 7,
+              "old_status": "known",
+              "new_status": "inferred",
+              "reason": "observed_with_inferred_identity"
+            }
+          ],
+          "observation_count": 4,
+          "last_seen_step": 22
+        },
+        {
+          "source_id": "obj_0014",
+          "target_id": "obj_0012",
+          "type": "on",
+          "symmetric": false,
+          "first_seen_step": 11,
+          "observed_frame_count": 3,
+          "belief": {
+            "status": "inferred",
+            "last_revision_step": 12,
+            "reason": "observed_with_inferred_identity"
+          },
+          "evidence": [
+            {
+              "source": 11,
+              "room": "R3",
+              "source_det_id": "d2",
+              "target_det_id": "d0",
+              "type": "on",
+              "observed_source_id": "obj_0014",
+              "observed_target_id": "obj_0012",
+              "observation_status": "known",
+              "source_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              },
+              "target_association": {
+                "event": "created",
+                "identity_status": "unknown",
+                "provisional": false,
+                "detector_confidence": 0.9,
+                "ambiguous": false,
+                "cost": 1.0,
+                "alternative": null,
+                "global_gap": null
+              }
+            },
+            {
+              "source": 12,
+              "room": "R3",
+              "source_det_id": "d2",
+              "target_det_id": "d0",
+              "type": "on",
+              "observed_source_id": "obj_0014",
+              "observed_target_id": "obj_0012",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.91,
+                "ambiguous": false,
+                "cost": 0.5348312298701758,
+                "alternative": "new",
+                "global_gap": 0.46516877012982416
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 0.5348312298701758,
+                "alternative": "new",
+                "global_gap": 0.46516877012982416
+              }
+            },
+            {
+              "source": 19,
+              "room": "R3",
+              "source_det_id": "d3",
+              "target_det_id": "d0",
+              "type": "on",
+              "observed_source_id": "obj_0014",
+              "observed_target_id": "obj_0012",
+              "observation_status": "known",
+              "source_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.97,
+                "ambiguous": false,
+                "cost": 0.2812669747963868,
+                "alternative": "new",
+                "global_gap": 0.7187330252036135
+              },
+              "target_association": {
+                "event": "matched",
+                "identity_status": "inferred",
+                "provisional": false,
+                "detector_confidence": 0.95,
+                "ambiguous": false,
+                "cost": 0.2812669747963868,
+                "alternative": "new",
+                "global_gap": 0.718733025203613
+              }
+            }
+          ],
+          "context": [],
+          "history": [
+            {
+              "source": 11,
+              "old_status": null,
+              "new_status": "known",
+              "reason": "direct_observation_new_objects"
+            },
+            {
+              "source": 12,
+              "old_status": "known",
+              "new_status": "inferred",
+              "reason": "observed_with_inferred_identity"
+            }
+          ],
+          "observation_count": 3,
+          "last_seen_step": 19
+        }
+      ]
+    },
+    "unresolved_relations": [],
+    "current_detection_map": {
+      "d0": "obj_0006",
+      "d1": "obj_0008",
+      "d2": "obj_0009"
+    },
+    "rooms": [
+      {
+        "room_id": "R0",
+        "first_seen": 0,
+        "visit_count": 1,
+        "failed_attempts": [],
+        "last_seen": 1
+      },
+      {
+        "room_id": "R1",
+        "first_seen": 2,
+        "visit_count": 5,
+        "failed_attempts": [],
+        "last_seen": 20
+      },
+      {
+        "room_id": "R2",
+        "first_seen": 4,
+        "visit_count": 2,
+        "failed_attempts": [],
+        "last_seen": 21
+      },
+      {
+        "room_id": "R3",
+        "first_seen": 11,
+        "visit_count": 2,
+        "failed_attempts": [],
+        "last_seen": 19
+      },
+      {
+        "room_id": "R4",
+        "first_seen": 6,
+        "visit_count": 3,
+        "failed_attempts": [],
+        "last_seen": 22
+      },
+      {
+        "room_id": "R5",
+        "first_seen": 8,
+        "visit_count": 3,
+        "failed_attempts": [],
+        "last_seen": 17
+      }
+    ],
+    "connections": [
+      {
+        "room_a": "R0",
+        "room_b": "R1",
+        "first_verified": 2,
+        "source": [
+          2
+        ],
+        "status": "known",
+        "traversal_count": 1,
+        "last_verified": 2
+      },
+      {
+        "room_a": "R1",
+        "room_b": "R2",
+        "first_verified": 4,
+        "source": [
+          4,
+          21
+        ],
+        "status": "known",
+        "traversal_count": 2,
+        "last_verified": 21
+      },
+      {
+        "room_a": "R1",
+        "room_b": "R3",
+        "first_verified": 11,
+        "source": [
+          11,
+          13,
+          19,
+          20
+        ],
+        "status": "known",
+        "traversal_count": 4,
+        "last_verified": 20
+      },
+      {
+        "room_a": "R1",
+        "room_b": "R5",
+        "first_verified": 10,
+        "source": [
+          10,
+          14,
+          18
+        ],
+        "status": "known",
+        "traversal_count": 3,
+        "last_verified": 18
+      },
+      {
+        "room_a": "R2",
+        "room_b": "R4",
+        "first_verified": 6,
+        "source": [
+          6,
+          22
+        ],
+        "status": "known",
+        "traversal_count": 2,
+        "last_verified": 22
+      },
+      {
+        "room_a": "R4",
+        "room_b": "R5",
+        "first_verified": 8,
+        "source": [
+          8,
+          15,
+          16
+        ],
+        "status": "known",
+        "traversal_count": 3,
+        "last_verified": 16
+      }
+    ],
+    "doorways": [
+      {
+        "room_id": "R0",
+        "direction": "N",
+        "destination": "R1",
+        "destination_status": "known",
+        "traversability": "open",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 0,
+        "last_seen": 1,
+        "last_success": 2,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 0,
+            "event": "exit_observed"
+          },
+          {
+            "source": 1,
+            "event": "exit_observed"
+          },
+          {
+            "source": 1,
+            "event": "explore",
+            "glimpses": []
+          },
+          {
+            "source": 2,
+            "event": "crossed",
+            "to": "R1"
+          }
+        ],
+        "history": [
+          {
+            "source": 2,
+            "field": "destination",
+            "reason": "crossed",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R1",
+            "new_status": "known"
+          },
+          {
+            "source": 2,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          }
+        ]
+      },
+      {
+        "room_id": "R1",
+        "direction": "E",
+        "destination": "R2",
+        "destination_status": "known",
+        "traversability": "open",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 2,
+        "last_seen": 20,
+        "last_success": 21,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 2,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "explore",
+            "glimpses": [
+              "sofa"
+            ]
+          },
+          {
+            "source": 4,
+            "event": "crossed",
+            "to": "R2"
+          },
+          {
+            "source": 10,
+            "event": "exit_observed"
+          },
+          {
+            "source": 13,
+            "event": "exit_observed"
+          },
+          {
+            "source": 18,
+            "event": "exit_observed"
+          },
+          {
+            "source": 20,
+            "event": "exit_observed"
+          },
+          {
+            "source": 21,
+            "event": "crossed",
+            "to": "R2"
+          }
+        ],
+        "history": [
+          {
+            "source": 4,
+            "field": "destination",
+            "reason": "crossed",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R2",
+            "new_status": "known"
+          },
+          {
+            "source": 4,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          }
+        ]
+      },
+      {
+        "room_id": "R1",
+        "direction": "N",
+        "destination": "R5",
+        "destination_status": "known",
+        "traversability": "open",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 2,
+        "last_seen": 20,
+        "last_success": 14,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 2,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "explore",
+            "glimpses": [
+              "bed"
+            ]
+          },
+          {
+            "source": 10,
+            "event": "reverse_crossing",
+            "from": "R5"
+          },
+          {
+            "source": 10,
+            "event": "exit_observed"
+          },
+          {
+            "source": 13,
+            "event": "exit_observed"
+          },
+          {
+            "source": 14,
+            "event": "crossed",
+            "to": "R5"
+          },
+          {
+            "source": 18,
+            "event": "reverse_crossing",
+            "from": "R5"
+          },
+          {
+            "source": 18,
+            "event": "exit_observed"
+          },
+          {
+            "source": 20,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 10,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R5",
+            "new_status": "inferred"
+          },
+          {
+            "source": 14,
+            "field": "destination",
+            "reason": "crossed",
+            "old": "R5",
+            "old_status": "inferred",
+            "new": "R5",
+            "new_status": "known"
+          },
+          {
+            "source": 14,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          }
+        ]
+      },
+      {
+        "room_id": "R1",
+        "direction": "S",
+        "destination": "R0",
+        "destination_status": "inferred",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": false,
+        "first_seen": 2,
+        "last_seen": 20,
+        "last_success": null,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 2,
+            "event": "reverse_crossing",
+            "from": "R0"
+          },
+          {
+            "source": 2,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "explore",
+            "glimpses": []
+          },
+          {
+            "source": 10,
+            "event": "exit_observed"
+          },
+          {
+            "source": 13,
+            "event": "exit_observed"
+          },
+          {
+            "source": 18,
+            "event": "exit_observed"
+          },
+          {
+            "source": 20,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 2,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R0",
+            "new_status": "inferred"
+          }
+        ]
+      },
+      {
+        "room_id": "R1",
+        "direction": "W",
+        "destination": "R3",
+        "destination_status": "known",
+        "traversability": "open",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 2,
+        "last_seen": 20,
+        "last_success": 19,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 2,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "exit_observed"
+          },
+          {
+            "source": 3,
+            "event": "explore",
+            "glimpses": [
+              "counter",
+              "fridge"
+            ]
+          },
+          {
+            "source": 10,
+            "event": "exit_observed"
+          },
+          {
+            "source": 11,
+            "event": "crossed",
+            "to": "R3"
+          },
+          {
+            "source": 13,
+            "event": "reverse_crossing",
+            "from": "R3"
+          },
+          {
+            "source": 13,
+            "event": "exit_observed"
+          },
+          {
+            "source": 18,
+            "event": "exit_observed"
+          },
+          {
+            "source": 19,
+            "event": "crossed",
+            "to": "R3"
+          },
+          {
+            "source": 20,
+            "event": "reverse_crossing",
+            "from": "R3"
+          },
+          {
+            "source": 20,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 11,
+            "field": "destination",
+            "reason": "crossed",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R3",
+            "new_status": "known"
+          },
+          {
+            "source": 11,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          }
+        ]
+      },
+      {
+        "room_id": "R2",
+        "direction": "N",
+        "destination": "R4",
+        "destination_status": "known",
+        "traversability": "open",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 4,
+        "last_seen": 21,
+        "last_success": 22,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 4,
+            "event": "exit_observed"
+          },
+          {
+            "source": 5,
+            "event": "exit_observed"
+          },
+          {
+            "source": 5,
+            "event": "explore",
+            "glimpses": [
+              "dining_table"
+            ]
+          },
+          {
+            "source": 6,
+            "event": "crossed",
+            "to": "R4"
+          },
+          {
+            "source": 21,
+            "event": "exit_observed"
+          },
+          {
+            "source": 22,
+            "event": "crossed",
+            "to": "R4"
+          }
+        ],
+        "history": [
+          {
+            "source": 6,
+            "field": "destination",
+            "reason": "crossed",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R4",
+            "new_status": "known"
+          },
+          {
+            "source": 6,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          }
+        ]
+      },
+      {
+        "room_id": "R2",
+        "direction": "W",
+        "destination": "R1",
+        "destination_status": "inferred",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": false,
+        "first_seen": 4,
+        "last_seen": 21,
+        "last_success": null,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 4,
+            "event": "reverse_crossing",
+            "from": "R1"
+          },
+          {
+            "source": 4,
+            "event": "exit_observed"
+          },
+          {
+            "source": 5,
+            "event": "exit_observed"
+          },
+          {
+            "source": 5,
+            "event": "explore",
+            "glimpses": []
+          },
+          {
+            "source": 21,
+            "event": "reverse_crossing",
+            "from": "R1"
+          },
+          {
+            "source": 21,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 4,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R1",
+            "new_status": "inferred"
+          }
+        ]
+      },
+      {
+        "room_id": "R3",
+        "direction": "E",
+        "destination": "R1",
+        "destination_status": "known",
+        "traversability": "open",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 11,
+        "last_seen": 19,
+        "last_success": 20,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 11,
+            "event": "reverse_crossing",
+            "from": "R1"
+          },
+          {
+            "source": 11,
+            "event": "exit_observed"
+          },
+          {
+            "source": 12,
+            "event": "exit_observed"
+          },
+          {
+            "source": 12,
+            "event": "explore",
+            "glimpses": []
+          },
+          {
+            "source": 13,
+            "event": "crossed",
+            "to": "R1"
+          },
+          {
+            "source": 19,
+            "event": "reverse_crossing",
+            "from": "R1"
+          },
+          {
+            "source": 19,
+            "event": "exit_observed"
+          },
+          {
+            "source": 20,
+            "event": "crossed",
+            "to": "R1"
+          }
+        ],
+        "history": [
+          {
+            "source": 11,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R1",
+            "new_status": "inferred"
+          },
+          {
+            "source": 13,
+            "field": "destination",
+            "reason": "crossed",
+            "old": "R1",
+            "old_status": "inferred",
+            "new": "R1",
+            "new_status": "known"
+          },
+          {
+            "source": 13,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          }
+        ]
+      },
+      {
+        "room_id": "R4",
+        "direction": "S",
+        "destination": "R2",
+        "destination_status": "inferred",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": false,
+        "first_seen": 6,
+        "last_seen": 22,
+        "last_success": null,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 6,
+            "event": "reverse_crossing",
+            "from": "R2"
+          },
+          {
+            "source": 6,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "explore",
+            "glimpses": [
+              "sofa"
+            ]
+          },
+          {
+            "source": 15,
+            "event": "exit_observed"
+          },
+          {
+            "source": 22,
+            "event": "reverse_crossing",
+            "from": "R2"
+          },
+          {
+            "source": 22,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 6,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R2",
+            "new_status": "inferred"
+          }
+        ]
+      },
+      {
+        "room_id": "R4",
+        "direction": "W",
+        "destination": "R5",
+        "destination_status": "known",
+        "traversability": "unknown",
+        "traversability_status": "unknown",
+        "ever_traversed": true,
+        "first_seen": 6,
+        "last_seen": 22,
+        "last_success": 16,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 6,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "exit_observed"
+          },
+          {
+            "source": 7,
+            "event": "explore",
+            "glimpses": [
+              "bed"
+            ]
+          },
+          {
+            "source": 8,
+            "event": "crossed",
+            "to": "R5"
+          },
+          {
+            "source": 15,
+            "event": "reverse_crossing",
+            "from": "R5"
+          },
+          {
+            "source": 15,
+            "event": "exit_observed"
+          },
+          {
+            "source": 16,
+            "event": "crossed",
+            "to": "R5"
+          },
+          {
+            "source": 22,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 8,
+            "field": "destination",
+            "reason": "crossed",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R5",
+            "new_status": "known"
+          },
+          {
+            "source": 8,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          },
+          {
+            "source": 17,
+            "field": "traversability",
+            "reason": "possible_shared_lock",
+            "old": "open",
+            "old_status": "known",
+            "new": "unknown",
+            "new_status": "unknown"
+          }
+        ]
+      },
+      {
+        "room_id": "R5",
+        "direction": "E",
+        "destination": "R4",
+        "destination_status": "known",
+        "traversability": "blocked",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 8,
+        "last_seen": 17,
+        "last_success": 15,
+        "last_failure": 17,
+        "evidence": [
+          {
+            "source": 8,
+            "event": "reverse_crossing",
+            "from": "R4"
+          },
+          {
+            "source": 8,
+            "event": "exit_observed"
+          },
+          {
+            "source": 9,
+            "event": "exit_observed"
+          },
+          {
+            "source": 9,
+            "event": "explore",
+            "glimpses": [
+              "dining_table"
+            ]
+          },
+          {
+            "source": 14,
+            "event": "exit_observed"
+          },
+          {
+            "source": 15,
+            "event": "crossed",
+            "to": "R4"
+          },
+          {
+            "source": 16,
+            "event": "reverse_crossing",
+            "from": "R4"
+          },
+          {
+            "source": 16,
+            "event": "exit_observed"
+          },
+          {
+            "source": 17,
+            "event": "failed",
+            "direction": "E",
+            "reason": "door_locked"
+          },
+          {
+            "source": 17,
+            "event": "exit_observed"
+          }
+        ],
+        "history": [
+          {
+            "source": 8,
+            "field": "destination",
+            "reason": "reverse_crossing",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R4",
+            "new_status": "inferred"
+          },
+          {
+            "source": 15,
+            "field": "destination",
+            "reason": "crossed",
+            "old": "R4",
+            "old_status": "inferred",
+            "new": "R4",
+            "new_status": "known"
+          },
+          {
+            "source": 15,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          },
+          {
+            "source": 17,
+            "field": "traversability",
+            "reason": "door_locked",
+            "old": "open",
+            "old_status": "known",
+            "new": "blocked",
+            "new_status": "known",
+            "prior_belief": "contradicted"
+          }
+        ]
+      },
+      {
+        "room_id": "R5",
+        "direction": "S",
+        "destination": "R1",
+        "destination_status": "known",
+        "traversability": "open",
+        "traversability_status": "known",
+        "ever_traversed": true,
+        "first_seen": 8,
+        "last_seen": 17,
+        "last_success": 18,
+        "last_failure": null,
+        "evidence": [
+          {
+            "source": 8,
+            "event": "exit_observed"
+          },
+          {
+            "source": 9,
+            "event": "exit_observed"
+          },
+          {
+            "source": 9,
+            "event": "explore",
+            "glimpses": []
+          },
+          {
+            "source": 10,
+            "event": "crossed",
+            "to": "R1"
+          },
+          {
+            "source": 14,
+            "event": "reverse_crossing",
+            "from": "R1"
+          },
+          {
+            "source": 14,
+            "event": "exit_observed"
+          },
+          {
+            "source": 16,
+            "event": "exit_observed"
+          },
+          {
+            "source": 17,
+            "event": "exit_observed"
+          },
+          {
+            "source": 18,
+            "event": "crossed",
+            "to": "R1"
+          }
+        ],
+        "history": [
+          {
+            "source": 10,
+            "field": "destination",
+            "reason": "crossed",
+            "old": null,
+            "old_status": "unknown",
+            "new": "R1",
+            "new_status": "known"
+          },
+          {
+            "source": 10,
+            "field": "traversability",
+            "reason": "crossed",
+            "old": "unknown",
+            "old_status": "unknown",
+            "new": "open",
+            "new_status": "known"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "ok",
+  "note": ""
 }
