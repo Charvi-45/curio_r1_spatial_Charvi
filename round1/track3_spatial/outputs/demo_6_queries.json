@@ -1,7 +1,90 @@
 {
   "demo": "6_queries",
   "input": "end of sequence",
-  "output": null,
-  "status": "not_implemented",
+  "output": {
+    "reachable_from_R0": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "route_R0_to_R4": [
+      "R0",
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "red_cup_last_seen": {
+      "query": {
+        "label": "cup",
+        "attributes": {
+          "color": "red"
+        }
+      },
+      "matches": [
+        {
+          "id": "obj_0007",
+          "label": "cup",
+          "attributes": {
+            "color": "red"
+          },
+          "attribute_sources": {
+            "color": 19
+          },
+          "last_seen_step": 19,
+          "last_observed_room": "R3",
+          "xy": [
+            -3.930680250256361,
+            4.865055569961227
+          ],
+          "detector_confidence": 0.97,
+          "identity_status": "inferred",
+          "provisional": false,
+          "current_location_status": "known",
+          "association": {
+            "object_id": "obj_0007",
+            "solver_choice": "obj_0007",
+            "cost": 0.9,
+            "alternative": "new",
+            "global_gap": 0.09999999999999987,
+            "ambiguous": false,
+            "candidates": [
+              {
+                "id": "obj_0007",
+                "distance_m": 8.487957035268987,
+                "cost": 0.9,
+                "remote": true,
+                "shared": [
+                  "color"
+                ],
+                "excluded": []
+              }
+            ],
+            "event": "possible_relocation"
+          },
+          "ambiguous_steps": [],
+          "relocations": [
+            {
+              "step": 19,
+              "room": "R3",
+              "previous_room": "R4",
+              "previous_step": 7,
+              "missed_revisit": 15,
+              "status": "inferred"
+            }
+          ],
+          "source": 19,
+          "detection_id": "d1",
+          "previous_location": "R4",
+          "previous_seen_step": 7
+        }
+      ],
+      "unresolved_candidates": [],
+      "resolution": "unique",
+      "ambiguous": false
+    }
+  },
+  "status": "ok",
   "note": ""
 }
