@@ -1,0 +1,830 @@
+{
+  "graph": {
+    "directed": true,
+    "multigraph": true,
+    "nodes": [
+      "obj_0001",
+      "obj_0002",
+      "obj_0003",
+      "obj_0004",
+      "obj_0005",
+      "obj_0006",
+      "obj_0007",
+      "obj_0008",
+      "obj_0009",
+      "obj_0010",
+      "obj_0011",
+      "obj_0012",
+      "obj_0013",
+      "obj_0014"
+    ],
+    "relationships": [
+      {
+        "source_id": "obj_0004",
+        "target_id": "obj_0003",
+        "type": "on",
+        "symmetric": false,
+        "first_seen_step": 4,
+        "observed_frame_count": 3,
+        "belief": {
+          "status": "inferred",
+          "last_revision_step": 5,
+          "reason": "observed_with_inferred_identity"
+        },
+        "evidence": [
+          {
+            "source": 4,
+            "room": "R2",
+            "source_det_id": "d1",
+            "target_det_id": "d0",
+            "type": "on",
+            "observed_source_id": "obj_0004",
+            "observed_target_id": "obj_0003",
+            "observation_status": "known",
+            "source_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.83,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            },
+            "target_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.91,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            }
+          },
+          {
+            "source": 5,
+            "room": "R2",
+            "source_det_id": "d1",
+            "target_det_id": "d0",
+            "type": "on",
+            "observed_source_id": "obj_0004",
+            "observed_target_id": "obj_0003",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.91,
+              "ambiguous": false,
+              "cost": 0.04807401700618714,
+              "alternative": "new",
+              "global_gap": 0.9519259829938127
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.93,
+              "ambiguous": false,
+              "cost": 0.048074017006186485,
+              "alternative": "new",
+              "global_gap": 0.9519259829938134
+            }
+          },
+          {
+            "source": 21,
+            "room": "R2",
+            "source_det_id": "d1",
+            "target_det_id": "d0",
+            "type": "on",
+            "observed_source_id": "obj_0004",
+            "observed_target_id": "obj_0003",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.9,
+              "ambiguous": false,
+              "cost": 0.20176994600562012,
+              "alternative": "new",
+              "global_gap": 0.79823005399438
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.87,
+              "ambiguous": false,
+              "cost": 0.20176994600562012,
+              "alternative": "new",
+              "global_gap": 0.79823005399438
+            }
+          }
+        ],
+        "context": [],
+        "history": [
+          {
+            "source": 4,
+            "old_status": null,
+            "new_status": "known",
+            "reason": "direct_observation_new_objects"
+          },
+          {
+            "source": 5,
+            "old_status": "known",
+            "new_status": "inferred",
+            "reason": "observed_with_inferred_identity"
+          }
+        ],
+        "directed_detection_count": 3,
+        "observation_count": 3,
+        "last_seen_step": 21
+      },
+      {
+        "source_id": "obj_0007",
+        "target_id": "obj_0008",
+        "type": "next_to",
+        "symmetric": true,
+        "first_seen_step": 6,
+        "observed_frame_count": 2,
+        "belief": {
+          "status": "unknown",
+          "last_revision_step": 15,
+          "reason": "endpoint_not_observed"
+        },
+        "evidence": [
+          {
+            "source": 6,
+            "room": "R4",
+            "source_det_id": "d1",
+            "target_det_id": "d2",
+            "type": "next_to",
+            "observed_source_id": "obj_0007",
+            "observed_target_id": "obj_0008",
+            "observation_status": "known",
+            "source_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.81,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            },
+            "target_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            }
+          },
+          {
+            "source": 6,
+            "room": "R4",
+            "source_det_id": "d2",
+            "target_det_id": "d1",
+            "type": "next_to",
+            "observed_source_id": "obj_0008",
+            "observed_target_id": "obj_0007",
+            "observation_status": "known",
+            "source_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            },
+            "target_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.81,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            }
+          },
+          {
+            "source": 7,
+            "room": "R4",
+            "source_det_id": "d1",
+            "target_det_id": "d2",
+            "type": "next_to",
+            "observed_source_id": "obj_0007",
+            "observed_target_id": "obj_0008",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.96,
+              "ambiguous": false,
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.87,
+              "ambiguous": false,
+              "cost": 0.1627540748764492,
+              "alternative": "new",
+              "global_gap": 0.8372459251235509
+            }
+          },
+          {
+            "source": 7,
+            "room": "R4",
+            "source_det_id": "d2",
+            "target_det_id": "d1",
+            "type": "next_to",
+            "observed_source_id": "obj_0008",
+            "observed_target_id": "obj_0007",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.87,
+              "ambiguous": false,
+              "cost": 0.1627540748764492,
+              "alternative": "new",
+              "global_gap": 0.8372459251235509
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.96,
+              "ambiguous": false,
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511
+            }
+          }
+        ],
+        "context": [
+          {
+            "source": 15,
+            "room": "R4",
+            "event": "endpoint_not_observed",
+            "endpoints": {
+              "obj_0007": "endpoint_not_observed"
+            }
+          },
+          {
+            "source": 19,
+            "room": "R3",
+            "event": "endpoint_possible_relocation",
+            "endpoints": {
+              "obj_0007": "endpoint_possible_relocation"
+            }
+          }
+        ],
+        "history": [
+          {
+            "source": 6,
+            "old_status": null,
+            "new_status": "known",
+            "reason": "direct_observation_new_objects"
+          },
+          {
+            "source": 7,
+            "old_status": "known",
+            "new_status": "inferred",
+            "reason": "observed_with_inferred_identity"
+          },
+          {
+            "source": 15,
+            "old_status": "inferred",
+            "new_status": "unknown",
+            "reason": "endpoint_not_observed"
+          }
+        ],
+        "directed_detection_count": 4,
+        "observation_count": 2,
+        "last_seen_step": 7
+      },
+      {
+        "source_id": "obj_0007",
+        "target_id": "obj_0009",
+        "type": "on",
+        "symmetric": false,
+        "first_seen_step": 6,
+        "observed_frame_count": 2,
+        "belief": {
+          "status": "unknown",
+          "last_revision_step": 15,
+          "reason": "endpoint_not_observed"
+        },
+        "evidence": [
+          {
+            "source": 6,
+            "room": "R4",
+            "source_det_id": "d1",
+            "target_det_id": "d3",
+            "type": "on",
+            "observed_source_id": "obj_0007",
+            "observed_target_id": "obj_0009",
+            "observation_status": "known",
+            "source_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.81,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            },
+            "target_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.88,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            }
+          },
+          {
+            "source": 7,
+            "room": "R4",
+            "source_det_id": "d1",
+            "target_det_id": "d3",
+            "type": "on",
+            "observed_source_id": "obj_0007",
+            "observed_target_id": "obj_0009",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.96,
+              "ambiguous": false,
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.94,
+              "ambiguous": false,
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511
+            }
+          }
+        ],
+        "context": [
+          {
+            "source": 15,
+            "room": "R4",
+            "event": "endpoint_not_observed",
+            "endpoints": {
+              "obj_0007": "endpoint_not_observed"
+            }
+          },
+          {
+            "source": 19,
+            "room": "R3",
+            "event": "endpoint_possible_relocation",
+            "endpoints": {
+              "obj_0007": "endpoint_possible_relocation"
+            }
+          }
+        ],
+        "history": [
+          {
+            "source": 6,
+            "old_status": null,
+            "new_status": "known",
+            "reason": "direct_observation_new_objects"
+          },
+          {
+            "source": 7,
+            "old_status": "known",
+            "new_status": "inferred",
+            "reason": "observed_with_inferred_identity"
+          },
+          {
+            "source": 15,
+            "old_status": "inferred",
+            "new_status": "unknown",
+            "reason": "endpoint_not_observed"
+          }
+        ],
+        "directed_detection_count": 2,
+        "observation_count": 2,
+        "last_seen_step": 7
+      },
+      {
+        "source_id": "obj_0007",
+        "target_id": "obj_0012",
+        "type": "on",
+        "symmetric": false,
+        "first_seen_step": 19,
+        "observed_frame_count": 1,
+        "belief": {
+          "status": "inferred",
+          "last_revision_step": 19,
+          "reason": "observed_with_inferred_identity"
+        },
+        "evidence": [
+          {
+            "source": 19,
+            "room": "R3",
+            "source_det_id": "d1",
+            "target_det_id": "d0",
+            "type": "on",
+            "observed_source_id": "obj_0007",
+            "observed_target_id": "obj_0012",
+            "observation_status": "known",
+            "source_association": {
+              "event": "possible_relocation",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.97,
+              "ambiguous": false,
+              "cost": 0.9,
+              "alternative": "new",
+              "global_gap": 0.09999999999999987
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 0.2812669747963868,
+              "alternative": "new",
+              "global_gap": 0.718733025203613
+            }
+          }
+        ],
+        "context": [],
+        "history": [
+          {
+            "source": 19,
+            "old_status": null,
+            "new_status": "inferred",
+            "reason": "observed_with_inferred_identity"
+          }
+        ],
+        "directed_detection_count": 1,
+        "observation_count": 1,
+        "last_seen_step": 19
+      },
+      {
+        "source_id": "obj_0007",
+        "target_id": "obj_0014",
+        "type": "next_to",
+        "symmetric": true,
+        "first_seen_step": 19,
+        "observed_frame_count": 1,
+        "belief": {
+          "status": "inferred",
+          "last_revision_step": 19,
+          "reason": "observed_with_inferred_identity"
+        },
+        "evidence": [
+          {
+            "source": 19,
+            "room": "R3",
+            "source_det_id": "d1",
+            "target_det_id": "d3",
+            "type": "next_to",
+            "observed_source_id": "obj_0007",
+            "observed_target_id": "obj_0014",
+            "observation_status": "known",
+            "source_association": {
+              "event": "possible_relocation",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.97,
+              "ambiguous": false,
+              "cost": 0.9,
+              "alternative": "new",
+              "global_gap": 0.09999999999999987
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.97,
+              "ambiguous": false,
+              "cost": 0.2812669747963868,
+              "alternative": "new",
+              "global_gap": 0.7187330252036135
+            }
+          }
+        ],
+        "context": [],
+        "history": [
+          {
+            "source": 19,
+            "old_status": null,
+            "new_status": "inferred",
+            "reason": "observed_with_inferred_identity"
+          }
+        ],
+        "directed_detection_count": 1,
+        "observation_count": 1,
+        "last_seen_step": 19
+      },
+      {
+        "source_id": "obj_0008",
+        "target_id": "obj_0009",
+        "type": "on",
+        "symmetric": false,
+        "first_seen_step": 6,
+        "observed_frame_count": 4,
+        "belief": {
+          "status": "inferred",
+          "last_revision_step": 7,
+          "reason": "observed_with_inferred_identity"
+        },
+        "evidence": [
+          {
+            "source": 6,
+            "room": "R4",
+            "source_det_id": "d2",
+            "target_det_id": "d3",
+            "type": "on",
+            "observed_source_id": "obj_0008",
+            "observed_target_id": "obj_0009",
+            "observation_status": "known",
+            "source_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            },
+            "target_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.88,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            }
+          },
+          {
+            "source": 7,
+            "room": "R4",
+            "source_det_id": "d2",
+            "target_det_id": "d3",
+            "type": "on",
+            "observed_source_id": "obj_0008",
+            "observed_target_id": "obj_0009",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.87,
+              "ambiguous": false,
+              "cost": 0.1627540748764492,
+              "alternative": "new",
+              "global_gap": 0.8372459251235509
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.94,
+              "ambiguous": false,
+              "cost": 0.16275407487644886,
+              "alternative": "new",
+              "global_gap": 0.8372459251235511
+            }
+          },
+          {
+            "source": 15,
+            "room": "R4",
+            "source_det_id": "d1",
+            "target_det_id": "d2",
+            "type": "on",
+            "observed_source_id": "obj_0008",
+            "observed_target_id": "obj_0009",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.81,
+              "ambiguous": false,
+              "cost": 0.27487370837451147,
+              "alternative": "new",
+              "global_gap": 0.7251262916254886
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 0.274873708374511,
+              "alternative": "new",
+              "global_gap": 0.725126291625489
+            }
+          },
+          {
+            "source": 22,
+            "room": "R4",
+            "source_det_id": "d1",
+            "target_det_id": "d2",
+            "type": "on",
+            "observed_source_id": "obj_0008",
+            "observed_target_id": "obj_0009",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.96,
+              "ambiguous": false,
+              "cost": 0.41867515914953585,
+              "alternative": "new",
+              "global_gap": 0.5813248408504643
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 0.41867515914953585,
+              "alternative": "new",
+              "global_gap": 0.5813248408504643
+            }
+          }
+        ],
+        "context": [],
+        "history": [
+          {
+            "source": 6,
+            "old_status": null,
+            "new_status": "known",
+            "reason": "direct_observation_new_objects"
+          },
+          {
+            "source": 7,
+            "old_status": "known",
+            "new_status": "inferred",
+            "reason": "observed_with_inferred_identity"
+          }
+        ],
+        "directed_detection_count": 4,
+        "observation_count": 4,
+        "last_seen_step": 22
+      },
+      {
+        "source_id": "obj_0014",
+        "target_id": "obj_0012",
+        "type": "on",
+        "symmetric": false,
+        "first_seen_step": 11,
+        "observed_frame_count": 3,
+        "belief": {
+          "status": "inferred",
+          "last_revision_step": 12,
+          "reason": "observed_with_inferred_identity"
+        },
+        "evidence": [
+          {
+            "source": 11,
+            "room": "R3",
+            "source_det_id": "d2",
+            "target_det_id": "d0",
+            "type": "on",
+            "observed_source_id": "obj_0014",
+            "observed_target_id": "obj_0012",
+            "observation_status": "known",
+            "source_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            },
+            "target_association": {
+              "event": "created",
+              "identity_status": "unknown",
+              "provisional": false,
+              "detector_confidence": 0.9,
+              "ambiguous": false,
+              "cost": 1.0,
+              "alternative": null,
+              "global_gap": null
+            }
+          },
+          {
+            "source": 12,
+            "room": "R3",
+            "source_det_id": "d2",
+            "target_det_id": "d0",
+            "type": "on",
+            "observed_source_id": "obj_0014",
+            "observed_target_id": "obj_0012",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.91,
+              "ambiguous": false,
+              "cost": 0.5348312298701758,
+              "alternative": "new",
+              "global_gap": 0.46516877012982416
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 0.5348312298701758,
+              "alternative": "new",
+              "global_gap": 0.46516877012982416
+            }
+          },
+          {
+            "source": 19,
+            "room": "R3",
+            "source_det_id": "d3",
+            "target_det_id": "d0",
+            "type": "on",
+            "observed_source_id": "obj_0014",
+            "observed_target_id": "obj_0012",
+            "observation_status": "known",
+            "source_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.97,
+              "ambiguous": false,
+              "cost": 0.2812669747963868,
+              "alternative": "new",
+              "global_gap": 0.7187330252036135
+            },
+            "target_association": {
+              "event": "matched",
+              "identity_status": "inferred",
+              "provisional": false,
+              "detector_confidence": 0.95,
+              "ambiguous": false,
+              "cost": 0.2812669747963868,
+              "alternative": "new",
+              "global_gap": 0.718733025203613
+            }
+          }
+        ],
+        "context": [],
+        "history": [
+          {
+            "source": 11,
+            "old_status": null,
+            "new_status": "known",
+            "reason": "direct_observation_new_objects"
+          },
+          {
+            "source": 12,
+            "old_status": "known",
+            "new_status": "inferred",
+            "reason": "observed_with_inferred_identity"
+          }
+        ],
+        "directed_detection_count": 3,
+        "observation_count": 3,
+        "last_seen_step": 19
+      }
+    ]
+  },
+  "unresolved": []
+}

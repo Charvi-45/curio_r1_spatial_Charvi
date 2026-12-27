@@ -1,0 +1,77 @@
+[
+  {
+    "room_a": "R0",
+    "room_b": "R1",
+    "first_verified": 2,
+    "source": [
+      2
+    ],
+    "status": "known",
+    "traversal_count": 1,
+    "last_verified": 2
+  },
+  {
+    "room_a": "R1",
+    "room_b": "R2",
+    "first_verified": 4,
+    "source": [
+      4,
+      21
+    ],
+    "status": "known",
+    "traversal_count": 2,
+    "last_verified": 21
+  },
+  {
+    "room_a": "R1",
+    "room_b": "R3",
+    "first_verified": 11,
+    "source": [
+      11,
+      13,
+      19,
+      20
+    ],
+    "status": "known",
+    "traversal_count": 4,
+    "last_verified": 20
+  },
+  {
+    "room_a": "R1",
+    "room_b": "R5",
+    "first_verified": 10,
+    "source": [
+      10,
+      14,
+      18
+    ],
+    "status": "known",
+    "traversal_count": 3,
+    "last_verified": 18
+  },
+  {
+    "room_a": "R2",
+    "room_b": "R4",
+    "first_verified": 6,
+    "source": [
+      6,
+      22
+    ],
+    "status": "known",
+    "traversal_count": 2,
+    "last_verified": 22
+  },
+  {
+    "room_a": "R4",
+    "room_b": "R5",
+    "first_verified": 8,
+    "source": [
+      8,
+      15,
+      16
+    ],
+    "status": "known",
+    "traversal_count": 3,
+    "last_verified": 16
+  }
+]

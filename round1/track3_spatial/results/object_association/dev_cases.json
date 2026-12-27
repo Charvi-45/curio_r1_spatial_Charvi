@@ -1,0 +1,506 @@
+{
+  "noise": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "twins": {
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "labels": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "new": {
+    "expected": [
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false,
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "competition": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "attributes": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "partial": {
+    "expected": [
+      [
+        "a"
+      ],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "relocation": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "lookalike": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "passed": false
+  },
+  "near_tie": {
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false
+      ],
+      [
+        true
+      ]
+    ],
+    "passed": false
+  },
+  "greedy_trap": {
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "empty": {
+    "expected": [
+      [],
+      []
+    ],
+    "actual": [
+      [],
+      []
+    ],
+    "ambiguous": [
+      [],
+      []
+    ],
+    "passed": true
+  },
+  "crossing": {
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "passed": false
+  },
+  "replacement": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": false
+  },
+  "tie": {
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false
+      ],
+      [
+        true
+      ]
+    ],
+    "passed": false
+  },
+  "adjacent_rooms": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  }
+}

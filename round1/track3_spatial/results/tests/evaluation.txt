@@ -1,0 +1,13 @@
+test_bits (test_bayesian_frontiers.BayesianTests) ... ok
+test_controls_and_diagnostics (test_bayesian_frontiers.BayesianTests) ... ok
+test_deterministic_generation_and_control (test_bayesian_frontiers.BayesianTests) ... ok
+test_locks (test_bayesian_frontiers.BayesianTests) ... ok
+test_physical_and_directional (test_bayesian_frontiers.BayesianTests) ... ok
+test_prior (test_bayesian_frontiers.BayesianTests) ... ok
+test_replay_isolation (test_bayesian_frontiers.BayesianTests) ... ok
+test_unresolved_then_paired (test_bayesian_frontiers.BayesianTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.214s
+
+OK

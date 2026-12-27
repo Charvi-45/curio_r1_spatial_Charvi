@@ -1,0 +1,6 @@
+method,detections,tracks,ambiguous,predicted_moves,median_ms
+full,51,14,0,1,4.0233
+no_color,51,15,0,0,4.1157
+no_distance,51,14,0,1,4.1782
+no_room,51,15,0,0,4.2592
+greedy,51,14,0,1,5.8035

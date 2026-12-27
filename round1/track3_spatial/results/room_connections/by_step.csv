@@ -1,0 +1,116 @@
+step,metric,tp,fp,fn,precision,recall,f1
+0,Visited rooms,1,0,0,1.0,1.0,1.0
+0,Physical connections,0,0,0,,,
+0,Directions ever crossed,0,0,0,,,
+0,Verified open directions,0,0,0,,,
+0,Lock transitions,0,0,0,,,
+1,Visited rooms,1,0,0,1.0,1.0,1.0
+1,Physical connections,0,0,0,,,
+1,Directions ever crossed,0,0,0,,,
+1,Verified open directions,0,0,0,,,
+1,Lock transitions,0,0,0,,,
+2,Visited rooms,2,0,0,1.0,1.0,1.0
+2,Physical connections,1,0,0,1.0,1.0,1.0
+2,Directions ever crossed,1,0,0,1.0,1.0,1.0
+2,Verified open directions,1,0,0,1.0,1.0,1.0
+2,Lock transitions,0,0,0,,,
+3,Visited rooms,2,0,0,1.0,1.0,1.0
+3,Physical connections,1,0,0,1.0,1.0,1.0
+3,Directions ever crossed,1,0,0,1.0,1.0,1.0
+3,Verified open directions,1,0,0,1.0,1.0,1.0
+3,Lock transitions,0,0,0,,,
+4,Visited rooms,3,0,0,1.0,1.0,1.0
+4,Physical connections,2,0,0,1.0,1.0,1.0
+4,Directions ever crossed,2,0,0,1.0,1.0,1.0
+4,Verified open directions,2,0,0,1.0,1.0,1.0
+4,Lock transitions,0,0,0,,,
+5,Visited rooms,3,0,0,1.0,1.0,1.0
+5,Physical connections,2,0,0,1.0,1.0,1.0
+5,Directions ever crossed,2,0,0,1.0,1.0,1.0
+5,Verified open directions,2,0,0,1.0,1.0,1.0
+5,Lock transitions,0,0,0,,,
+6,Visited rooms,4,0,0,1.0,1.0,1.0
+6,Physical connections,3,0,0,1.0,1.0,1.0
+6,Directions ever crossed,3,0,0,1.0,1.0,1.0
+6,Verified open directions,3,0,0,1.0,1.0,1.0
+6,Lock transitions,0,0,0,,,
+7,Visited rooms,4,0,0,1.0,1.0,1.0
+7,Physical connections,3,0,0,1.0,1.0,1.0
+7,Directions ever crossed,3,0,0,1.0,1.0,1.0
+7,Verified open directions,3,0,0,1.0,1.0,1.0
+7,Lock transitions,0,0,0,,,
+8,Visited rooms,5,0,0,1.0,1.0,1.0
+8,Physical connections,4,0,0,1.0,1.0,1.0
+8,Directions ever crossed,4,0,0,1.0,1.0,1.0
+8,Verified open directions,4,0,0,1.0,1.0,1.0
+8,Lock transitions,0,0,0,,,
+9,Visited rooms,5,0,0,1.0,1.0,1.0
+9,Physical connections,4,0,0,1.0,1.0,1.0
+9,Directions ever crossed,4,0,0,1.0,1.0,1.0
+9,Verified open directions,4,0,0,1.0,1.0,1.0
+9,Lock transitions,0,0,0,,,
+10,Visited rooms,5,0,0,1.0,1.0,1.0
+10,Physical connections,5,0,0,1.0,1.0,1.0
+10,Directions ever crossed,5,0,0,1.0,1.0,1.0
+10,Verified open directions,5,0,0,1.0,1.0,1.0
+10,Lock transitions,0,0,0,,,
+11,Visited rooms,6,0,0,1.0,1.0,1.0
+11,Physical connections,6,0,0,1.0,1.0,1.0
+11,Directions ever crossed,6,0,0,1.0,1.0,1.0
+11,Verified open directions,6,0,0,1.0,1.0,1.0
+11,Lock transitions,0,0,0,,,
+12,Visited rooms,6,0,0,1.0,1.0,1.0
+12,Physical connections,6,0,0,1.0,1.0,1.0
+12,Directions ever crossed,6,0,0,1.0,1.0,1.0
+12,Verified open directions,6,0,0,1.0,1.0,1.0
+12,Lock transitions,0,0,0,,,
+13,Visited rooms,6,0,0,1.0,1.0,1.0
+13,Physical connections,6,0,0,1.0,1.0,1.0
+13,Directions ever crossed,7,0,0,1.0,1.0,1.0
+13,Verified open directions,7,0,0,1.0,1.0,1.0
+13,Lock transitions,0,0,0,,,
+14,Visited rooms,6,0,0,1.0,1.0,1.0
+14,Physical connections,6,0,0,1.0,1.0,1.0
+14,Directions ever crossed,8,0,0,1.0,1.0,1.0
+14,Verified open directions,8,0,0,1.0,1.0,1.0
+14,Lock transitions,0,0,0,,,
+15,Visited rooms,6,0,0,1.0,1.0,1.0
+15,Physical connections,6,0,0,1.0,1.0,1.0
+15,Directions ever crossed,9,0,0,1.0,1.0,1.0
+15,Verified open directions,9,0,0,1.0,1.0,1.0
+15,Lock transitions,0,0,0,,,
+16,Visited rooms,6,0,0,1.0,1.0,1.0
+16,Physical connections,6,0,0,1.0,1.0,1.0
+16,Directions ever crossed,9,0,0,1.0,1.0,1.0
+16,Verified open directions,9,0,0,1.0,1.0,1.0
+16,Lock transitions,0,0,0,,,
+17,Visited rooms,6,0,0,1.0,1.0,1.0
+17,Physical connections,6,0,0,1.0,1.0,1.0
+17,Directions ever crossed,9,0,0,1.0,1.0,1.0
+17,Verified open directions,7,0,0,1.0,1.0,1.0
+17,Lock transitions,1,0,0,1.0,1.0,1.0
+18,Visited rooms,6,0,0,1.0,1.0,1.0
+18,Physical connections,6,0,0,1.0,1.0,1.0
+18,Directions ever crossed,9,0,0,1.0,1.0,1.0
+18,Verified open directions,7,0,0,1.0,1.0,1.0
+18,Lock transitions,1,0,0,1.0,1.0,1.0
+19,Visited rooms,6,0,0,1.0,1.0,1.0
+19,Physical connections,6,0,0,1.0,1.0,1.0
+19,Directions ever crossed,9,0,0,1.0,1.0,1.0
+19,Verified open directions,7,0,0,1.0,1.0,1.0
+19,Lock transitions,1,0,0,1.0,1.0,1.0
+20,Visited rooms,6,0,0,1.0,1.0,1.0
+20,Physical connections,6,0,0,1.0,1.0,1.0
+20,Directions ever crossed,9,0,0,1.0,1.0,1.0
+20,Verified open directions,7,0,0,1.0,1.0,1.0
+20,Lock transitions,1,0,0,1.0,1.0,1.0
+21,Visited rooms,6,0,0,1.0,1.0,1.0
+21,Physical connections,6,0,0,1.0,1.0,1.0
+21,Directions ever crossed,9,0,0,1.0,1.0,1.0
+21,Verified open directions,7,0,0,1.0,1.0,1.0
+21,Lock transitions,1,0,0,1.0,1.0,1.0
+22,Visited rooms,6,0,0,1.0,1.0,1.0
+22,Physical connections,6,0,0,1.0,1.0,1.0
+22,Directions ever crossed,9,0,0,1.0,1.0,1.0
+22,Verified open directions,7,0,0,1.0,1.0,1.0
+22,Lock transitions,1,0,0,1.0,1.0,1.0

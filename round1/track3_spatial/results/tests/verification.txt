@@ -1,0 +1,4 @@
+Eight demo payloads verified
+dev predictions unchanged 39 / 45
+heldout predictions unchanged 29 / 34
+Frontier plot and trial count verified

@@ -1,0 +1,365 @@
+{
+  "jitter": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "crowd": {
+    "expected": [
+      [
+        "a",
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "c",
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "c",
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "colour": {
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "occlusion": {
+    "expected": [
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "new_nearby": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        true
+      ]
+    ],
+    "passed": false
+  },
+  "missed": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [],
+      [
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "passed": false
+  },
+  "transport": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [],
+      [],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [],
+      [],
+      [
+        false,
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "rapid_move": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": false
+  },
+  "different_room": {
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "passed": true
+  },
+  "swap": {
+    "expected": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "actual": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "a"
+      ]
+    ],
+    "ambiguous": [
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "passed": false
+  }
+}

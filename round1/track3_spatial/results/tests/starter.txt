@@ -1,0 +1,58 @@
+test_absence_and_relocation (test_association.AssociationTests) ... ok
+test_attribute_conflicts_partial_and_missing (test_association.AssociationTests) ... ok
+test_config_and_boundary (test_association.AssociationTests) ... ok
+test_exact_and_near_ties (test_association.AssociationTests) ... ok
+test_global_beats_greedy (test_association.AssociationTests) ... ok
+test_identical_objects_reordered_and_simultaneous_new (test_association.AssociationTests) ... ok
+test_insufficient_relocation_evidence (test_association.AssociationTests) ... ok
+test_one_sighting_and_local_precedence (test_association.AssociationTests) ... ok
+test_replay_and_room_regression (test_association.AssociationTests) ... ok
+test_sensitivity (test_association.AssociationTests) ... ok
+test_all_routes_against_networkx (test_exploration.FrontierTests) ... ok
+test_contradiction_and_renewed_evidence (test_exploration.FrontierTests) ... ok
+test_directional_and_inferred_only (test_exploration.FrontierTests) ... ok
+test_distance_weights_and_novelty (test_exploration.FrontierTests) ... ok
+test_empty_and_untested_ties (test_exploration.FrontierTests) ... ok
+test_lock_and_reopening (test_exploration.FrontierTests) ... ok
+test_repeats_and_attributes (test_exploration.FrontierTests) ... ok
+test_aliases_and_missing_detections (test_idempotence.ReplayTests) ... C:\Users\WHO CARES\soil_env\lib\site-packages\networkx\readwrite\json_graph\node_link.py:142: FutureWarning: 
+The default value will be `edges="edges" in NetworkX 3.6.
+
+To make this warning go away, explicitly set the edges kwarg, e.g.:
+
+  nx.node_link_data(G, edges="links") to preserve current behavior, or
+  nx.node_link_data(G, edges="edges") for forward compatibility.
+  warnings.warn(
+ok
+test_immediate_and_delayed_replay (test_idempotence.ReplayTests) ... ok
+test_interleaved_replay_matches_clean_run (test_idempotence.ReplayTests) ... ok
+test_invalid_conflicting_and_out_of_order (test_idempotence.ReplayTests) ... ok
+test_unresolved_report (test_idempotence.ReplayTests) ... ok
+test_filter_cycle_and_blocked_shortcut (test_navigation.NavigationTests) ... ok
+test_lock_and_reopening (test_navigation.NavigationTests) ... ok
+test_replay (test_navigation.NavigationTests) ... ok
+test_unknown_and_isolated (test_navigation.NavigationTests) ... ok
+test_detached_and_repeatable (test_reasoning.ReasoningTests) ... ok
+test_directional_connection (test_reasoning.ReasoningTests) ... ok
+test_inventory (test_reasoning.ReasoningTests) ... ok
+test_lock_and_revision (test_reasoning.ReasoningTests) ... ok
+test_multiple_doors (test_reasoning.ReasoningTests) ... ok
+test_partial_and_ambiguous (test_reasoning.ReasoningTests) ... ok
+test_relocation_and_context (test_reasoning.ReasoningTests) ... ok
+test_ambiguous_and_provisional (test_relations.RelationTests) ... ok
+test_empty_and_isolated (test_relations.RelationTests) ... ok
+test_explicit_revision_and_restoration (test_relations.RelationTests) ... ok
+test_multiple_labels (test_relations.RelationTests) ... ok
+test_omission_absence_and_restoration (test_relations.RelationTests) ... ok
+test_opposing_reports (test_relations.RelationTests) ... ok
+test_parallel_orientation_reciprocal_and_reordered_ids (test_relations.RelationTests) ... ok
+test_repeated_annotations_and_identical_new_frames (test_relations.RelationTests) ... ok
+test_snapshot_and_query_isolation (test_relations.RelationTests) ... ok
+test_supplied_replay (test_relations.RelationTests) ... ok
+test_tie_does_not_leave_previous_edges_confirmed (test_relations.RelationTests) ... ok
+test_unresolved_and_malformed (test_relations.RelationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.413s
+
+OK

@@ -1,0 +1,220 @@
+{
+  "metrics": [
+    {
+      "metric": "Visited rooms",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "metric": "Physical connections",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "metric": "Directions ever crossed",
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "metric": "Verified open directions",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "metric": "Lock transitions",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "metric": "dev relocations",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    },
+    {
+      "metric": "heldout relocations",
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    }
+  ],
+  "association": {
+    "dev": {
+      "detections": 45,
+      "tracks": 27,
+      "ambiguous": 2,
+      "predicted_moves": 2,
+      "ms": 4.8077,
+      "correct": 39,
+      "accuracy": 0.8666666666666667,
+      "merges": 5,
+      "splits": 1,
+      "switches": 4,
+      "true_moves": 1,
+      "hits": 1,
+      "recall": 1.0,
+      "false_moves": 1,
+      "false_share": 0.5
+    },
+    "heldout": {
+      "detections": 34,
+      "tracks": 17,
+      "ambiguous": 1,
+      "predicted_moves": 2,
+      "ms": 7.2119,
+      "correct": 29,
+      "accuracy": 0.8529411764705882,
+      "merges": 4,
+      "splits": 1,
+      "switches": 3,
+      "true_moves": 2,
+      "hits": 1,
+      "recall": 0.5,
+      "false_moves": 1,
+      "false_share": 0.5
+    }
+  },
+  "tests_exit_codes": {
+    "starter": 0,
+    "evaluation": 0,
+    "verification": 0
+  },
+  "navigation": {
+    "correct": 567,
+    "total": 567
+  },
+  "relation_beliefs": {
+    "inferred": 5,
+    "unknown": 2
+  },
+  "archived_policies": [
+    {
+      "split": "heldout",
+      "family": "all",
+      "policy": "random",
+      "n": "8000",
+      "success": "0.56065625",
+      "failure": "0.43934375",
+      "new_rooms": "0.172875",
+      "new_labels": "0.71025",
+      "verified": "0.56065625",
+      "resolved": "0.26984375",
+      "travel": "2.49290625",
+      "facts_per_action": "0.7003718750000001",
+      "regret": "1.0949197916666666",
+      "disagree": "0.75",
+      "rate_sd": "0.5235299804148758"
+    },
+    {
+      "split": "heldout",
+      "family": "all",
+      "policy": "nearest",
+      "n": "8000",
+      "success": "0.56",
+      "failure": "0.44",
+      "new_rooms": "0.172125",
+      "new_labels": "0.709",
+      "verified": "0.56",
+      "resolved": "0.269125",
+      "travel": "0.398625",
+      "facts_per_action": "1.4021875",
+      "regret": "0.39310416666666664",
+      "disagree": "0.50925",
+      "rate_sd": "1.6275887365918593"
+    },
+    {
+      "split": "heldout",
+      "family": "all",
+      "policy": "production",
+      "n": "8000",
+      "success": "0.523875",
+      "failure": "0.476125",
+      "new_rooms": "0.237",
+      "new_labels": "0.89225",
+      "verified": "0.523875",
+      "resolved": "0.37375",
+      "travel": "1.44225",
+      "facts_per_action": "1.1464291666666666",
+      "regret": "0.6488625",
+      "disagree": "0.0",
+      "rate_sd": "1.489569831189565"
+    },
+    {
+      "split": "heldout",
+      "family": "all",
+      "policy": "adaptive",
+      "n": "8000",
+      "success": "0.53825",
+      "failure": "0.46175",
+      "new_rooms": "0.22775",
+      "new_labels": "0.856875",
+      "verified": "0.53825",
+      "resolved": "0.35675",
+      "travel": "0.971375",
+      "facts_per_action": "1.2676229166666666",
+      "regret": "0.52766875",
+      "disagree": "0.19075",
+      "rate_sd": "1.5522525838588417"
+    },
+    {
+      "split": "heldout",
+      "family": "all",
+      "policy": "contextual_expected",
+      "n": "8000",
+      "success": "0.5745",
+      "failure": "0.4255",
+      "new_rooms": "0.26075",
+      "new_labels": "0.907375",
+      "verified": "0.5745",
+      "resolved": "0.407",
+      "travel": "1.217625",
+      "facts_per_action": "1.2715291666666666",
+      "regret": "0.5237625",
+      "disagree": "0.235625",
+      "rate_sd": "1.517598159814099"
+    },
+    {
+      "split": "heldout",
+      "family": "all",
+      "policy": "parameter_ig",
+      "n": "8000",
+      "success": "0.577",
+      "failure": "0.423",
+      "new_rooms": "0.256",
+      "new_labels": "0.915375",
+      "verified": "0.577",
+      "resolved": "0.399875",
+      "travel": "1.204875",
+      "facts_per_action": "1.2758229166666666",
+      "regret": "0.51946875",
+      "disagree": "0.235125",
+      "rate_sd": "1.5183495457892038"
+    }
+  ]
+}

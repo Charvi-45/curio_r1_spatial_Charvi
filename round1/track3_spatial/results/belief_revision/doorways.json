@@ -1,0 +1,884 @@
+[
+  {
+    "room_id": "R0",
+    "direction": "N",
+    "destination": "R1",
+    "destination_status": "known",
+    "traversability": "open",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 0,
+    "last_seen": 1,
+    "last_success": 2,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 0,
+        "event": "exit_observed"
+      },
+      {
+        "source": 1,
+        "event": "exit_observed"
+      },
+      {
+        "source": 1,
+        "event": "explore",
+        "glimpses": []
+      },
+      {
+        "source": 2,
+        "event": "crossed",
+        "to": "R1"
+      }
+    ],
+    "history": [
+      {
+        "source": 2,
+        "field": "destination",
+        "reason": "crossed",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R1",
+        "new_status": "known"
+      },
+      {
+        "source": 2,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      }
+    ]
+  },
+  {
+    "room_id": "R1",
+    "direction": "E",
+    "destination": "R2",
+    "destination_status": "known",
+    "traversability": "open",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 2,
+    "last_seen": 20,
+    "last_success": 21,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 2,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "explore",
+        "glimpses": [
+          "sofa"
+        ]
+      },
+      {
+        "source": 4,
+        "event": "crossed",
+        "to": "R2"
+      },
+      {
+        "source": 10,
+        "event": "exit_observed"
+      },
+      {
+        "source": 13,
+        "event": "exit_observed"
+      },
+      {
+        "source": 18,
+        "event": "exit_observed"
+      },
+      {
+        "source": 20,
+        "event": "exit_observed"
+      },
+      {
+        "source": 21,
+        "event": "crossed",
+        "to": "R2"
+      }
+    ],
+    "history": [
+      {
+        "source": 4,
+        "field": "destination",
+        "reason": "crossed",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R2",
+        "new_status": "known"
+      },
+      {
+        "source": 4,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      }
+    ]
+  },
+  {
+    "room_id": "R1",
+    "direction": "N",
+    "destination": "R5",
+    "destination_status": "known",
+    "traversability": "open",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 2,
+    "last_seen": 20,
+    "last_success": 14,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 2,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "explore",
+        "glimpses": [
+          "bed"
+        ]
+      },
+      {
+        "source": 10,
+        "event": "reverse_crossing",
+        "from": "R5"
+      },
+      {
+        "source": 10,
+        "event": "exit_observed"
+      },
+      {
+        "source": 13,
+        "event": "exit_observed"
+      },
+      {
+        "source": 14,
+        "event": "crossed",
+        "to": "R5"
+      },
+      {
+        "source": 18,
+        "event": "reverse_crossing",
+        "from": "R5"
+      },
+      {
+        "source": 18,
+        "event": "exit_observed"
+      },
+      {
+        "source": 20,
+        "event": "exit_observed"
+      }
+    ],
+    "history": [
+      {
+        "source": 10,
+        "field": "destination",
+        "reason": "reverse_crossing",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R5",
+        "new_status": "inferred"
+      },
+      {
+        "source": 14,
+        "field": "destination",
+        "reason": "crossed",
+        "old": "R5",
+        "old_status": "inferred",
+        "new": "R5",
+        "new_status": "known"
+      },
+      {
+        "source": 14,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      }
+    ]
+  },
+  {
+    "room_id": "R1",
+    "direction": "S",
+    "destination": "R0",
+    "destination_status": "inferred",
+    "traversability": "unknown",
+    "traversability_status": "unknown",
+    "ever_traversed": false,
+    "first_seen": 2,
+    "last_seen": 20,
+    "last_success": null,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 2,
+        "event": "reverse_crossing",
+        "from": "R0"
+      },
+      {
+        "source": 2,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "explore",
+        "glimpses": []
+      },
+      {
+        "source": 10,
+        "event": "exit_observed"
+      },
+      {
+        "source": 13,
+        "event": "exit_observed"
+      },
+      {
+        "source": 18,
+        "event": "exit_observed"
+      },
+      {
+        "source": 20,
+        "event": "exit_observed"
+      }
+    ],
+    "history": [
+      {
+        "source": 2,
+        "field": "destination",
+        "reason": "reverse_crossing",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R0",
+        "new_status": "inferred"
+      }
+    ]
+  },
+  {
+    "room_id": "R1",
+    "direction": "W",
+    "destination": "R3",
+    "destination_status": "known",
+    "traversability": "open",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 2,
+    "last_seen": 20,
+    "last_success": 19,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 2,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "exit_observed"
+      },
+      {
+        "source": 3,
+        "event": "explore",
+        "glimpses": [
+          "counter",
+          "fridge"
+        ]
+      },
+      {
+        "source": 10,
+        "event": "exit_observed"
+      },
+      {
+        "source": 11,
+        "event": "crossed",
+        "to": "R3"
+      },
+      {
+        "source": 13,
+        "event": "reverse_crossing",
+        "from": "R3"
+      },
+      {
+        "source": 13,
+        "event": "exit_observed"
+      },
+      {
+        "source": 18,
+        "event": "exit_observed"
+      },
+      {
+        "source": 19,
+        "event": "crossed",
+        "to": "R3"
+      },
+      {
+        "source": 20,
+        "event": "reverse_crossing",
+        "from": "R3"
+      },
+      {
+        "source": 20,
+        "event": "exit_observed"
+      }
+    ],
+    "history": [
+      {
+        "source": 11,
+        "field": "destination",
+        "reason": "crossed",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R3",
+        "new_status": "known"
+      },
+      {
+        "source": 11,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      }
+    ]
+  },
+  {
+    "room_id": "R2",
+    "direction": "N",
+    "destination": "R4",
+    "destination_status": "known",
+    "traversability": "open",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 4,
+    "last_seen": 21,
+    "last_success": 22,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 4,
+        "event": "exit_observed"
+      },
+      {
+        "source": 5,
+        "event": "exit_observed"
+      },
+      {
+        "source": 5,
+        "event": "explore",
+        "glimpses": [
+          "dining_table"
+        ]
+      },
+      {
+        "source": 6,
+        "event": "crossed",
+        "to": "R4"
+      },
+      {
+        "source": 21,
+        "event": "exit_observed"
+      },
+      {
+        "source": 22,
+        "event": "crossed",
+        "to": "R4"
+      }
+    ],
+    "history": [
+      {
+        "source": 6,
+        "field": "destination",
+        "reason": "crossed",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R4",
+        "new_status": "known"
+      },
+      {
+        "source": 6,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      }
+    ]
+  },
+  {
+    "room_id": "R2",
+    "direction": "W",
+    "destination": "R1",
+    "destination_status": "inferred",
+    "traversability": "unknown",
+    "traversability_status": "unknown",
+    "ever_traversed": false,
+    "first_seen": 4,
+    "last_seen": 21,
+    "last_success": null,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 4,
+        "event": "reverse_crossing",
+        "from": "R1"
+      },
+      {
+        "source": 4,
+        "event": "exit_observed"
+      },
+      {
+        "source": 5,
+        "event": "exit_observed"
+      },
+      {
+        "source": 5,
+        "event": "explore",
+        "glimpses": []
+      },
+      {
+        "source": 21,
+        "event": "reverse_crossing",
+        "from": "R1"
+      },
+      {
+        "source": 21,
+        "event": "exit_observed"
+      }
+    ],
+    "history": [
+      {
+        "source": 4,
+        "field": "destination",
+        "reason": "reverse_crossing",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R1",
+        "new_status": "inferred"
+      }
+    ]
+  },
+  {
+    "room_id": "R3",
+    "direction": "E",
+    "destination": "R1",
+    "destination_status": "known",
+    "traversability": "open",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 11,
+    "last_seen": 19,
+    "last_success": 20,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 11,
+        "event": "reverse_crossing",
+        "from": "R1"
+      },
+      {
+        "source": 11,
+        "event": "exit_observed"
+      },
+      {
+        "source": 12,
+        "event": "exit_observed"
+      },
+      {
+        "source": 12,
+        "event": "explore",
+        "glimpses": []
+      },
+      {
+        "source": 13,
+        "event": "crossed",
+        "to": "R1"
+      },
+      {
+        "source": 19,
+        "event": "reverse_crossing",
+        "from": "R1"
+      },
+      {
+        "source": 19,
+        "event": "exit_observed"
+      },
+      {
+        "source": 20,
+        "event": "crossed",
+        "to": "R1"
+      }
+    ],
+    "history": [
+      {
+        "source": 11,
+        "field": "destination",
+        "reason": "reverse_crossing",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R1",
+        "new_status": "inferred"
+      },
+      {
+        "source": 13,
+        "field": "destination",
+        "reason": "crossed",
+        "old": "R1",
+        "old_status": "inferred",
+        "new": "R1",
+        "new_status": "known"
+      },
+      {
+        "source": 13,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      }
+    ]
+  },
+  {
+    "room_id": "R4",
+    "direction": "S",
+    "destination": "R2",
+    "destination_status": "inferred",
+    "traversability": "unknown",
+    "traversability_status": "unknown",
+    "ever_traversed": false,
+    "first_seen": 6,
+    "last_seen": 22,
+    "last_success": null,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 6,
+        "event": "reverse_crossing",
+        "from": "R2"
+      },
+      {
+        "source": 6,
+        "event": "exit_observed"
+      },
+      {
+        "source": 7,
+        "event": "exit_observed"
+      },
+      {
+        "source": 7,
+        "event": "explore",
+        "glimpses": [
+          "sofa"
+        ]
+      },
+      {
+        "source": 15,
+        "event": "exit_observed"
+      },
+      {
+        "source": 22,
+        "event": "reverse_crossing",
+        "from": "R2"
+      },
+      {
+        "source": 22,
+        "event": "exit_observed"
+      }
+    ],
+    "history": [
+      {
+        "source": 6,
+        "field": "destination",
+        "reason": "reverse_crossing",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R2",
+        "new_status": "inferred"
+      }
+    ]
+  },
+  {
+    "room_id": "R4",
+    "direction": "W",
+    "destination": "R5",
+    "destination_status": "known",
+    "traversability": "unknown",
+    "traversability_status": "unknown",
+    "ever_traversed": true,
+    "first_seen": 6,
+    "last_seen": 22,
+    "last_success": 16,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 6,
+        "event": "exit_observed"
+      },
+      {
+        "source": 7,
+        "event": "exit_observed"
+      },
+      {
+        "source": 7,
+        "event": "explore",
+        "glimpses": [
+          "bed"
+        ]
+      },
+      {
+        "source": 8,
+        "event": "crossed",
+        "to": "R5"
+      },
+      {
+        "source": 15,
+        "event": "reverse_crossing",
+        "from": "R5"
+      },
+      {
+        "source": 15,
+        "event": "exit_observed"
+      },
+      {
+        "source": 16,
+        "event": "crossed",
+        "to": "R5"
+      },
+      {
+        "source": 22,
+        "event": "exit_observed"
+      }
+    ],
+    "history": [
+      {
+        "source": 8,
+        "field": "destination",
+        "reason": "crossed",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R5",
+        "new_status": "known"
+      },
+      {
+        "source": 8,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      },
+      {
+        "source": 17,
+        "field": "traversability",
+        "reason": "possible_shared_lock",
+        "old": "open",
+        "old_status": "known",
+        "new": "unknown",
+        "new_status": "unknown"
+      }
+    ]
+  },
+  {
+    "room_id": "R5",
+    "direction": "E",
+    "destination": "R4",
+    "destination_status": "known",
+    "traversability": "blocked",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 8,
+    "last_seen": 17,
+    "last_success": 15,
+    "last_failure": 17,
+    "evidence": [
+      {
+        "source": 8,
+        "event": "reverse_crossing",
+        "from": "R4"
+      },
+      {
+        "source": 8,
+        "event": "exit_observed"
+      },
+      {
+        "source": 9,
+        "event": "exit_observed"
+      },
+      {
+        "source": 9,
+        "event": "explore",
+        "glimpses": [
+          "dining_table"
+        ]
+      },
+      {
+        "source": 14,
+        "event": "exit_observed"
+      },
+      {
+        "source": 15,
+        "event": "crossed",
+        "to": "R4"
+      },
+      {
+        "source": 16,
+        "event": "reverse_crossing",
+        "from": "R4"
+      },
+      {
+        "source": 16,
+        "event": "exit_observed"
+      },
+      {
+        "source": 17,
+        "event": "failed",
+        "direction": "E",
+        "reason": "door_locked"
+      },
+      {
+        "source": 17,
+        "event": "exit_observed"
+      }
+    ],
+    "history": [
+      {
+        "source": 8,
+        "field": "destination",
+        "reason": "reverse_crossing",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R4",
+        "new_status": "inferred"
+      },
+      {
+        "source": 15,
+        "field": "destination",
+        "reason": "crossed",
+        "old": "R4",
+        "old_status": "inferred",
+        "new": "R4",
+        "new_status": "known"
+      },
+      {
+        "source": 15,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      },
+      {
+        "source": 17,
+        "field": "traversability",
+        "reason": "door_locked",
+        "old": "open",
+        "old_status": "known",
+        "new": "blocked",
+        "new_status": "known",
+        "prior_belief": "contradicted"
+      }
+    ]
+  },
+  {
+    "room_id": "R5",
+    "direction": "S",
+    "destination": "R1",
+    "destination_status": "known",
+    "traversability": "open",
+    "traversability_status": "known",
+    "ever_traversed": true,
+    "first_seen": 8,
+    "last_seen": 17,
+    "last_success": 18,
+    "last_failure": null,
+    "evidence": [
+      {
+        "source": 8,
+        "event": "exit_observed"
+      },
+      {
+        "source": 9,
+        "event": "exit_observed"
+      },
+      {
+        "source": 9,
+        "event": "explore",
+        "glimpses": []
+      },
+      {
+        "source": 10,
+        "event": "crossed",
+        "to": "R1"
+      },
+      {
+        "source": 14,
+        "event": "reverse_crossing",
+        "from": "R1"
+      },
+      {
+        "source": 14,
+        "event": "exit_observed"
+      },
+      {
+        "source": 16,
+        "event": "exit_observed"
+      },
+      {
+        "source": 17,
+        "event": "exit_observed"
+      },
+      {
+        "source": 18,
+        "event": "crossed",
+        "to": "R1"
+      }
+    ],
+    "history": [
+      {
+        "source": 10,
+        "field": "destination",
+        "reason": "crossed",
+        "old": null,
+        "old_status": "unknown",
+        "new": "R1",
+        "new_status": "known"
+      },
+      {
+        "source": 10,
+        "field": "traversability",
+        "reason": "crossed",
+        "old": "unknown",
+        "old_status": "unknown",
+        "new": "open",
+        "new_status": "known"
+      }
+    ]
+  }
+]

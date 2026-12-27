@@ -1,0 +1,15 @@
+dataset,algorithm,queries,correct,same_path,reachable,expanded,examined,cold_h_expanded,cold_h_examined
+replay,astar,567,567,567,413,994,1282,2600,5040
+replay,astar_fifo,567,567,567,413,1029,1319,2600,5040
+replay,bfs,567,567,567,413,1004,1168,0,0
+replay,bfs_pop,567,567,567,413,1154,1442,0,0
+replay,dijkstra,567,567,567,413,1154,1442,0,0
+replay,dijkstra_discover,567,567,567,413,1004,1168,0,0
+replay,dijkstra_id,567,567,567,413,1154,1442,0,0
+grid,astar,15,15,8,15,322,1131,3375,12600
+grid,astar_fifo,15,15,15,15,1890,7263,3375,12600
+grid,bfs,15,15,15,15,3049,11478,0,0
+grid,bfs_pop,15,15,15,15,3135,11800,0,0
+grid,dijkstra,15,15,15,15,3135,11800,0,0
+grid,dijkstra_discover,15,15,15,15,3049,11478,0,0
+grid,dijkstra_id,15,15,8,15,3168,11923,0,0
