@@ -167,6 +167,7 @@ class WorldModel:
         self.graph = nx.Graph()  # Physical connections, independent of door state.
         self.doorways = {}  # (origin, direction) -> directional evidence
         self.previous_room = None
+        self.pose_history = []
         self._processed_frames = {}  # Ordered step -> normalized payload digest
         self.snapshots = {}  # step -> copy of get_map(), handy for before/after demos
 
@@ -306,6 +307,8 @@ class WorldModel:
                                self.current_detection_map, self.objects, step, room,
                                self.unresolved_relations)
         self.previous_room = room
+        self.pose_history.append(dict(step=step, room=room, pose=deepcopy(observation.get("pose")),
+                                      action=deepcopy(action), outcome=deepcopy(outcome)))
         self._processed_frames[step] = digest
 
     def _update_objects(self, detections, positions, step, room):
@@ -391,6 +394,7 @@ class WorldModel:
                                             status=record["belief"]["status"]))
         return deepcopy({
             "current_room": self.previous_room,
+            "pose_history": self.pose_history,
             "objects": [dict(self.objects[pid], relations=references[pid]) for pid in nodes],
             "scene_graph": dict(directed=True, multigraph=True, nodes=nodes,
                                 relationships=relationships),

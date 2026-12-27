@@ -31,7 +31,7 @@ When p is shared, subtracting eta H(p) and dividing by positive p leaves G - (la
 
 Parameter information uses I(theta;X) = H(p) - E[H(theta)]. For posterior shapes A,B, the subtracted expectation in bits is (digamma(A+B+1) - p digamma(A+1) - (1-p) digamma(B+1))/ln(2). This distinguishes a small uncertain sample from a concentrated posterior with the same mean. The experiment evaluates one action, so it cannot capture downstream benefits from learning the parameter.
 
-[Posterior evolution](posterior_evolution.svg) · [Entropy and parameter information](entropy_comparison.svg) · [Diagnostic choices](bayesian_diagnostics.csv)
+[Posterior evolution](../outputs/visual/posterior_evolution.svg) · [Entropy and parameter information](../outputs/visual/entropy_comparison.svg) · [Diagnostic choices](bayesian_diagnostics.csv)
 
 ## Real observation prefix replay
 
@@ -49,7 +49,7 @@ Families vary openness, possibility of reverse passage, misleading clues and sta
 
 The primary outcome is (new room + distinct new labels + verified direction + previously unknown destination resolved) / (approach crossings + one attempted crossing). The measures can overlap. This objective favours proximity, gives no credit for discovering a lock, and does not directly reward entropy reduction. Regret is the difference from the largest realized rate among the four alternatives. Uniform random has an expected rate, while other policies have realized rates. Timing is median batched score-and-sort time for 20 trials after one warm-up, excluding feature extraction, ledger construction and BFS.
 
-[All policies and families](bayesian_summary.csv) · [Plot](policy_comparison.svg) · [Paired differences](bayesian_paired.csv) · [Scoring time](bayesian_timing.csv)
+[All policies and families](bayesian_summary.csv) · [Plot](../outputs/visual/policy_comparison.svg) · [Paired differences](bayesian_paired.csv) · [Scoring time](bayesian_timing.csv)
 
 ## Held-out results
 
@@ -75,7 +75,7 @@ A stratified paired bootstrap with 1,000 resamples uses one independent environm
 
 ## Probability checks and sensitivity
 
-[Calibration scores](bayesian_calibration.csv) · [Bin counts](bayesian_bins.csv) · [Reliability plot](calibration.svg) · [Development grid](bayesian_sensitivity.csv) · [Heatmap](sensitivity_heatmap.svg) · [Travel control](bayesian_travel_control.csv)
+[Calibration scores](bayesian_calibration.csv) · [Bin counts](bayesian_bins.csv) · [Reliability plot](../outputs/visual/calibration.svg) · [Development grid](bayesian_sensitivity.csv) · [Heatmap](../outputs/visual/sensitivity_heatmap.svg) · [Travel control](bayesian_travel_control.csv)
 
 On 32,000 held-out candidate outcomes, Brier / negative log-likelihood (nats) were 0.215 / 0.620 for context, 0.228 / 0.644 for latest physical, 0.237 / 0.667 for directional, 0.279 / 0.789 for every attempt and 0.283 / 0.818 for first-only. Frequent successful revisits can inflate the every-attempt predictor. The contextual model benefits from synthetic families explicitly designed around reverse-direction differences.
 

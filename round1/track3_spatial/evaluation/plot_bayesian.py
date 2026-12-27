@@ -16,6 +16,8 @@ def read(name):
 
 
 def main():
+    out = HERE.parent / "outputs" / "visual"
+    out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=HERE) as cache:
         os.environ["MPLCONFIGDIR"] = cache
         import matplotlib
@@ -27,7 +29,7 @@ def main():
                              "axes.prop_cycle":plt.cycler(color=["#146480","#d05a2b","#17856b","#80528f"])})
         def save(fig,name):
             fig.tight_layout(pad=1.6)
-            fig.savefig(HERE/(name+".svg"),metadata={"Date":None})
+            fig.savefig(out/(name+".svg"),metadata={"Date":None})
             plt.close(fig)
 
         replay = read("replay")
@@ -92,7 +94,7 @@ def main():
             ax.set(xlabel="Travel weight",ylabel="Entropy weight")
             ax.set_title("Global physical doors" if method=="physical" else "Directional context")
         fig.suptitle("Development facts per action with a uniform Beta prior")
-        fig.savefig(HERE/"sensitivity_heatmap.svg",metadata={"Date":None})
+        fig.savefig(out/"sensitivity_heatmap.svg",metadata={"Date":None})
         plt.close(fig)
 
 

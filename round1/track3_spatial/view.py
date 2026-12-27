@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys
 import json
 import networkx as nx
@@ -33,7 +34,9 @@ nx.draw(
 )
 
 plt.title("World Map After Observations 0–9")
-plt.savefig("map_first_10.png", dpi=300)
+out = Path(__file__).resolve().parent / "outputs" / "visual"
+out.mkdir(parents=True, exist_ok=True)
+plt.savefig(out / "map_first_10_legacy.png", dpi=300)
 print("Rooms:", list(G.nodes))
 print("Connections:", list(G.edges))
 

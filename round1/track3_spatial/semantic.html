@@ -1,0 +1,27 @@
+﻿<!doctype html><meta charset="utf-8"><title>Track 03 | Semantic house</title>
+<style>__CSS__</style>
+<style>
+body{margin:0;background:#f5f8fb;color:#17324a;font:15px system-ui}header,aside{padding:18px 24px}header{background:#17324a;color:white;display:flex;gap:20px;align-items:center}input{flex:1}main{display:grid;grid-template-columns:1fr 310px}#map,aside{height:calc(100vh - 85px);box-sizing:border-box}aside{overflow:auto;background:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}button{padding:6px 14px}p{line-height:1.6}b{color:#246bd1}
+</style>
+<header><strong>03 &nbsp; Semantic house</strong><input aria-label="Observation" type=range min=0 id=step><output id=stamp></output><button id=fit>Fit map</button></header>
+<main><div id=map></div><aside><strong>Robot route</strong><p id=route></p>
+<p>Schematic spacing. No walls inferred. Drag to pan, scroll to zoom.</p>
+<p><b>Blue</b> current room<br><span style="color:#008367">Green</span> known / open<br><span style="color:#bf6506">Orange</span> inferred<br>Grey dashed · unknown<br><span style="color:#c53f46">Red</span> blocked / contradicted</p>
+<p>Thin spokes show object locations. Arrows show direction. Hover for a summary or select a node for evidence.</p>
+<pre id=info></pre></aside></main>
+<script>__JS__</script>
+<script>
+const frames=__DATA__, el=id=>document.getElementById(id), slider=el('step');
+const net=new vis.Network(el('map'),{nodes:[],edges:[]},{physics:false,layout:{improvedLayout:false},interaction:{hover:true,dragNodes:false},edges:{smooth:false}});
+slider.value=slider.max=frames.length-1;
+function draw(){
+ const f=frames[slider.value], h=f.history.at(-1);
+ el('stamp').textContent='Observation '+h.step+' / '+h.room;
+ el('route').textContent=f.history.filter((v,i,a)=>!i||v.room!==a[i-1].room).map(v=>v.room).join(' → ');
+ el('info').textContent=h.outcome.reason||'';
+ net.setData({nodes:f.nodes,edges:f.edges});net.fit();
+}
+slider.oninput=draw;el('fit').onclick=()=>net.fit();
+net.on('click',e=>{el('info').textContent=JSON.stringify(frames[slider.value].details[e.nodes[0]]||'',null,2)});
+draw();
+</script>
