@@ -48,7 +48,8 @@ class RelationTests(unittest.TestCase):
         self.frame(1, det("x","table", ("next_to","y")), det("y","cup", ("on","x")))
         self.assertEqual(self.g.number_of_edges(), 2)
         record = self.g.edges[a,b,"next_to"]
-        self.assertEqual((record["observation_count"],record["observed_frame_count"]), (3,2))
+        self.assertEqual((record["observation_count"],record["observed_frame_count"]), (2,2))
+        self.assertEqual(record["directed_detection_count"], 3)
         self.assertEqual([(e["source_det_id"],e["target_det_id"]) for e in record["evidence"]],
                          [("a","b"),("b","a"),("x","y")])
         for src, dst, orient in [(a,"table","a_to_b"), (b,a,"b_to_a")]:
@@ -56,6 +57,18 @@ class RelationTests(unittest.TestCase):
             self.assertEqual({r["type"]:r["orientation"] for r in links},
                              {"on":orient, "next_to":"symmetric"})
             self.assertTrue(all(r["source_id"] == a for r in links))
+
+    def test_repeated_annotations_and_identical_new_frames(self):
+        cup = det("a", "cup", ("next_to", "b"), ("next_to", "b"))
+        table = det("b", "table", ("next_to", "a"))
+        for step in (1, 2):
+            self.frame(step, cup, table)
+            edge, = self.pair()["relationships"]
+            self.assertEqual(edge, self.pair("table", "cup")["relationships"][0])
+            self.assertEqual(edge["observation_count"], step)
+            self.assertEqual(edge["observed_frame_count"], step)
+            self.assertEqual(edge["directed_detection_count"], 3 * step)
+            self.assertEqual(len(edge["evidence"]), 3 * step)
 
     def test_multiple_labels(self):
         self.frame(0, self.a, self.b, det("c","cup", x=3), det("d","table", x=4))
@@ -164,6 +177,8 @@ class RelationTests(unittest.TestCase):
             self.assertEqual(set(self.g.edges(keys=True)),set(expected))
             for key, events in expected.items():
                 edge = self.g.edges[key]
+                self.assertEqual(edge["observation_count"], len({e[0] for e in events}))
+                self.assertEqual(edge["directed_detection_count"], len(events))
                 self.assertEqual([(e["source"],e["source_det_id"],e["target_det_id"],
                                    e["observed_source_id"],e["observed_target_id"])
                                   for e in edge["evidence"]],events)
@@ -175,7 +190,8 @@ class RelationTests(unittest.TestCase):
                 self.assertEqual(self.pair("cup","saucer")["relationships"][0]["status"],"unknown")
         self.assertEqual((len(self.g),len(expected),sum(map(len,expected.values()))),(14,7,18))
         self.assertFalse(self.w.unresolved_relations)
-        self.assertEqual((early["status"],early["observation_count"]),("inferred",4))
+        self.assertEqual((early["status"],early["observation_count"]),("inferred",2))
+        self.assertEqual(early["directed_detection_count"], 4)
         self.assertEqual(Counter(e["belief"]["status"] for _,_,e in self.g.edges(data=True)),
                          {"unknown":2,"inferred":5})
         old = self.pair("cup","saucer")["relationships"][0]

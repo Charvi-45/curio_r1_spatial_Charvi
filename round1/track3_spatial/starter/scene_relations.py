@@ -89,8 +89,11 @@ def _observe(graph, key, annotations, step, conflict):
                        observed_frame_count=0, belief={}, evidence=[], context=[], history=[])
     record = graph.edges[key]
     record["evidence"].extend(annotations)
-    record["observation_count"] = len(record["evidence"])
+    # WorldModel admits each frame once and extract groups reciprocal reports
+    # under one key. Keep every directed report for provenance.
+    record["directed_detection_count"] = len(record["evidence"])
     record["observed_frame_count"] += 1
+    record["observation_count"] = record["observed_frame_count"]
     record["last_seen_step"] = step
     # All annotations in the group resolve to the same two frame associations.
     status, reason = _support(annotations[0])

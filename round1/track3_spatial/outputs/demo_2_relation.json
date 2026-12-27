@@ -180,7 +180,8 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
-            "observation_count": 4,
+            "directed_detection_count": 4,
+            "observation_count": 2,
             "last_seen_step": 7,
             "status": "inferred",
             "orientation": "symmetric"

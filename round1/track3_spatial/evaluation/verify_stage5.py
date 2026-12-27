@@ -19,7 +19,9 @@ def verify():
     assert demos["1_map_first_10"]["current_room"] == "R5"
     assert len(demos["1b_unverified_after_10"]) == 7
     relation, = demos["2_relation"]["pairs"][0]["relationships"]
-    assert relation["type"] == "next_to" and relation["observation_count"] == 4
+    assert relation["type"] == "next_to" and relation["observation_count"] == 2
+    assert relation["observed_frame_count"] == 2
+    assert relation["directed_detection_count"] == len(relation["evidence"]) == 4
     connection = demos["3_connection"]
     assert connection["physical_connection"]["source"] == [6]
     assert connection["a_to_b"]["traversability"] == "open"

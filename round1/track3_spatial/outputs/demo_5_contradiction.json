@@ -2854,6 +2854,7 @@
               "reason": "observed_with_inferred_identity"
             }
           ],
+          "directed_detection_count": 3,
           "observation_count": 3,
           "last_seen_step": 21
         },
@@ -3029,7 +3030,8 @@
               "reason": "endpoint_not_observed"
             }
           ],
-          "observation_count": 4,
+          "directed_detection_count": 4,
+          "observation_count": 2,
           "last_seen_step": 7
         },
         {
@@ -3144,6 +3146,7 @@
               "reason": "endpoint_not_observed"
             }
           ],
+          "directed_detection_count": 2,
           "observation_count": 2,
           "last_seen_step": 7
         },
@@ -3200,6 +3203,7 @@
               "reason": "observed_with_inferred_identity"
             }
           ],
+          "directed_detection_count": 1,
           "observation_count": 1,
           "last_seen_step": 19
         },
@@ -3256,6 +3260,7 @@
               "reason": "observed_with_inferred_identity"
             }
           ],
+          "directed_detection_count": 1,
           "observation_count": 1,
           "last_seen_step": 19
         },
@@ -3408,6 +3413,7 @@
               "reason": "observed_with_inferred_identity"
             }
           ],
+          "directed_detection_count": 4,
           "observation_count": 4,
           "last_seen_step": 22
         },
@@ -3530,6 +3536,7 @@
               "reason": "observed_with_inferred_identity"
             }
           ],
+          "directed_detection_count": 3,
           "observation_count": 3,
           "last_seen_step": 19
         }

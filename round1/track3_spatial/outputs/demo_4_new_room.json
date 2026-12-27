@@ -1427,6 +1427,7 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
+            "directed_detection_count": 2,
             "observation_count": 2,
             "last_seen_step": 5
           },
@@ -1579,7 +1580,8 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
-            "observation_count": 4,
+            "directed_detection_count": 4,
+            "observation_count": 2,
             "last_seen_step": 7
           },
           {
@@ -1671,6 +1673,7 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
+            "directed_detection_count": 2,
             "observation_count": 2,
             "last_seen_step": 7
           },
@@ -1763,6 +1766,7 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
+            "directed_detection_count": 2,
             "observation_count": 2,
             "last_seen_step": 7
           }
@@ -4041,6 +4045,7 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
+            "directed_detection_count": 2,
             "observation_count": 2,
             "last_seen_step": 5
           },
@@ -4193,7 +4198,8 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
-            "observation_count": 4,
+            "directed_detection_count": 4,
+            "observation_count": 2,
             "last_seen_step": 7
           },
           {
@@ -4285,6 +4291,7 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
+            "directed_detection_count": 2,
             "observation_count": 2,
             "last_seen_step": 7
           },
@@ -4377,6 +4384,7 @@
                 "reason": "observed_with_inferred_identity"
               }
             ],
+            "directed_detection_count": 2,
             "observation_count": 2,
             "last_seen_step": 7
           },
@@ -4433,6 +4441,7 @@
                 "reason": "direct_observation_new_objects"
               }
             ],
+            "directed_detection_count": 1,
             "observation_count": 1,
             "last_seen_step": 11
           }
