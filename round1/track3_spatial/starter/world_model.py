@@ -7,6 +7,8 @@ Store each object with separate identity, location, state and relations, e.g.
      "relations": [("next_to", "saucer_B")], "last_seen_step": 7,
      "status": "known", "history": [...]}
 """
+import hashlib
+import json
 import math
 from collections import Counter, deque
 from copy import deepcopy
@@ -165,12 +167,37 @@ class WorldModel:
         self.graph = nx.Graph()  # Physical connections, independent of door state.
         self.doorways = {}  # (origin, direction) -> directional evidence
         self.previous_room = None
+        self._processed_frames = {}  # Ordered step -> normalized payload digest
         self.snapshots = {}  # step -> copy of get_map(), handy for before/after demos
 
     # ---------------------------------------------------------- Round 2 API
     def update_world_model(self, observation):
-        """Consume one ordered observation. The caller owns replay snapshots."""
-        step = observation["t"] if "t" in observation else observation["step"]
+        """Accept increasing integer steps. Exact retries are harmless, even later."""
+        step = observation.get("t", observation.get("step"))
+        alias = observation.get("step", step)
+        if type(step) is not int or type(alias) is not int or alias != step:
+            raise ValueError("Expected an integer t or step with matching aliases")
+        payload = {k: v for k, v in observation.items() if k not in ("t", "step")}
+        encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+        digest = hashlib.sha256(encoded.encode("utf8")).digest()
+        if step in self._processed_frames:
+            if self._processed_frames[step] != digest:
+                raise ValueError(f"Conflicting observation for step {step}")
+            return
+        if self._processed_frames and step < next(reversed(self._processed_frames)):
+            raise ValueError(f"Out-of-order observation at step {step}")
+
+        # Resolve required sensor fields before recording movement or exits.
+        detections = observation.get("detections")
+        positions = []
+        for det in detections or ():
+            if not isinstance(det, dict) or not {"label", "det_id"} <= det.keys():
+                raise ValueError(f"Invalid detection at step {step}")
+            try:
+                positions.append(list(to_world_xy(observation["pose"], det["bearing_deg"],
+                                                  det["distance_m"])))
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"Invalid detection geometry at step {step}") from exc
         room = observation["location_id"]
         origin = self.previous_room
         action = observation.get("last_action") or {}
@@ -273,21 +300,19 @@ class WorldModel:
             if action.get("action") == "EXPLORE" and entry in glimpses:
                 door["evidence"].append({"source": step, "event": "explore",
                                          "glimpses": list(glimpses[entry])})
-        self._update_objects(observation, step, room)
+        self._update_objects(detections, positions, step, room)
         self.scene_graph.add_nodes_from(self.objects)
         scene_relations.update(self.scene_graph, observation.get("detections"),
                                self.current_detection_map, self.objects, step, room,
                                self.unresolved_relations)
         self.previous_room = room
+        self._processed_frames[step] = digest
 
-    def _update_objects(self, observation, step, room):
+    def _update_objects(self, detections, positions, step, room):
         """Solve against the pre-frame registry before changing any identities."""
         self.current_detection_map = {}
-        detections = observation.get("detections")
         if detections is None:
             return
-        positions = [list(to_world_xy(observation["pose"], d["bearing_deg"],
-                                      d["distance_m"])) for d in detections]
         objects = list(self.objects.values())
         possible = set()
         if detections:
