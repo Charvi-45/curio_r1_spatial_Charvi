@@ -1,5 +1,7 @@
 # Curio Round 1 - Track 3 Spatial World Modelling
 
+**Chosen track: Spatial World Modelling (Track 3).**
+
 The model builds a room graph and tracks objects from partial observations. It keeps evidence when a door locks or an object disappears. The required replay uses 23 supplied frames and reads no simulator layout.
 
 [Write-up](writeup.md) | [First map](round1/track3_spatial/outputs/visual/map_first_10.png) | [Final map](round1/track3_spatial/outputs/visual/map_final.png) | [Failures](round1/track3_spatial/tests/FAILURES.md) | [AI use](AI_USE.md)
