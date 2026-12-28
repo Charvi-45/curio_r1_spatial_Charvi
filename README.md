@@ -1,10 +1,10 @@
-# Curio Round 1 ? Track 3 Spatial World Modelling
+# Curio Round 1 - Track 3 Spatial World Modelling
 
 The model builds a room graph and tracks objects from partial observations. It keeps evidence when a door locks or an object disappears. The required replay uses 23 supplied frames and reads no simulator layout.
 
-[Write-up](writeup.md) ? [First map](round1/track3_spatial/outputs/visual/map_first_10.png) ? [Final map](round1/track3_spatial/outputs/visual/map_final.png) ? [Failures](round1/track3_spatial/tests/FAILURES.md) ? [AI use](AI_USE.md)
+[Write-up](writeup.md) | [First map](round1/track3_spatial/outputs/visual/map_first_10.png) | [Final map](round1/track3_spatial/outputs/visual/map_final.png) | [Failures](round1/track3_spatial/tests/FAILURES.md) | [AI use](AI_USE.md)
 
-**Screen recording pending.** The [recording plan](agent/RECORDING.md) describes the walkthrough. A reviewer-accessible video link is still required.
+**Screen recording:** Pending. Add the reviewer-accessible video URL here when available. The [recording plan](agent/RECORDING.md) describes the walkthrough.
 
 ## Reproduce the submission
 
@@ -35,7 +35,7 @@ With an activated environment, use `python` in place of `& $py`. Run all remaini
 | [3](round1/track3_spatial/outputs/demo_3_connection.json) | R2 to R4 crossed at step 6 |
 | [4](round1/track3_spatial/outputs/demo_4_new_room.json) | R3 enters the map |
 | [5](round1/track3_spatial/outputs/demo_5_contradiction.json) | R5 east becomes blocked at step 17. The red cup track moves from R4 to R3 by inference at step 19 |
-| [6](round1/track3_spatial/outputs/demo_6_queries.json) | Reachability, shortest route R0 ? R1 ? R2 ? R4, and last red cup sighting |
+| [6](round1/track3_spatial/outputs/demo_6_queries.json) | Reachability, shortest route R0 -> R1 -> R2 -> R4, and last red cup sighting |
 | [7](round1/track3_spatial/outputs/demo_7_promising_unexplored.json) | R4 south is an inferred return toward R2, unverified in that direction |
 
 ## Interfaces and limitations
