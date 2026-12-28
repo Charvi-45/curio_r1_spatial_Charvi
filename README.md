@@ -1,52 +1,59 @@
-# Curio recruitment kit
+# Curio Round 1 ? Track 3 Spatial World Modelling
 
-Everything you need for Round 1. Needs Python 3.10+ and Pillow only. The tasks PDF has the full brief.
+The model builds a room graph and tracks objects from partial observations. It keeps evidence when a door locks or an object disappears. The required replay uses 23 supplied frames and reads no simulator layout.
 
-```bash
-python -m pip install -r requirements.txt   # Pillow; add networkx yourself if you want it
-python smoke_test.py                         # checks the kit runs on your machine
-python run_agent.py --agent example_agents/keyboard_agent.py   # play the practice house yourself
-python run_agent.py --agent example_agents/random_agent.py     # a random baseline
+[Write-up](writeup.md) ? [First map](round1/track3_spatial/outputs/visual/map_first_10.png) ? [Final map](round1/track3_spatial/outputs/visual/map_final.png) ? [Failures](round1/track3_spatial/tests/FAILURES.md) ? [AI use](AI_USE.md)
+
+**Screen recording pending.** The [recording plan](agent/RECORDING.md) describes the walkthrough. A reviewer-accessible video link is still required.
+
+## Reproduce the submission
+
+Start in the repository root after cloning. The verified environment is Windows PowerShell with Python 3.10.10 and a CPU. Install the five [pinned dependencies](requirements.txt) in a new environment. No API key, language model or GPU is needed to run Track 3.
+
+```powershell
+py -3.10 -m venv .venv
+$py = (Resolve-Path .venv/Scripts/python.exe).Path
+& $py -m pip install -r requirements.txt
+& $py -m pip check
+Set-Location round1/track3_spatial
+& $py starter/run_demos.py
+& $py tests/run_tests.py
+& $py tests/compute_metrics.py
+& $py tests/compute_metrics.py ablation
+& $py tests/compute_metrics.py failures
 ```
 
-## What is here
-| path | for |
+With an activated environment, use `python` in place of `& $py`. Run all remaining commands from `round1/track3_spatial`. The official demo command is `python starter/run_demos.py`. It replaces the eight demo JSON files in [outputs](round1/track3_spatial/outputs/). The tests verify saved outputs, so run the demos first. The [test guide](round1/track3_spatial/tests/README.md) lists the 26 custom scenarios, expectations and scoring rules.
+
+## What to inspect
+
+| Demo | Result to look for |
 |---|---|
-| `docs/interface_contract.md` | The formats every component shares. **Read this first.** |
-| `round1/track1_memory/` | `prior_experiences.json`, two current-run logs, `test_situations.json`, `starter/` |
-| `round1/track2_decision/` | `scenarios.json` (7 required + 4 stretch), `prior_experiences.json`, `starter/` |
-| `round1/track3_spatial/` | `observations.jsonl` (23 observations from a hidden house) + images, `starter/` |
-| `round1/common/` | Standard demo output format used by every `starter/run_demos.py` |
-| `curio_env/` | The simulated house world and fake vision. Optional in Round 1, handy for extra tests. |
-| `layouts/practice.json` | A practice house for the simulator. |
-| `run_agent.py` | Runs any agent and writes `runs/<name>/log.jsonl`, images and evidence. |
-| `AI_USE_TEMPLATE.md`, `DEVLOG_TEMPLATE.md`, `DECISIONS_TEMPLATE.md`, `agent/` | Templates for the Round 1 submission. |
+| [1](round1/track3_spatial/outputs/demo_1_map_first_10.json) | Five rooms and 11 tracks through step 9 |
+| [1b](round1/track3_spatial/outputs/demo_1b_unverified_after_10.json) | Seven unverified doorways |
+| [2](round1/track3_spatial/outputs/demo_2_relation.json) | Cup next to saucer, observed in two distinct frames |
+| [3](round1/track3_spatial/outputs/demo_3_connection.json) | R2 to R4 crossed at step 6 |
+| [4](round1/track3_spatial/outputs/demo_4_new_room.json) | R3 enters the map |
+| [5](round1/track3_spatial/outputs/demo_5_contradiction.json) | R5 east becomes blocked at step 17. The red cup track moves from R4 to R3 by inference at step 19 |
+| [6](round1/track3_spatial/outputs/demo_6_queries.json) | Reachability, shortest route R0 ? R1 ? R2 ? R4, and last red cup sighting |
+| [7](round1/track3_spatial/outputs/demo_7_promising_unexplored.json) | R4 south is an inferred return toward R2, unverified in that direction |
 
-**Don't read `layouts/*.json` from your agent.** That is the hidden map. Your agent may only use what
-`env.reset()`, `env.step()` and `FakeVision.detect()` return.
+## Interfaces and limitations
 
-## Round 1 starters
-```bash
-cd round1/track1_memory && python starter/run_demos.py    # writes outputs/demo_*.json
+[WorldModel](round1/track3_spatial/starter/world_model.py) retains the ten required method signatures. The observation contract and demo envelope are unchanged. Map exports include pose history, relationship evidence, per-track temporal counters and diagnostic association estimates. A repeated identical frame is idempotent. A conflicting retry or unseen older frame raises `ValueError`.
+
+The default uses exact labels and one-to-one Hungarian assignment. It can split a track after a label change or merge a replacement into a prior track. The supplied data supports observable replay checks, with no independent identity truth. The [results](round1/track3_spatial/results/README.md) include the baseline and archived experiments. Passing regression tests includes reproducing known mistakes.
+
+## Optional manual inspection
+
+```powershell
+& $py keyboard_world_agent.py --noise noisy --seed 42
+& $py keyboard_world_agent.py --replay tests/recordings/noisy_42_jndv5m17 --exact-labels
+& $py keyboard_world_agent.py --replay tests/recordings/noisy_42_jndv5m17 --semantic-penalty 0.15
 ```
-Every demo starts as `not_implemented`. Make them all `ok`.
 
-## Round 1 submission checklist
-AI use is required. Submit one GitHub repository named `curio_r1_<track>_<yourname>` with its full
-commit history. The tasks PDF (pages 09-11) explains each item.
+The first command opens interactive exploration. Use `--noise clean` for clean detections. Enter `map` for the graph, `f` for frontier rankings and `f 1` for score details. The agent never takes a suggested action automatically. Live sessions write to a unique local directory under `manual_runs/`. The other two commands replay saved sensor records without interacting with a simulator.
 
-- [ ] Code, inputs and `outputs/demo_*.json`
-- [ ] `tests/`: your own scenarios and the script that computes your numbers
-- [ ] `README.md` with run commands and a link to your screen recording
-- [ ] `writeup.md` or `writeup.pdf`: design, results, ablation, three failures, what next
-- [ ] `DEVLOG.md` and `DECISIONS.md`
-- [ ] `agent/SETUP.md`, `agent/logs/`, and the agent's instruction and config files
-- [ ] `AI_USE.md`
+Semantic matching is opt-in. Association probabilities are diagnostic. [B1 visibility](round1/track3_spatial/evaluation/B1_VISIBILITY.md) and [B2 appearance](round1/track3_spatial/evaluation/B2_APPEARANCE.md) are separate offline evaluations. Their results do not change the default matcher.
 
-## Track 3 data, quick look
-```python
-import json
-obs = [json.loads(l) for l in open("round1/track3_spatial/observations.jsonl")]
-print(obs[0]["location_id"], obs[0]["pose"], [d["label"] for d in obs[0]["detections"]])
-```
-Things change during the sequence. Notice them.
+[Development log](DEVLOG.md) ? [Decisions](DECISIONS.md) ? [Agent setup](agent/SETUP.md) ? [Session inventory](agent/logs/curio_manifest.json)

@@ -1,3 +1,6 @@
+test_appearance_ratios (test_appearance.AppearanceTests) ... ok
+test_learned_distributions_and_unseen (test_appearance.AppearanceTests) ... ok
+test_observable_fields_only_and_frozen_history (test_appearance.AppearanceTests) ... ok
 test_bits (test_bayesian_frontiers.BayesianTests) ... ok
 test_controls_and_diagnostics (test_bayesian_frontiers.BayesianTests) ... ok
 test_deterministic_generation_and_control (test_bayesian_frontiers.BayesianTests) ... ok
@@ -6,8 +9,12 @@ test_physical_and_directional (test_bayesian_frontiers.BayesianTests) ... ok
 test_prior (test_bayesian_frontiers.BayesianTests) ... ok
 test_replay_isolation (test_bayesian_frontiers.BayesianTests) ... ok
 test_unresolved_then_paired (test_bayesian_frontiers.BayesianTests) ... ok
+test_conditioning_and_missing_fields (test_visibility.VisibilityTests) ... ok
+test_invalid_training (test_visibility.VisibilityTests) ... ok
+test_metrics (test_visibility.VisibilityTests) ... ok
+test_scoring_preserves_map_and_original_probabilities (test_visibility.VisibilityTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.214s
+Ran 15 tests in 0.375s
 
 OK

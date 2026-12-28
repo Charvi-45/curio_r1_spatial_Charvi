@@ -8,6 +8,14 @@ test_insufficient_relocation_evidence (test_association.AssociationTests) ... ok
 test_one_sighting_and_local_precedence (test_association.AssociationTests) ... ok
 test_replay_and_room_regression (test_association.AssociationTests) ... ok
 test_sensitivity (test_association.AssociationTests) ... ok
+test_budget_isolated_to_competing_group (test_association_diagnostics.DiagnosticTests) ... ok
+test_diagnostics_do_not_override_matching_or_label_gate (test_association_diagnostics.DiagnosticTests) ... ok
+test_distance_symmetry_and_crowding (test_association_diagnostics.DiagnosticTests) ... ok
+test_first_sighting_and_confidence_limits (test_association_diagnostics.DiagnosticTests) ... ok
+test_invalid_or_missing_confidence (test_association_diagnostics.DiagnosticTests) ... ok
+test_joint_matches_enumeration (test_association_diagnostics.DiagnosticTests) ... ok
+test_remote_and_excluded (test_association_diagnostics.DiagnosticTests) ... ok
+test_two_detections_cannot_both_claim_one_track (test_association_diagnostics.DiagnosticTests) ... ok
 test_all_routes_against_networkx (test_exploration.FrontierTests) ... ok
 test_contradiction_and_renewed_evidence (test_exploration.FrontierTests) ... ok
 test_directional_and_inferred_only (test_exploration.FrontierTests) ... ok
@@ -15,7 +23,7 @@ test_distance_weights_and_novelty (test_exploration.FrontierTests) ... ok
 test_empty_and_untested_ties (test_exploration.FrontierTests) ... ok
 test_lock_and_reopening (test_exploration.FrontierTests) ... ok
 test_repeats_and_attributes (test_exploration.FrontierTests) ... ok
-test_aliases_and_missing_detections (test_idempotence.ReplayTests) ... C:\Users\WHO CARES\soil_env\lib\site-packages\networkx\readwrite\json_graph\node_link.py:142: FutureWarning: 
+test_aliases_and_missing_detections (test_idempotence.ReplayTests) ... [REDACTED]\soil_env\lib\site-packages\networkx\readwrite\json_graph\node_link.py:142: FutureWarning:
 The default value will be `edges="edges" in NetworkX 3.6.
 
 To make this warning go away, explicitly set the edges kwarg, e.g.:
@@ -51,8 +59,30 @@ test_snapshot_and_query_isolation (test_relations.RelationTests) ... ok
 test_supplied_replay (test_relations.RelationTests) ... ok
 test_tie_does_not_leave_previous_edges_confirmed (test_relations.RelationTests) ... ok
 test_unresolved_and_malformed (test_relations.RelationTests) ... ok
+test_ambiguous_observation_is_recorded_without_vote (test_semantic_matching.SemanticMatchingTests) ... ok
+test_coexisting_objects_and_reversed_detection_order (test_semantic_matching.SemanticMatchingTests) ... ok
+test_custom_group (test_semantic_matching.SemanticMatchingTests) ... ok
+test_default_exact_and_evidence_retained (test_semantic_matching.SemanticMatchingTests) ... ok
+test_equal_cost_alternatives_are_ambiguous (test_semantic_matching.SemanticMatchingTests) ... ok
+test_gates (test_semantic_matching.SemanticMatchingTests) ... ok
+test_invalid_configuration (test_semantic_matching.SemanticMatchingTests) ... ok
+test_no_semantic_relocation (test_semantic_matching.SemanticMatchingTests) ... ok
+test_replacement_warning_requires_visible_absence (test_semantic_matching.SemanticMatchingTests) ... ok
+test_simultaneous_changes_keep_one_to_one (test_semantic_matching.SemanticMatchingTests) ... ok
+test_unknown_and_default (test_semantic_matching.SemanticMatchingTests) ... ok
+test_vote_reversal_tie_replay_and_snapshot (test_semantic_matching.SemanticMatchingTests) ... ok
+test_ambiguous_match_does_not_confirm (test_temporal.TemporalTests) ... ok
+test_continuity_warning_is_separate_from_matching (test_temporal.TemporalTests) ... ok
+test_lifecycle_and_recovery (test_temporal.TemporalTests) ... ok
+test_long_gap_and_repeated_returns (test_temporal.TemporalTests) ... ok
+test_singleton_retained (test_temporal.TemporalTests) ... ok
+test_stale_support (test_temporal.TemporalTests) ... ok
+test_streaks_and_reappearance (test_temporal.TemporalTests) ... ok
+test_tied_candidates_do_not_count_as_absent (test_temporal.TemporalTests) ... ok
+test_unavailable_away_replay_and_conflict (test_temporal.TemporalTests) ... ok
+test_weak_evidence (test_temporal.TemporalTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 0.413s
+Ran 75 tests in 0.480s
 
 OK

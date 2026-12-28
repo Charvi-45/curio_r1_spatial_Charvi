@@ -1,0 +1,93 @@
+{
+  "scope": "Curio Track 3 public Codex chat events with separate failed execution events. Original JSONL event timestamps and text retained except sensitive data replaced by [REDACTED]. Copies omit internal records. Active session is a snapshot.",
+  "sessions": [
+    {
+      "session": "2026-12-25_01_main",
+      "first_event": "2026-12-25T12:30:29.832Z",
+      "last_chat_event": "2026-12-25T17:58:32.231Z",
+      "snapshot_of_active_session": false,
+      "messages": 11,
+      "failed_execution_records": 0
+    },
+    {
+      "session": "2026-12-26_02_main",
+      "first_event": "2026-12-25T19:51:38.571Z",
+      "last_chat_event": "2026-12-26T15:33:14.863Z",
+      "snapshot_of_active_session": false,
+      "messages": 84,
+      "failed_execution_records": 7
+    },
+    {
+      "session": "2026-12-26_03_subagent",
+      "first_event": "2026-12-25T19:54:47.274Z",
+      "last_chat_event": "2026-12-25T19:55:51.114Z",
+      "snapshot_of_active_session": false,
+      "messages": 4,
+      "failed_execution_records": 0
+    },
+    {
+      "session": "2026-12-26_04_subagent",
+      "first_event": "2026-12-26T09:54:15.556Z",
+      "last_chat_event": "2026-12-26T15:01:56.764Z",
+      "snapshot_of_active_session": false,
+      "messages": 2,
+      "failed_execution_records": 0
+    },
+    {
+      "session": "2026-12-26_05_main",
+      "first_event": "2026-12-26T15:48:39.364Z",
+      "last_chat_event": "2026-12-27T12:34:29.754Z",
+      "snapshot_of_active_session": false,
+      "messages": 33,
+      "failed_execution_records": 3
+    },
+    {
+      "session": "2026-12-26_06_subagent",
+      "first_event": "2026-12-26T15:48:59.120Z",
+      "last_chat_event": "2026-12-27T12:34:19.253Z",
+      "snapshot_of_active_session": false,
+      "messages": 5,
+      "failed_execution_records": 0
+    },
+    {
+      "session": "2026-12-27_07_main",
+      "first_event": "2026-12-27T17:01:29.459Z",
+      "last_chat_event": "2026-12-27T18:08:24.561Z",
+      "snapshot_of_active_session": false,
+      "messages": 34,
+      "failed_execution_records": 7
+    },
+    {
+      "session": "2026-12-27_08_subagent",
+      "first_event": "2026-12-27T17:05:37.294Z",
+      "last_chat_event": "2026-12-27T18:08:04.439Z",
+      "snapshot_of_active_session": false,
+      "messages": 13,
+      "failed_execution_records": 0
+    },
+    {
+      "session": "2026-12-27_09_main",
+      "first_event": "2026-12-27T18:15:54.508Z",
+      "last_chat_event": "2026-12-27T21:11:18.060Z",
+      "snapshot_of_active_session": true,
+      "messages": 123,
+      "failed_execution_records": 10
+    },
+    {
+      "session": "2026-12-27_10_subagent",
+      "first_event": "2026-12-27T18:19:51.758Z",
+      "last_chat_event": "2026-12-27T19:15:34.258Z",
+      "snapshot_of_active_session": false,
+      "messages": 5,
+      "failed_execution_records": 0
+    },
+    {
+      "session": "2026-12-28_11_subagent",
+      "first_event": "2026-12-27T21:06:54.340Z",
+      "last_chat_event": "2026-12-27T21:13:32.224Z",
+      "snapshot_of_active_session": false,
+      "messages": 14,
+      "failed_execution_records": 0
+    }
+  ]
+}

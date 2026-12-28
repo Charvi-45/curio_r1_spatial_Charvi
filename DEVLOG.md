@@ -1,11 +1,10 @@
-# Development log
+# Track 3 development log
 
-Copy this to `DEVLOG.md`. Write one dated entry for every day you work. A few lines is enough.
+The December 26 association table is the original dated report. The surrounding entries were reconstructed from Git dates, public Codex transcripts and saved results during submission preparation. Dates follow local time in India. Session filenames can start on the preceding date.
 
-## 2026-12-21
-- Did:
-- Broke / got stuck on:
-- Next:
+## 2026-12-25 ? Scope and setup
+
+Initialized the kit and set the Track 3 agent rules. The starter supplied observations and coordinate conversion but no finished map or query results. The first design problem was separating frame-local detection IDs from persistent identities. Next step was to build the registry and verify successful crossings before adding route queries.
 
 ## 2026-12-26 — Track 3 object association verification
 
@@ -29,3 +28,23 @@ The supplied 23 frames contained 51 detections. The full model stored 14 tracks.
 Five development failures remain reproducible. A hidden original and a moved cup give identical observations. An exact tie gives no unique identity and creates a provisional split. A near tie selects the wrong twin despite an ambiguity flag. Crossing twins exchange IDs because nearest positions favour the opposite pairing. A nearby replacement inherits an old ID inside the radius. The latter three illustrate limits of the available cues and model assumptions. The held-out rapid move also splits because it lacks the required history.
 
 Reproduce from round1 with soil_env Python and -B -E track3_spatial/evaluation/fixed_ablation.py. See [metrics](round1/track3_spatial/evaluation/fixed_ablation.csv), [plot](round1/track3_spatial/evaluation/ablation.svg) and [trace](round1/track3_spatial/evaluation/supplied_trace.json). Production changes await approval.
+
+## 2026-12-26 ? Navigation and exploration
+
+Compared BFS, Dijkstra and A* over the supplied trajectory. All agreed on path lengths. The apparent expansion advantage for BFS depended on termination and tie rules. Compared frontier policies on labelled scenarios. Nearest outperformed the combined heuristic on held-out facts per action. Kept the trade-off explicit and planned to inspect visual replay for errors.
+
+## 2026-12-27 ? Evidence, maps and manual debugging
+
+Checked duplicate frames and relationship counting. Reciprocal reports can describe one observation, so stored both reports but counted distinct frames. Added first and final map pictures and consolidated the archived evaluations. Connected the keyboard agent to the existing world model. The normal runner can end before the agent sees the final observation, so the manual wrapper records terminal frames as well. Next step was manual exploration with controlled noise.
+
+## 2026-12-28 ? Manual failures and uncertainty
+
+The manual seed-42 recording exposed the L7 phantom bowl and the L5 cup/mug split. The running console still had the previous wrapper after frontier diagnostics were added. Replayed the saved observations and started a new console to verify the rankings. Tested disappearance, replacement and label confusion. Temporal evidence helped identify uncertainty in synthetic gaps, but the manual recordings contained no eligible absence under the conservative rule.
+
+Compared exact matching with opt-in semantic matching and tested local and joint probability diagnostics. Confidence alone flagged genuine partial detections. Visibility helped on intact simulator output but sensitivity to corrupted flags remained. Learned appearance improved local scores while increasing some incorrect existing-track choices. Kept both Bayesian experiments offline.
+
+## 2026-12-28 ? Submission preparation
+
+Froze matching changes and audited the task brief. The simulator package was ignored, dependency pins were missing and three saved demos lagged behind the model. Corrected packaging, located original Codex sessions, exported redacted chats and failures, added test entry points and refreshed demos and test reports. The shared environment had unrelated dependency conflicts. The project pins installed in an isolated environment and all 90 automated tests passed. Nine labelled scenarios still failed end to end and are reported separately.
+
+Prepared documentation and replay copies with relative image references. Remaining checks include the narrated recording, private repository access and a fresh clone of the final approved commit.

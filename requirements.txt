@@ -1,1 +1,6 @@
-pillow>=10.0
+# Track 3 verified with Python 3.10.10
+Pillow==12.3.0
+networkx==3.4.2
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.8

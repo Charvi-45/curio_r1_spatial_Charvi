@@ -1,5 +1,4 @@
 # Virtual environments
-curio_env/
 soil_env/
 venv/
 .venv/
@@ -18,3 +17,7 @@ __pycache__/
 # Editor files
 .vscode/
 .idea/
+
+# Keep original local simulator sessions private. Reviewed replays live in tests/recordings/.
+/manual_run/
+/round1/track3_spatial/manual_runs/

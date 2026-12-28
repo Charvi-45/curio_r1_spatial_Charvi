@@ -42,11 +42,120 @@ class MatchingConfig:
     cross_cost: float = 0.90
     ambiguity_gap: float = 0.05
     reliable: tuple = ("color",)
+    semantic_penalty: float | None = None
+    semantic_groups: tuple = (("cup", "mug", "glass"), ("chair", "stool"),
+                              ("cabinet", "cupboard"), ("plate", "saucer"))
 
     def __post_init__(self):
         values = (self.radius_m, self.new_cost, self.cross_cost, self.ambiguity_gap)
         if not all(math.isfinite(v) for v in values) or min(values) < 0 or not self.radius_m:
             raise ValueError("Expected finite nonnegative costs and a positive radius")
+        penalty = self.semantic_penalty
+        if penalty is not None and (type(penalty) not in (float, int)
+                                    or not 0 < penalty < self.new_cost):
+            raise ValueError("Semantic penalty must be positive and below new_cost")
+        for group in self.semantic_groups:
+            if (not isinstance(group, tuple) or len(group) < 2
+                    or any(not isinstance(label, str) or not label.strip() for label in group)):
+                raise ValueError("Expected tuples of compatible labels")
+
+
+def _association_diagnostics(detection, decision, config):
+    """Local hypotheses only. These weights never enter the assignment matrix.
+
+    Use detector confidence as a provisional prior for a real detection. If
+    tracks qualify, split that prior equally between new and existing, then
+    uniformly among eligible tracks. Compare a 2D Gaussian (sigma = radius/2,
+    conditioned on the gate) with uniform position in the same disk. New,
+    clutter and cross-room hypotheses have neutral spatial evidence.
+    """
+    confidence = detection.get("confidence")
+    valid = (type(confidence) in (int, float) and 0 <= confidence <= 1)
+    real = float(confidence) if valid else 0.5
+    candidates = [item for item in decision["candidates"] if not item["excluded"]]
+    existing = real / 2 if candidates else 0.0
+    weights = {"new": real - existing, "false_positive": 1.0 - real}
+    ratios = {}
+    for item in candidates:
+        ratio = 1.0
+        if not item["remote"]:
+            scaled = item["distance_m"] / config.radius_m
+            ratio = 2 * math.exp(-2 * scaled**2) / (-math.expm1(-2))
+        ratios[item["id"]] = ratio
+        weights[item["id"]] = existing * ratio / len(candidates)
+    total = math.fsum(weights.values())
+    return {
+        "method": "local_gate_v1", "calibrated": False,
+        "real_prior": real, "used_default_prior": not valid,
+        "radius_m": config.radius_m, "spatial_likelihood_ratios": ratios,
+        "local_probabilities": {key: value / total for key, value in weights.items()},
+    }
+
+
+def _exclusive_marginals(rows, shared, budget):
+    """Sum products of local weights over assignments using each shared ID at most once.
+
+    A bitmask records occupied IDs. Private alternatives (including new and
+    false positive) consume no bits. Rescaling each layer cancels in the ratios.
+    """
+    bits = {pid: 1 << i for i, pid in enumerate(sorted(shared))}
+    layers = [{0: 1.0}]
+    for row in rows:
+        budget -= len(layers[-1]) * len(row)
+        if budget < 0:
+            return None
+        following = {}
+        for used, mass in layers[-1].items():
+            for pid, weight in row.items():
+                bit = bits.get(pid, 0)
+                if not used & bit and weight:
+                    dest = used | bit
+                    following[dest] = following.get(dest, 0.0) + mass * weight
+        scale = math.fsum(following.values())
+        layers.append({mask: mass / scale for mask, mass in following.items()})
+
+    suffix = dict.fromkeys(layers.pop(), 1.0)
+    result = []
+    for row, prefix in zip(reversed(rows), reversed(layers)):
+        marginal = dict.fromkeys(row, 0.0)
+        backward = {}
+        for used, mass in prefix.items():
+            total = 0.0
+            for pid, weight in row.items():
+                bit = bits.get(pid, 0)
+                if not used & bit and weight:
+                    term = weight * suffix[used | bit]
+                    total += term
+                    marginal[pid] += mass * term
+            backward[used] = total
+        scale = max(backward.values())
+        suffix = {mask: value / scale for mask, value in backward.items()}
+        norm = math.fsum(marginal.values())
+        result.append({pid: value / norm for pid, value in marginal.items()})
+    return result[::-1]
+
+
+def _joint_diagnostics(reports, budget=100_000):
+    """Condition P1 on one-to-one identity use, independently per conflict group."""
+    owners = {}
+    graph = nx.Graph()
+    for i, report in enumerate(reports):
+        report.update(joint_probabilities=report["local_probabilities"].copy(),
+                      joint_status="independent")
+        for pid in report["spatial_likelihood_ratios"]:
+            group = owners.setdefault(pid, [])
+            if group:
+                graph.add_edge(group[0], i)
+            group.append(i)
+    for component in nx.connected_components(graph):
+        indices = sorted(component)
+        shared = {pid for i in indices for pid in reports[i]["spatial_likelihood_ratios"]
+                  if len(owners[pid]) > 1}
+        joint = _exclusive_marginals([reports[i]["local_probabilities"] for i in indices],
+                                     shared, budget)
+        for j, i in enumerate(indices):
+            reports[i].update(joint_probabilities=None if joint is None else joint[j],
+                              joint_status="budget_exceeded" if joint is None else "exact")
 
 
 def _attributes(detection):
@@ -56,12 +165,19 @@ def _attributes(detection):
 
 def _candidate(detection, xy, room, obj, config):
     """Return compatible local or remote evidence before frame-wide exclusions."""
-    if detection["label"] != obj["label"]:
-        return None
+    mismatch = detection["label"] != obj["label"]
+    if mismatch:
+        if config.semantic_penalty is None or room != obj["location"]:
+            return None
+        if not any(detection["label"] in group and obj["label"] in group
+                   for group in config.semantic_groups):
+            return None
     attrs = _attributes(detection)
     previous = obj["state"]["attributes"]
     shared = sorted(attrs.keys() & previous.keys() & set(config.reliable))
     if any(attrs[k] != previous[k] for k in shared):
+        return None
+    if mismatch and not any(str(attrs[k]).strip() for k in shared):
         return None
     distance = math.dist(xy, obj["xy"])
     remote = room != obj["location"]
@@ -73,6 +189,15 @@ def _candidate(detection, xy, room, obj, config):
         if distance >= config.radius_m:
             return None
         cost = distance / config.radius_m
+        if mismatch:
+            cost += config.semantic_penalty
+            # An unusable semantic alternative must not block a remote match
+            # or suppress absence evidence for a nearby object.
+            if cost >= config.new_cost:
+                return None
+            return dict(id=obj["id"], distance_m=distance, cost=cost, remote=False,
+                        shared=shared, semantic_penalty=config.semantic_penalty,
+                        track_label=obj["label"], observed_label=detection["label"])
     return {"id": obj["id"], "distance_m": distance, "cost": cost,
             "remote": remote, "shared": shared}
 
@@ -152,6 +277,69 @@ def _assign(matrix, rows, config):
             "candidates": list(rows[i].values()),
         })
     return decisions
+
+
+# Diagnostic defaults only. This score is not a replacement probability.
+TEMPORAL_RATE = 0.25
+CONTINUITY_THRESHOLD = 0.5
+CONFIRM_SIGHTINGS = 2
+DORMANT_MISSES = 5
+
+
+def _record_label(obj, event):
+    """Summarize detector votes without feeding the result back into matching."""
+    label = event["detection"]["label"]
+    belief = obj.setdefault("semantic", dict(
+        label_counts={}, supporting_counts={}, last_observed_label=None,
+        canonical_label=None, label_status="unknown", replacement_warning=None))
+    raw = belief["label_counts"]
+    raw[label] = raw.get(label, 0) + 1
+    belief["last_observed_label"] = label
+    votes = belief["supporting_counts"]
+    if not event["association"]["ambiguous"] and label not in (None, "", "unknown"):
+        # Called before the current sighting resets the visibility counters.
+        # Preserve the prior belief and alert once per newly supported label.
+        misses = obj["temporal"]["consecutive_misses"]
+        previous = belief["canonical_label"]
+        if misses and previous is not None and votes[previous] >= CONFIRM_SIGHTINGS and label not in votes:
+            warning = dict(step=event["step"], prior_label=previous, observed_label=label,
+                           eligible_misses=misses, reason="novel_label_after_visible_absence")
+            belief["replacement_warning"] = warning
+            event["replacement_warning"] = warning.copy()
+        votes[label] = votes.get(label, 0) + 1
+
+    most = max(votes.values(), default=0)
+    leaders = [key for key, count in votes.items() if count == most]
+    preferred = leaders[0] if len(leaders) == 1 else None
+    status = "unknown" if not votes else "uncertain" if len(votes) > 1 else "inferred"
+    if (preferred, status) != (belief["canonical_label"], belief["label_status"]):
+        event["semantic_change"] = dict(old=belief["canonical_label"], new=preferred,
+                                        old_status=belief["label_status"], new_status=status)
+        belief.update(canonical_label=preferred, label_status=status)
+
+
+def _update_lifecycle(stats, event):
+    """Track evidence of existence independently of physical identity continuity."""
+    old = stats["lifecycle"]
+    new = old
+    if "association" in event:
+        if event["association"]["ambiguous"]:
+            return
+        stats["unambiguous_sightings"] += 1
+        new = ("confirmed" if stats["unambiguous_sightings"] >= CONFIRM_SIGHTINGS
+               else "tentative")
+        reason = "unambiguous_sighting"
+    elif event["visibility_reason"] == "support_visible":
+        if stats["consecutive_misses"] >= DORMANT_MISSES:
+            new = "dormant"
+        elif old == "confirmed":
+            new = "missing"
+        reason = "eligible_absence"
+    else:
+        return
+    if old != new:
+        event["lifecycle_change"] = dict(old=old, new=new, reason=reason)
+        stats["lifecycle"] = new
 
 
 class WorldModel:
@@ -306,10 +494,73 @@ class WorldModel:
         scene_relations.update(self.scene_graph, observation.get("detections"),
                                self.current_detection_map, self.objects, step, room,
                                self.unresolved_relations)
+        if detections is not None:
+            self._update_temporal(step)
         self.previous_room = room
         self.pose_history.append(dict(step=step, room=room, pose=deepcopy(observation.get("pose")),
                                       action=deepcopy(action), outcome=deepcopy(outcome)))
         self._processed_frames[step] = digest
+
+    def _update_temporal(self, step):
+        """Summarize evidence after association. Only eligible observations advance streaks."""
+        visible = set(self.current_detection_map.values())
+        for pid in visible:
+            obj = self.objects[pid]
+            stats = obj["temporal"]
+            event = obj["history"][-1]
+            event["preceding_eligible_misses"] = stats["consecutive_misses"]
+            score = stats["gap_uncertainty"]
+            if stats["consecutive_misses"]:
+                event["preceding_gap_uncertainty"] = score
+                if score >= CONTINUITY_THRESHOLD:
+                    # Later sightings cannot resolve whether an identical item replaced it.
+                    warning = dict(step=step, eligible_misses=stats["consecutive_misses"],
+                                   uncertainty=score, threshold=CONTINUITY_THRESHOLD,
+                                   reason="return_after_visible_absence")
+                    stats["continuity_warning"] = warning
+                    event["continuity_warning"] = warning.copy()
+            stats["gap_uncertainty"] = 0.0
+            stats["consecutive_misses"] = 0
+            stats["consecutive_sightings"] += 1
+            _update_lifecycle(stats, event)
+            # Require a unique, resolved support in the latest sighting.
+            supports = [dst for _, dst, kind, edge in
+                        self.scene_graph.out_edges(pid, keys=True, data=True)
+                        if kind == "on" and edge["last_seen_step"] == step
+                        and edge["belief"]["status"] in ("known", "inferred")]
+            stats["support_id"] = supports[0] if len(supports) == 1 else None
+
+        for obj in self.objects.values():
+            event = obj["history"][-1]
+            if event["step"] != step or event["event"] != "not_observed":
+                continue
+            stats = obj["temporal"]
+            support = stats["support_id"]
+            reason = self._miss_evidence(obj, support, visible)
+            event.update(visibility_reason=reason, support_id=support)
+            if reason == "support_visible":
+                stats["eligible_misses"] += 1
+                stats["consecutive_misses"] += 1
+                stats["gap_uncertainty"] = -math.expm1(-TEMPORAL_RATE * stats["consecutive_misses"])
+                event["gap_uncertainty"] = stats["gap_uncertainty"]
+                stats["consecutive_sightings"] = 0
+            else:
+                stats["weak_misses"] += 1
+            _update_lifecycle(stats, event)
+
+    def _miss_evidence(self, obj, support, visible):
+        if support not in visible:
+            return "support_unverified"
+        base = self.objects[support]
+        if (base["state"]["partially_visible"] or base["identity_status"] == "unknown"
+                or base["history"][-1]["event"] == "possible_relocation"):
+            return "support_uncertain"
+        # An apparent replacement (including label noise) is not an empty shelf.
+        for other, _, kind, edge in self.scene_graph.in_edges(support, keys=True, data=True):
+            if (kind == "on" and other in visible and edge["last_seen_step"] == base["last_seen_step"]
+                    and math.dist(self.objects[other]["xy"], obj["xy"]) < self.matching.radius_m):
+                return "nearby_item_on_support"
+        return "support_visible"
 
     def _update_objects(self, detections, positions, step, room):
         """Solve against the pre-frame registry before changing any identities."""
@@ -321,9 +572,12 @@ class WorldModel:
         if detections:
             matrix, rows = _cost_matrix(detections, positions, room, objects, self.matching)
             decisions = _assign(matrix, rows, self.matching)
-            for det, xy, decision in zip(detections, positions, decisions):
+            reports = [_association_diagnostics(d, choice, self.matching)
+                       for d, choice in zip(detections, decisions)]
+            _joint_diagnostics(reports)
+            for det, xy, decision, report in zip(detections, positions, decisions, reports):
                 possible.update(c["id"] for c in decision["candidates"] if not c["remote"])
-                obj_id = self._record_sighting(det, xy, decision, room, step)
+                obj_id = self._record_sighting(det, xy, decision, room, step, report)
                 self.current_detection_map[det["det_id"]] = obj_id
         self.detection_history[step] = self.current_detection_map.copy()
 
@@ -338,7 +592,7 @@ class WorldModel:
             obj["history"].append({"step": step, "room": room, "event": "not_observed",
                                    "revisit": revisit})
 
-    def _record_sighting(self, det, xy, decision, room, step):
+    def _record_sighting(self, det, xy, decision, room, step, report):
         """Keep raw detector evidence separate from inferred identity links."""
         obj_id = decision["object_id"]
         event = "matched"
@@ -350,11 +604,18 @@ class WorldModel:
                 "location": None, "location_sightings": 0, "observation_count": 0,
                 "state": {"attributes": {}}, "history": [], "relations": [],
                 "provisional": decision["ambiguous"],
+                "temporal": dict(lifecycle="tentative", unambiguous_sightings=0,
+                                 consecutive_sightings=0, eligible_misses=0,
+                                 consecutive_misses=0, weak_misses=0, support_id=None,
+                                 gap_uncertainty=0.0, continuity_warning=None),
             }
             event = "created"
         obj = self.objects[obj_id]
         evidence = {"step": step, "room": room, "xy": xy.copy(),
                     "detection": deepcopy(det), "association": decision}
+        evidence["association_diagnostics"] = report
+        if self.matching.semantic_penalty is not None:
+            _record_label(obj, evidence)
         if obj["location"] != room:
             if obj["location"] is not None:
                 event = "possible_relocation"

@@ -3,6 +3,405 @@
   "input": "all observations: show old and new beliefs",
   "output": {
     "current_room": "R4",
+    "pose_history": [
+      {
+        "step": 0,
+        "room": "R0",
+        "pose": {
+          "x": 0.01,
+          "y": 0.19,
+          "heading": "N"
+        },
+        "action": {},
+        "outcome": {}
+      },
+      {
+        "step": 1,
+        "room": "R0",
+        "pose": {
+          "x": -0.17,
+          "y": -0.13,
+          "heading": "N"
+        },
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": {
+          "status": "success",
+          "glimpses": {
+            "N": []
+          }
+        }
+      },
+      {
+        "step": 2,
+        "room": "R1",
+        "pose": {
+          "x": 0.28,
+          "y": 4.02,
+          "heading": "N"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 3,
+        "room": "R1",
+        "pose": {
+          "x": 0.05,
+          "y": 4.49,
+          "heading": "N"
+        },
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": {
+          "status": "success",
+          "glimpses": {
+            "S": [],
+            "E": [
+              "sofa"
+            ],
+            "W": [
+              "counter",
+              "fridge"
+            ],
+            "N": [
+              "bed"
+            ]
+          }
+        }
+      },
+      {
+        "step": 4,
+        "room": "R2",
+        "pose": {
+          "x": 4.09,
+          "y": 3.85,
+          "heading": "E"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "E"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 5,
+        "room": "R2",
+        "pose": {
+          "x": 4.12,
+          "y": 3.87,
+          "heading": "E"
+        },
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": {
+          "status": "success",
+          "glimpses": {
+            "W": [],
+            "N": [
+              "dining_table"
+            ]
+          }
+        }
+      },
+      {
+        "step": 6,
+        "room": "R4",
+        "pose": {
+          "x": 4.01,
+          "y": 7.8,
+          "heading": "N"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 7,
+        "room": "R4",
+        "pose": {
+          "x": 3.94,
+          "y": 7.7,
+          "heading": "N"
+        },
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": {
+          "status": "success",
+          "glimpses": {
+            "S": [
+              "sofa"
+            ],
+            "W": [
+              "bed"
+            ]
+          }
+        }
+      },
+      {
+        "step": 8,
+        "room": "R5",
+        "pose": {
+          "x": -0.33,
+          "y": 8.12,
+          "heading": "W"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "W"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 9,
+        "room": "R5",
+        "pose": {
+          "x": 0.07,
+          "y": 8.08,
+          "heading": "W"
+        },
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": {
+          "status": "success",
+          "glimpses": {
+            "S": [],
+            "E": [
+              "dining_table"
+            ]
+          }
+        }
+      },
+      {
+        "step": 10,
+        "room": "R1",
+        "pose": {
+          "x": -0.09,
+          "y": 3.91,
+          "heading": "S"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "S"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 11,
+        "room": "R3",
+        "pose": {
+          "x": -4.11,
+          "y": 4.09,
+          "heading": "W"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "W"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 12,
+        "room": "R3",
+        "pose": {
+          "x": -4.14,
+          "y": 3.69,
+          "heading": "W"
+        },
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": {
+          "status": "success",
+          "glimpses": {
+            "E": []
+          }
+        }
+      },
+      {
+        "step": 13,
+        "room": "R1",
+        "pose": {
+          "x": 0.15,
+          "y": 4.25,
+          "heading": "E"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "E"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 14,
+        "room": "R5",
+        "pose": {
+          "x": 0.16,
+          "y": 7.89,
+          "heading": "N"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 15,
+        "room": "R4",
+        "pose": {
+          "x": 4.1,
+          "y": 7.83,
+          "heading": "E"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "E"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 16,
+        "room": "R5",
+        "pose": {
+          "x": 0.06,
+          "y": 8.0,
+          "heading": "W"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "W"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 17,
+        "room": "R5",
+        "pose": {
+          "x": 0.07,
+          "y": 8.1,
+          "heading": "W"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "E"
+        },
+        "outcome": {
+          "status": "failed",
+          "reason": "door_locked"
+        }
+      },
+      {
+        "step": 18,
+        "room": "R1",
+        "pose": {
+          "x": 0.2,
+          "y": 4.06,
+          "heading": "S"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "S"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 19,
+        "room": "R3",
+        "pose": {
+          "x": -4.03,
+          "y": 3.87,
+          "heading": "W"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "W"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 20,
+        "room": "R1",
+        "pose": {
+          "x": -0.02,
+          "y": 4.06,
+          "heading": "E"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "E"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 21,
+        "room": "R2",
+        "pose": {
+          "x": 4.1,
+          "y": 4.02,
+          "heading": "E"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "E"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      },
+      {
+        "step": 22,
+        "room": "R4",
+        "pose": {
+          "x": 4.29,
+          "y": 8.08,
+          "heading": "N"
+        },
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": {
+          "status": "success"
+        }
+      }
+    ],
     "objects": [
       {
         "id": "obj_0001",
@@ -48,8 +447,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.86,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.86,
+                "false_positive": 0.14
+              },
+              "joint_probabilities": {
+                "new": 0.86,
+                "false_positive": 0.14
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 1,
@@ -92,12 +509,50 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.81,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0001": 1.4322859717447047
+              },
+              "local_probabilities": {
+                "new": 0.34465861147366506,
+                "false_positive": 0.1616916942715959,
+                "obj_0001": 0.49364969425473904
+              },
+              "joint_probabilities": {
+                "new": 0.34465861147366506,
+                "false_positive": 0.1616916942715959,
+                "obj_0001": 0.49364969425473904
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           }
         ],
         "relations": [],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 2,
+          "consecutive_sightings": 2,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           -0.16999999999999998,
           0.47
@@ -156,8 +611,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.84,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.84,
+                "false_positive": 0.16000000000000003
+              },
+              "joint_probabilities": {
+                "new": 0.84,
+                "false_positive": 0.16000000000000003
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 3,
@@ -204,8 +677,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.88,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0002": 0.8737591855651752
+              },
+              "local_probabilities": {
+                "new": 0.4658776188113063,
+                "false_positive": 0.12705753240308354,
+                "obj_0002": 0.40706484878561017
+              },
+              "joint_probabilities": {
+                "new": 0.4658776188113063,
+                "false_positive": 0.12705753240308354,
+                "obj_0002": 0.40706484878561017
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 10,
@@ -252,8 +752,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.89,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0002": 0.6523218920974916
+              },
+              "local_probabilities": {
+                "new": 0.526450753898594,
+                "false_positive": 0.13013389422212432,
+                "obj_0002": 0.3434153518792817
+              },
+              "joint_probabilities": {
+                "new": 0.526450753898594,
+                "false_positive": 0.13013389422212432,
+                "obj_0002": 0.3434153518792817
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 13,
@@ -300,8 +822,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.96,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0002": 1.2494936836856494
+              },
+              "local_probabilities": {
+                "new": 0.4286644456295161,
+                "false_positive": 0.03572203713579304,
+                "obj_0002": 0.5356135172346909
+              },
+              "joint_probabilities": {
+                "new": 0.4286644456295161,
+                "false_positive": 0.03572203713579304,
+                "obj_0002": 0.5356135172346909
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 18,
@@ -348,8 +892,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.81,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0002": 2.016404941714528
+              },
+              "local_probabilities": {
+                "new": 0.28689952962641563,
+                "false_positive": 0.13459484105930605,
+                "obj_0002": 0.5785056293142782
+              },
+              "joint_probabilities": {
+                "new": 0.28689952962641563,
+                "false_positive": 0.13459484105930605,
+                "obj_0002": 0.5785056293142782
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 20,
@@ -396,12 +962,45 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.9,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0002": 1.9473544313291378
+              },
+              "local_probabilities": {
+                "new": 0.31549954751198317,
+                "false_positive": 0.07011101055821847,
+                "obj_0002": 0.6143894419297983
+              },
+              "joint_probabilities": {
+                "new": 0.31549954751198317,
+                "false_positive": 0.07011101055821847,
+                "obj_0002": 0.6143894419297983
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 6,
+          "consecutive_sightings": 6,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           0.9814527452600923,
           4.5614901783794215
@@ -456,8 +1055,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.91,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.91,
+                "false_positive": 0.08999999999999997
+              },
+              "joint_probabilities": {
+                "new": 0.91,
+                "false_positive": 0.08999999999999997
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 5,
@@ -500,8 +1117,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.93,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0003": 2.302368593303859
+              },
+              "local_probabilities": {
+                "new": 0.28961110845529586,
+                "false_positive": 0.04359737116531332,
+                "obj_0003": 0.6667915203793908
+              },
+              "joint_probabilities": {
+                "new": 0.28961110845529586,
+                "false_positive": 0.04359737116531332,
+                "obj_0003": 0.6667915203793908
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 21,
@@ -544,8 +1188,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.87,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0003": 2.132166110383901
+              },
+              "local_probabilities": {
+                "new": 0.29145879830422955,
+                "false_positive": 0.0871026293782755,
+                "obj_0003": 0.621438572317495
+              },
+              "joint_probabilities": {
+                "new": 0.29145879830422955,
+                "false_positive": 0.0871026293782755,
+                "obj_0003": 0.621438572317495
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [
@@ -557,6 +1223,17 @@
           }
         ],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 3,
+          "consecutive_sightings": 3,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           4.1,
           4.319999999999999
@@ -616,8 +1293,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.83,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.83,
+                "false_positive": 0.17000000000000004
+              },
+              "joint_probabilities": {
+                "new": 0.83,
+                "false_positive": 0.17000000000000004
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 5,
@@ -665,8 +1360,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.91,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0004": 2.3023685933038585
+              },
+              "local_probabilities": {
+                "new": 0.28570034426348645,
+                "false_positive": 0.05651215600816213,
+                "obj_0004": 0.6577874997283515
+              },
+              "joint_probabilities": {
+                "new": 0.28570034426348645,
+                "false_positive": 0.05651215600816213,
+                "obj_0004": 0.6577874997283515
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 21,
@@ -714,8 +1436,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.9,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0004": 2.132166110383901
+              },
+              "local_probabilities": {
+                "new": 0.29811694438582503,
+                "false_positive": 0.06624820986351666,
+                "obj_0004": 0.6356348457506583
+              },
+              "joint_probabilities": {
+                "new": 0.29811694438582503,
+                "false_positive": 0.06624820986351666,
+                "obj_0004": 0.6356348457506583
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [
@@ -727,6 +1471,17 @@
           }
         ],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 3,
+          "consecutive_sightings": 3,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": "obj_0003",
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           4.201007691823072,
           4.323640323726239
@@ -781,8 +1536,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.91,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.91,
+                "false_positive": 0.08999999999999997
+              },
+              "joint_probabilities": {
+                "new": 0.91,
+                "false_positive": 0.08999999999999997
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 5,
@@ -825,8 +1598,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.81,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0005": 2.302368593303859
+              },
+              "local_probabilities": {
+                "new": 0.26514618440343707,
+                "false_positive": 0.12438956799173588,
+                "obj_0005": 0.610464247604827
+              },
+              "joint_probabilities": {
+                "new": 0.26514618440343707,
+                "false_positive": 0.12438956799173588,
+                "obj_0005": 0.610464247604827
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 21,
@@ -869,12 +1669,45 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.83,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0005": 2.132166110383901
+              },
+              "local_probabilities": {
+                "new": 0.282341939970515,
+                "false_positive": 0.11565814408430737,
+                "obj_0005": 0.6019999159451777
+              },
+              "joint_probabilities": {
+                "new": 0.282341939970515,
+                "false_positive": 0.11565814408430737,
+                "obj_0005": 0.6019999159451777
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 3,
+          "consecutive_sightings": 3,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           4.599583919457745,
           5.220173282246875
@@ -929,8 +1762,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.85,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.85,
+                "false_positive": 0.15000000000000002
+              },
+              "joint_probabilities": {
+                "new": 0.85,
+                "false_positive": 0.15000000000000002
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 7,
@@ -973,8 +1824,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.92,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0006": 2.1936851809517828
+              },
+              "local_probabilities": {
+                "new": 0.29694753748994124,
+                "false_positive": 0.051643049998250624,
+                "obj_0006": 0.6514094125118081
+              },
+              "joint_probabilities": {
+                "new": 0.29694753748994124,
+                "false_positive": 0.051643049998250624,
+                "obj_0006": 0.6514094125118081
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 15,
@@ -1017,8 +1895,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.85,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0006": 1.9886370952009025
+              },
+              "local_probabilities": {
+                "new": 0.2992597864540788,
+                "false_positive": 0.1056211011014396,
+                "obj_0006": 0.5951191124444817
+              },
+              "joint_probabilities": {
+                "new": 0.2992597864540788,
+                "false_positive": 0.1056211011014396,
+                "obj_0006": 0.5951191124444817
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 22,
@@ -1061,12 +1961,45 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.85,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0006": 1.629026929272275
+              },
+              "local_probabilities": {
+                "new": 0.3353489925241442,
+                "false_positive": 0.11835846794969798,
+                "obj_0006": 0.5462925395261577
+              },
+              "joint_probabilities": {
+                "new": 0.3353489925241442,
+                "false_positive": 0.11835846794969798,
+                "obj_0006": 0.5462925395261577
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 4,
+          "consecutive_sightings": 4,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           4.29,
           8.08
@@ -1134,8 +2067,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.81,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.81,
+                "false_positive": 0.18999999999999995
+              },
+              "joint_probabilities": {
+                "new": 0.81,
+                "false_positive": 0.18999999999999995
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 7,
@@ -1191,14 +2142,43 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.96,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0007": 2.1936851809517828
+              },
+              "local_probabilities": {
+                "new": 0.3051554318783428,
+                "false_positive": 0.02542961932319526,
+                "obj_0007": 0.6694149487984619
+              },
+              "joint_probabilities": {
+                "new": 0.3051554318783428,
+                "false_positive": 0.02542961932319526,
+                "obj_0007": 0.6694149487984619
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 15,
             "room": "R4",
             "event": "not_observed",
-            "revisit": true
+            "revisit": true,
+            "visibility_reason": "nearby_item_on_support",
+            "support_id": "obj_0009"
           },
           {
             "step": 19,
@@ -1254,6 +2234,27 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.97,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0007": 1.0
+              },
+              "local_probabilities": {
+                "new": 0.485,
+                "false_positive": 0.030000000000000027,
+                "obj_0007": 0.485
+              },
+              "joint_probabilities": {
+                "new": 0.485,
+                "false_positive": 0.030000000000000027,
+                "obj_0007": 0.485
+              },
+              "joint_status": "independent"
+            },
             "previous_room": "R4",
             "previous_xy": [
               3.7416240456082726,
@@ -1263,7 +2264,8 @@
             "missed_revisit": 15,
             "status": "inferred",
             "event": "possible_relocation",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [
@@ -1293,6 +2295,17 @@
           }
         ],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 3,
+          "consecutive_sightings": 3,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 1,
+          "support_id": "obj_0012",
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           -3.930680250256361,
           4.865055569961227
@@ -1360,8 +2373,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.95,
+                "false_positive": 0.050000000000000044
+              },
+              "joint_probabilities": {
+                "new": 0.95,
+                "false_positive": 0.050000000000000044
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 7,
@@ -1417,8 +2448,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.87,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0008": 2.1936851809517823
+              },
+              "local_probabilities": {
+                "new": 0.2863249140336312,
+                "false_positive": 0.08556836511349898,
+                "obj_0008": 0.6281067208528698
+              },
+              "joint_probabilities": {
+                "new": 0.2863249140336312,
+                "false_positive": 0.08556836511349898,
+                "obj_0008": 0.6281067208528698
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 15,
@@ -1470,8 +2528,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.81,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0008": 1.9886370952009
+              },
+              "local_probabilities": {
+                "new": 0.2892034929980028,
+                "false_positive": 0.1356757127644951,
+                "obj_0008": 0.5751207942375022
+              },
+              "joint_probabilities": {
+                "new": 0.2892034929980028,
+                "false_positive": 0.1356757127644951,
+                "obj_0008": 0.5751207942375022
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 22,
@@ -1523,8 +2603,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.96,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0008": 1.629026929272275
+              },
+              "local_probabilities": {
+                "new": 0.36868258755544425,
+                "false_positive": 0.030723548962953717,
+                "obj_0008": 0.600593863481602
+              },
+              "joint_probabilities": {
+                "new": 0.36868258755544425,
+                "false_positive": 0.030723548962953717,
+                "obj_0008": 0.600593863481602
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [
@@ -1542,6 +2644,17 @@
           }
         ],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 4,
+          "consecutive_sightings": 4,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": "obj_0009",
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           4.488375954391728,
           8.875642495546318
@@ -1596,8 +2709,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.88,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.88,
+                "false_positive": 0.12
+              },
+              "joint_probabilities": {
+                "new": 0.88,
+                "false_positive": 0.12
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 7,
@@ -1640,8 +2771,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.94,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0009": 2.1936851809517828
+              },
+              "local_probabilities": {
+                "new": 0.30108286662147027,
+                "false_positive": 0.03843611063252816,
+                "obj_0009": 0.6604810227460015
+              },
+              "joint_probabilities": {
+                "new": 0.30108286662147027,
+                "false_positive": 0.03843611063252816,
+                "obj_0009": 0.6604810227460015
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 15,
@@ -1684,8 +2842,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0009": 1.9886370952009007
+              },
+              "local_probabilities": {
+                "new": 0.3232166256812702,
+                "false_positive": 0.03402280270329163,
+                "obj_0009": 0.6427605716154381
+              },
+              "joint_probabilities": {
+                "new": 0.3232166256812702,
+                "false_positive": 0.03402280270329163,
+                "obj_0009": 0.6427605716154381
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 22,
@@ -1728,8 +2908,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0009": 1.629026929272275
+              },
+              "local_probabilities": {
+                "new": 0.3657256428984447,
+                "false_positive": 0.038497436094573165,
+                "obj_0009": 0.5957769210069821
+              },
+              "joint_probabilities": {
+                "new": 0.3657256428984447,
+                "false_positive": 0.038497436094573165,
+                "obj_0009": 0.5957769210069821
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [
@@ -1747,6 +2949,17 @@
           }
         ],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 4,
+          "consecutive_sightings": 4,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           4.29,
           8.88
@@ -1801,8 +3014,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.95,
+                "false_positive": 0.050000000000000044
+              },
+              "joint_probabilities": {
+                "new": 0.95,
+                "false_positive": 0.050000000000000044
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 9,
@@ -1845,8 +3076,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.96,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0010": 1.3021058788625834
+              },
+              "local_probabilities": {
+                "new": 0.4192100116772415,
+                "false_positive": 0.034934167639770156,
+                "obj_0010": 0.5458558206829883
+              },
+              "joint_probabilities": {
+                "new": 0.4192100116772415,
+                "false_positive": 0.034934167639770156,
+                "obj_0010": 0.5458558206829883
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 14,
@@ -1889,8 +3147,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.92,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0010": 1.976653143410636
+              },
+              "local_probabilities": {
+                "new": 0.3174032668037596,
+                "false_positive": 0.055200568139784245,
+                "obj_0010": 0.6273961650564561
+              },
+              "joint_probabilities": {
+                "new": 0.3174032668037596,
+                "false_positive": 0.055200568139784245,
+                "obj_0010": 0.6273961650564561
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 16,
@@ -1933,8 +3213,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.94,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0010": 2.13823957214854
+              },
+              "local_probabilities": {
+                "new": 0.306194390918645,
+                "false_positive": 0.03908864564918876,
+                "obj_0010": 0.6547169634321662
+              },
+              "joint_probabilities": {
+                "new": 0.306194390918645,
+                "false_positive": 0.03908864564918876,
+                "obj_0010": 0.6547169634321662
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 17,
@@ -1977,12 +3279,45 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.93,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0010": 2.231445378525883
+              },
+              "local_probabilities": {
+                "new": 0.29568451295452197,
+                "false_positive": 0.044511647111433385,
+                "obj_0010": 0.6598038399340447
+              },
+              "joint_probabilities": {
+                "new": 0.29568451295452197,
+                "false_positive": 0.044511647111433385,
+                "obj_0010": 0.6598038399340447
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 5,
+          "consecutive_sightings": 5,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           0.07000000000000006,
           9.1
@@ -2037,8 +3372,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.82,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.82,
+                "false_positive": 0.18000000000000005
+              },
+              "joint_probabilities": {
+                "new": 0.82,
+                "false_positive": 0.18000000000000005
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 9,
@@ -2081,8 +3434,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.87,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0011": 1.3021058788625832
+              },
+              "local_probabilities": {
+                "new": 0.3844739494294179,
+                "false_positive": 0.11490026074902146,
+                "obj_0011": 0.5006257898215607
+              },
+              "joint_probabilities": {
+                "new": 0.3844739494294179,
+                "false_positive": 0.11490026074902146,
+                "obj_0011": 0.5006257898215607
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 14,
@@ -2125,8 +3505,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.84,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0011": 1.9766531434106362
+              },
+              "local_probabilities": {
+                "new": 0.29783129457702257,
+                "false_positive": 0.1134595407912467,
+                "obj_0011": 0.5887091646317308
+              },
+              "joint_probabilities": {
+                "new": 0.29783129457702257,
+                "false_positive": 0.1134595407912467,
+                "obj_0011": 0.5887091646317308
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 16,
@@ -2169,8 +3571,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.87,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0011": 2.1382395721485405
+              },
+              "local_probabilities": {
+                "new": 0.290943780137166,
+                "false_positive": 0.08694871590306111,
+                "obj_0011": 0.6221075039597729
+              },
+              "joint_probabilities": {
+                "new": 0.290943780137166,
+                "false_positive": 0.08694871590306111,
+                "obj_0011": 0.6221075039597729
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 17,
@@ -2213,12 +3637,45 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0011": 2.231445378525883
+              },
+              "local_probabilities": {
+                "new": 0.29969653899490056,
+                "false_positive": 0.031547004104726405,
+                "obj_0011": 0.668756456900373
+              },
+              "joint_probabilities": {
+                "new": 0.29969653899490056,
+                "false_positive": 0.031547004104726405,
+                "obj_0011": 0.668756456900373
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 5,
+          "consecutive_sightings": 5,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           -1.1320815280171306,
           9.30208152801713
@@ -2273,8 +3730,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.9,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.9,
+                "false_positive": 0.09999999999999998
+              },
+              "joint_probabilities": {
+                "new": 0.9,
+                "false_positive": 0.09999999999999998
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 12,
@@ -2317,8 +3792,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0012": 1.305350712056253
+              },
+              "local_probabilities": {
+                "new": 0.41483209420857226,
+                "false_positive": 0.04366653623248133,
+                "obj_0012": 0.5415013695589465
+              },
+              "joint_probabilities": {
+                "new": 0.41483209420857226,
+                "false_positive": 0.04366653623248133,
+                "obj_0012": 0.5415013695589465
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 19,
@@ -2361,8 +3863,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0012": 1.9745458374872924
+              },
+              "local_probabilities": {
+                "new": 0.32469546049752895,
+                "false_positive": 0.03417846952605571,
+                "obj_0012": 0.6411260699764153
+              },
+              "joint_probabilities": {
+                "new": 0.32469546049752895,
+                "false_positive": 0.03417846952605571,
+                "obj_0012": 0.6411260699764153
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [
@@ -2380,6 +3904,17 @@
           }
         ],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 3,
+          "consecutive_sightings": 3,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           -3.628922737605747,
           4.872764693031387
@@ -2434,8 +3969,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.9,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.9,
+                "false_positive": 0.09999999999999998
+              },
+              "joint_probabilities": {
+                "new": 0.9,
+                "false_positive": 0.09999999999999998
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 12,
@@ -2478,8 +4031,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.97,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0013": 1.3053507120562566
+              },
+              "local_probabilities": {
+                "new": 0.42243887458929835,
+                "false_positive": 0.026130239665317447,
+                "obj_0013": 0.5514308857453843
+              },
+              "joint_probabilities": {
+                "new": 0.42243887458929835,
+                "false_positive": 0.026130239665317447,
+                "obj_0013": 0.5514308857453843
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 19,
@@ -2522,12 +4102,45 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.89,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0013": 1.9745458374872946
+              },
+              "local_probabilities": {
+                "new": 0.3103915828495715,
+                "false_positive": 0.0767260092437143,
+                "obj_0013": 0.6128824079067142
+              },
+              "joint_probabilities": {
+                "new": 0.3103915828495715,
+                "false_positive": 0.0767260092437143,
+                "obj_0013": 0.6128824079067142
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 3,
+          "consecutive_sightings": 3,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": null,
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           -5.329355015102513,
           4.870638068798079
@@ -2587,8 +4200,26 @@
               "ambiguous": false,
               "candidates": []
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.95,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {},
+              "local_probabilities": {
+                "new": 0.95,
+                "false_positive": 0.050000000000000044
+              },
+              "joint_probabilities": {
+                "new": 0.95,
+                "false_positive": 0.050000000000000044
+              },
+              "joint_status": "independent"
+            },
             "event": "created",
-            "identity_status": "unknown"
+            "identity_status": "unknown",
+            "preceding_eligible_misses": 0
           },
           {
             "step": 12,
@@ -2636,8 +4267,35 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.91,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0014": 1.305350712056253
+              },
+              "local_probabilities": {
+                "new": 0.39949616983508546,
+                "false_positive": 0.07902122040693994,
+                "obj_0014": 0.5214826097579746
+              },
+              "joint_probabilities": {
+                "new": 0.39949616983508546,
+                "false_positive": 0.07902122040693994,
+                "obj_0014": 0.5214826097579746
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0,
+            "lifecycle_change": {
+              "old": "tentative",
+              "new": "confirmed",
+              "reason": "unambiguous_sighting"
+            }
           },
           {
             "step": 19,
@@ -2685,8 +4343,30 @@
                 }
               ]
             },
+            "association_diagnostics": {
+              "method": "local_gate_v1",
+              "calibrated": false,
+              "real_prior": 0.97,
+              "used_default_prior": false,
+              "radius_m": 0.75,
+              "spatial_likelihood_ratios": {
+                "obj_0014": 1.9745458374872924
+              },
+              "local_probabilities": {
+                "new": 0.32933720968725766,
+                "false_positive": 0.020371373795088122,
+                "obj_0014": 0.6502914165176543
+              },
+              "joint_probabilities": {
+                "new": 0.32933720968725766,
+                "false_positive": 0.020371373795088122,
+                "obj_0014": 0.6502914165176543
+              },
+              "joint_status": "independent"
+            },
             "event": "matched",
-            "identity_status": "inferred"
+            "identity_status": "inferred",
+            "preceding_eligible_misses": 0
           }
         ],
         "relations": [
@@ -2704,6 +4384,17 @@
           }
         ],
         "provisional": false,
+        "temporal": {
+          "lifecycle": "confirmed",
+          "unambiguous_sightings": 3,
+          "consecutive_sightings": 3,
+          "eligible_misses": 0,
+          "consecutive_misses": 0,
+          "weak_misses": 0,
+          "support_id": "obj_0012",
+          "gap_uncertainty": 0.0,
+          "continuity_warning": null
+        },
         "xy": [
           -3.628922737605747,
           4.872764693031387
