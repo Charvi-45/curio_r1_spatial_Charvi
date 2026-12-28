@@ -1,8 +1,33 @@
-# Track 3 ? Building a map that can revise its beliefs
+# Track 3 - Building a map that can revise its beliefs
 
 At step 17 a crossing fails at a door the robot used earlier. At step 19 a red cup appears in a different room. The first event establishes a blocked direction. The second supports a possible relocation, but another red cup could explain the observation. The model preserves both the original evidence and the reason for each revision.
 
 ## Representation and updates
+
+## Architecture, tools and maps
+
+```mermaid
+flowchart LR
+    O[Ordered observations] --> A[WorldModel update]
+    A --> G[Room and doorway graph]
+    A --> T[Object tracks and evidence]
+    A --> R[Scene relationship graph]
+    A --> U[Belief revision]
+    G --> Q[Route and frontier queries]
+    T --> Q
+    R --> Q
+    Q --> M[Map and query outputs]
+```
+
+I chose a graph-based world model with deterministic Python association and a Hungarian global assignment. The supplied detector is the perception input. NetworkX stores room and relationship graphs, NumPy builds the association matrix, and SciPy supplies the assignment solver. Codex CLI 0.180.0 was used for coding assistance and experiment support. No learned model or GPU is required for the baseline.
+
+The first ten observations show the initially discovered rooms and object positions.
+
+![Map after the first ten observations](round1/track3_spatial/outputs/visual/map_first_10.png)
+
+The final picture includes later room visits, object sightings and inferred positions.
+
+![Final spatial map](round1/track3_spatial/outputs/visual/map_final.png)
 
 I used the supplied 23 observations in order. The model receives room IDs, pose, visible exits, action outcomes and detections. It never consults a floor plan. The [first map](round1/track3_spatial/outputs/visual/map_first_10.png) contains five visited rooms and 11 object tracks. The [final map](round1/track3_spatial/outputs/visual/map_final.png) contains six rooms and 14 tracks.
 
