@@ -17,13 +17,22 @@ The agent initially reported that the frontier display had been added, but I cou
 I also questioned whether confidence-based warnings generalized. The first manual sample looked successful. I requested held-out evaluation and a visibility ablation before integration. Synthetic testing exposed false alarms on genuine partially visible objects. I kept the experimental scores outside production matching.
 
 ## Personal contribution
+I divided the implementation into smaller stages: room and doorway mapping, navigation, persistent object identification, relationship modelling, uncertainty handling and frontier exploration. Before moving to the next stage, i asked the agent to explain its approach and the alternatives available. i then decided which approach to proceed with.
 
-I chose the manual actions and identified the phantom bowl in L7 and the repeated green cup/mug identity switches in L5. I raised the possibility of a real replacement, requested the comparison with label noise and set the requirement to preserve the existing matcher during evaluation. I also stopped further algorithm work for submission preparation.
+i also manually explored the simulator using keyboard controls rather than relying entirely on automated tests. Based on the failures I encountered, I directed the agent to investigate their causes, experiments and compare potential solutions before modifying the existing implementation.
 
-The available evidence establishes manual investigation and experiment direction. It does not establish sole authorship of a particular source file or function, so no independently written code is claimed here.
+One thing the agent got wrong, and how you caught it:
 
-## Tools and evidence
+During manual exploration of the noisy environment, I noticed that the same green cup was repeatedly assigned different persistent IDs whenever its detected label changed between "cup" and "mug", despite its colour, position and surroundings remaining unchanged.
 
-This is the spatial track. No decision-model mock applies. The supplied detector and simulator support optional experiments. The required demo replay uses the supplied observations directly.
+The original matching algorithm treated different labels as incompatible. I identified this problem by comparing the observations and object histories across consecutive steps. I then asked the agent to investigate semantic compatibility, weighted feature matching and temporal evidence, while also considering whether the original object could genuinely have been replaced by another objectThe initial implementation did not check whether an observation had already been processed. While manually replaying observations and inspecting the cup–saucer relationship, I noticed that the evidence count increased when I replayed an earlier observation, even though no new information had been received.
+
+I asked the agent to investigate whether duplicate observations were also affecting object histories, doorway evidence and last-seen information. The investigation confirmed that repeated observations could incorrectly strengthen existing beliefs and, in some cases, corrupt temporal information.
+
+I directed the agent to introduce a processed-observation registry so that identical observations would not be processed twice, and to add regression tests verifying this behaviour..
+
+This led to further experiments on semantic matching and the limitations of object identification under partial observations. I also made AI run different algorithms like Dijkstra,A* and bfs algorithms, i made viisual graphs to view the trajectory
+
+.
 
 See [agent setup](agent/SETUP.md), [session inventory](agent/logs/curio_manifest.json) and [failure evidence](round1/track3_spatial/tests/FAILURES.md).
