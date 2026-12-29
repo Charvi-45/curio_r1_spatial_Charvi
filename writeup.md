@@ -1,65 +1,66 @@
-# Track 3 - Building a map that can revise its beliefs
+# Track 3 — Spatial World Modelling
 
-At step 17 a crossing fails at a door the robot used earlier. At step 19 a red cup appears in a different room. The first event establishes a blocked direction. The second supports a possible relocation, but another red cup could explain the observation. The model preserves both the original evidence and the reason for each revision.
+## Approach
 
-## Representation and updates
+`WorldModel.update_world_model()` accepts increasing step numbers, hashes payloads to ignore exact retries, and rejects conflicting retries or out-of-order input. It validates detections and converts their relative geometry before updating the map.
 
-## Architecture, tools and maps
+The model keeps an undirected physical room graph and a directional doorway registry. A successful crossing records the physical connection and verifies only the direction crossed as open. The reverse destination can be inferred, but the reverse direction remains unverified. `door_locked` marks the attempted direction blocked without assuming the reverse is blocked. Exit glimpses, crossings, failures and belief revisions are retained as evidence and history.
+
+`to_world_xy()` adds the detection's range along heading plus bearing to the robot pose. `_update_objects()` obtains candidates through `_candidate()`: the default requires the same label, rejects conflicting known colors, and accepts a local track only within 0.75 m. Local cost is distance/0.75; new-track cost is 1.0. A remote candidate costs 0.90 and requires shared reliable color, two prior sightings, a missed revisit, no local candidate or competing detection, and a non-provisional track.
+
+`_cost_matrix()` gives each detection its own new-object column. `_assign()` uses SciPy's Hungarian algorithm for a minimum-cost one-to-one assignment, then forbids chosen edges and resolves again to measure global ambiguity. Near-ties are flagged; exact ties create provisional tracks. I kept Hungarian over greedy because it resolves frame-wide competition: held-out accuracy was 85.3% versus 79.4%. Semantic matching is optional and off by default; strict labels reduce the risk of merging lookalike replacements.
+
+`scene_relations.update()` maps frame-local relation targets to persistent IDs, keeps `on` directed and `next_to` symmetric, and stores evidence and belief changes. `_update_temporal()` separates existence from identity: an unambiguous first sighting is tentative, the second confirms it, and only misses with a visible reliable support count as eligible absences. Other misses are weak evidence. A return after visible absence raises a continuity warning; it cannot prove physical continuity.
+
+Routes use BFS over verified open directed crossings. With unit edge costs, BFS gives shortest paths without Dijkstra's extra work or A* heuristic setup. `frontier_exploration.rank()` uses BFS distances to score doorway options by information, unfamiliar labels, repeated checks and travel; it ranks candidates and never takes the action. NetworkX stores graphs, NumPy builds cost matrices, and SciPy supplies assignment. The production model is deterministic and has no trained model.
 
 ```mermaid
-flowchart LR
-    O[Ordered observations] --> A[WorldModel update]
-    A --> G[Room and doorway graph]
-    A --> T[Object tracks and evidence]
-    A --> R[Scene relationship graph]
-    A --> U[Belief revision]
-    G --> Q[Route and frontier queries]
-    T --> Q
-    R --> Q
-    Q --> M[Map and query outputs]
+flowchart TD
+    A[Observation] --> B[Validate, order-check and deduplicate]
+    B --> C[Update room graph and doorway evidence]
+    C --> D[Transform detections to world coordinates]
+    D --> E[Build costs and run Hungarian assignment]
+    E --> F[Record object IDs and sightings]
+    F --> G[Resolve semantic relations]
+    G --> H[Update temporal and missing-evidence beliefs]
+    H --> I[Map snapshot, BFS routes and frontier ranking]
 ```
 
-I chose a graph-based world model with deterministic Python association and a Hungarian global assignment. The supplied detector is the perception input. NetworkX stores room and relationship graphs, NumPy builds the association matrix, and SciPy supplies the assignment solver. Codex CLI 0.180.0 was used for coding assistance and experiment support. No learned model or GPU is required for the baseline.
+## Results
 
-The first ten observations show the initially discovered rooms and object positions.
-
-![Map after the first ten observations](round1/track3_spatial/outputs/visual/map_first_10.png)
-
-The final picture includes later room visits, object sightings and inferred positions.
-
-![Final spatial map](round1/track3_spatial/outputs/visual/map_final.png)
-
-I used the supplied 23 observations in order. The model receives room IDs, pose, visible exits, action outcomes and detections. It never consults a floor plan. The [first map](round1/track3_spatial/outputs/visual/map_first_10.png) contains five visited rooms and 11 object tracks. The [final map](round1/track3_spatial/outputs/visual/map_final.png) contains six rooms and 14 tracks.
-
-A room graph preserves physical connections established by successful moves. Each doorway is keyed by room and compass direction. A separate directed graph admits only verified open crossings for routing. A failed eastward crossing from R5 at step 17 contradicts the earlier open belief. The model records the lock, preserves the physical connection and suspends reliance on the reverse direction. Breadth-first search finds a shortest route in verified crossings. Untried exits remain candidates for exploration. The frontier score rewards new information and discounts travel and repeated glimpses.
-
-For objects, the robot rotates the observed bearing by its heading, then adds the measured displacement to its pose. Each detection is a row in a cost matrix. The columns represent prior identities and private new-object alternatives. The default matcher requires equal labels and rejects conflicting reliable colors. A local candidate within 0.75 m costs distance divided by 0.75. Starting a track costs 1. Hungarian assignment minimizes the frame's total cost while preventing two detections from claiming the same identity. A close competing global assignment produces an ambiguity warning.
-
-A cross-room match costs 0.90 and requires stronger evidence, including shared appearance, at least two prior sightings, a missed revisit and no competing plausible assignment. The red cup was seen in R4 at steps 6 and 7, missed there at 15 and linked to a detection in R3 at 19. The new location was observed. Physical continuity is inferred. Relationship targets are translated from frame-local detection IDs into persistent IDs. Reciprocal reports in one frame count as one observed frame.
-
-## Measurement and ablation
-
-The replay reference comes from recorded actions and outcomes. At the final frame, the model recovered all six visited rooms, six physical connections, nine directions ever crossed, seven currently verified open directions and one lock transition without extra predictions. Across all snapshots, **567 of 567** ordered room-pair queries agreed on reachability and shortest length. These checks cannot measure unobserved rooms or physical identity in the supplied log.
-
-Custom scenarios carry hidden identity keys for scoring. A detection is correct if its track links to the same physical object's previous sighting, or starts a fresh track on first sight. A scenario passes only when every identity agrees. The baseline passed 11 of 16 development scenarios and 6 of 10 held-out scenarios.
-
-| Dataset | Full matcher | Color removed |
+| Measure | Development | Held-out |
 |---|---:|---:|
-| Supplied, 51 detections | 14 tracks, 1 relocation | 15 tracks, 0 relocations |
-| Development | 39/45 correct | 38/45 correct |
-| Held-out | 29/34 correct | 27/34 correct |
-| Held-out identity switches | 3 | 6 |
+| Baseline association | 39/45 (86.7%) | 29/34 (85.3%) |
+| Without color | 84.4% | 79.4% |
+| Without distance | 75.6% | 76.5% |
+| Without room awareness | 84.4% | 82.4% |
+| Greedy instead of Hungarian | 77.8% | 79.4% |
 
-Removing color costs two correct held-out links and doubles switches. It also removes the only configured attribute that can positively support a cross-room match. This explains the missing relocation in the supplied replay. The ablation measures both effects together. [Scoring instructions](round1/track3_spatial/tests/README.md) and [recorded results](round1/track3_spatial/evaluation/fixed_ablation.csv) give the full comparison.
+The labelled-set diagnostic split (re-scored from existing predictions; not yet archived) was 26/28 first sightings and 13/17 repeats in development, and 16/18 first sightings and 13/16 repeats held out. The supplied house replay has no independent object identity labels, so its 51 detections and 14 tracks do not yield identity accuracy. Observable replay checks recovered six visited rooms, six physical connections, nine crossed directions, seven verified-open directions and one lock transition without extra predictions. All 567 ordered room-pair queries matched the saved navigation reference.
 
-## Three failures and what changed
+All eight required demo payloads verified; 75 starter tests and 15 evaluation tests passed, as did the demo verifier. Removing color lost two held-out correct links and raised identity switches from three to six. Removing distance caused the largest accuracy drop. The frontier comparison did not show the production utility heuristic dominating: on eight held-out one-step cases, combined scoring gave 2.104 facts/action and 0.75 approach crossings; nearest gave 3.250 facts/action and zero approach crossings. These small cases show a tradeoff, not general exploration performance.
 
-1. **Phantom bowl.** During manual exploration, the noisy detector reported a bowl at confidence 0.21 in L7. The model registered it immediately. A failed inspection and subsequent missing detections left its location unknown. One observation should be weak evidence of existence. The track now remains tentative, but downstream familiarity can still include it. Partial fix.
-2. **Cup or mug.** In L5, six observations of a green object on the same shelf produced four ID switches. The default label gate excluded the earlier track on both mug readings. The opt-in semantic matcher retained one ID on this replay. The default remains unchanged because real replacements can also share color and position.
-3. **A nearby replacement.** In the labelled replacement fixture, a different red cup appeared 0.69 m from the previous one. Matching cost 0.92 beat the new-track cost of 1, so the old ID was reused. The correct outcome was a new identity. This remains unresolved. Without another distinguishing cue, even a confident match can be wrong.
+B1, an offline visibility/confidence clutter experiment, classified 481/481 synthetic holdout clutter detections while retaining all 600 genuine objects (Brier 0.000086, ECE 0.37%) when combined with spatial evidence. It was withheld from production because it depends on the simulator's noise and visibility distributions and estimates detection reliability, not long-term existence. B2's local appearance probabilities scored 88.0% mixed and 88.4% transfer holdout, below the global Hungarian reference at 90.6% and 93.0%. It reduced false births but increased wrong existing-ID predictions, so it does not control production assignments.
 
-[Failure traces and reproduction commands](round1/track3_spatial/tests/FAILURES.md) include the observations and remaining limitations.
+First and final house maps:
 
-## Next experiment
+<p align="center">
+<img src="round1/track3_spatial/outputs/visual/map_first_10.png" width="48%" alt="Map after the first ten observations">
+<img src="round1/track3_spatial/outputs/visual/map_final.png" width="48%" alt="Final spatial map">
+</p>
 
-I would test whether another viewpoint or inspection can separate replacement from label noise before committing to an identity. The offline appearance model reduced false births but increased wrong existing-track predictions under a fixed candidate gate. I retained the original global matcher and would evaluate both error types together before changing it.
+## Three Failures and What Happened
+
+1. **Phantom bowl (noisy L7).** In `noisy_42_jndv5m17`, step 3 reports bowl `d1` at confidence 0.21 and 0.85 m. The model creates `obj_0004`; inspection at step 4 returns `unknown_target`, and steps 4–7 show only a box. A single weak detection should not establish confirmed existence. The lifecycle now leaves a first sighting tentative, but frontier familiarity still includes its label, so this is a partial fix. Reproduce from `round1/track3_spatial`: `python keyboard_world_agent.py --replay tests/recordings/noisy_42_jndv5m17 --exact-labels`.
+
+2. **Cup/mug switches (noisy L5).** At steps 15–20, a green object stays near (2.601, 9.101) m on shelf `obj_0011` while labels alternate cup/mug. Strict-label matching switches between `obj_0009` and `obj_0013` four times in five transitions. An opt-in semantic penalty of 0.15 kept one ID on this replay; production remains strict because a different object can share appearance and position. Compare with `python keyboard_world_agent.py --replay tests/recordings/noisy_42_jndv5m17 --semantic-penalty 0.15`.
+
+3. **Nearby replacement inherits an ID.** In the labelled `replacement` fixture, red cup A at 1.00 m is followed by a different red cup B at 1.69 m. With the same label, color, room and bearing, the old-track cost is 0.69/0.75 = 0.92, below the 1.00 new-track cost. The model returns A→A; expected is A→B. This is unresolved because the observations also fit a moved object. Reproduce with `python tests/compute_metrics.py failures` from `round1/track3_spatial`.
+
+## Limitations
+
+The house replay lacks independent identity labels. Custom association sets are small and synthetic, and aggregate accuracy includes first sightings. Costs are not calibrated probabilities. A detector false positive can create a tentative track; visually identical replacement and relocation can be indistinguishable. Frontier results use one-step constructed cases, not long interactive trajectories. B1 and B2 remain offline experiments.
+
+## Next Steps
+
+Add independently labelled house detections to score first and repeat sightings, test lifecycle behavior under changed clutter and visibility, and evaluate frontier choices across multi-step manual trajectories. I was not well versed in every algorithm at the start, so I compared their behavior experimentally before choosing what to retain. I plan to study them more systematically in Round 2. I was away on a winter trip and apologize for the gap in availability.
